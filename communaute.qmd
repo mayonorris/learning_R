@@ -45,6 +45,13 @@ appareil, utilisez le code de reprise de la page
 [Ma progression](progression.qmd).
 :::
 
+::: {.callout-note collapse="true" title="Quelles données le site collecte-t-il ?"}
+Aucune donnée personnelle et aucun cookie. Le site compte de façon anonyme les
+pages vues, les leçons terminées et les premiers lancements de code, avec
+l'outil GoatCounter, pour savoir quelles leçons améliorer. Votre progression,
+elle, reste dans votre navigateur.
+:::
+
 ::: {.callout-note collapse="true" title="Puis-je obtenir une attestation ?"}
 Une attestation de fin des fondamentaux est prévue. Les parcours payants
 donneront une attestation vérifiable par lien ou QR code.
