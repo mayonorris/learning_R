@@ -1,6 +1,7 @@
-<!-- Progression (US-05, US-09, US-16), partage WhatsApp (US-10) et erreurs R
-     expliquées en français (US-07). Tout reste dans le navigateur : rien n'est
-     envoyé à un serveur. Inclus dans chaque page via include-after-body. -->
+<!-- Progression (US-05, US-09, US-16), partage WhatsApp (US-10), erreurs R
+     expliquées en français (US-07) et mesure d'audience (US-12). La progression
+     reste dans le navigateur ; seuls des comptages anonymes, sans cookie, sont
+     envoyés à GoatCounter. Inclus dans chaque page via include-after-body. -->
 <style>
   .lr-fin { margin: 2.5rem 0 1rem; padding: 1.25rem; border: 1px dashed #C9D3E0; border-radius: 12px; display: grid; gap: .75rem; }
   .lr-ligne { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; }
@@ -136,6 +137,25 @@
     return null;
   }
 
+  /* ---------- Mesure d'audience anonyme (GoatCounter, sans cookie) ---------- */
+  var GOATCOUNTER = "https://learningr.goatcounter.com/count";
+  var enAttente = [];
+  function goatcounterPret() { return !!(window.goatcounter && typeof window.goatcounter.count === "function"); }
+  function compter(chemin, titre) {
+    if (!goatcounterPret()) { if (enAttente.length < 20) enAttente.push([chemin, titre]); return; }
+    try { window.goatcounter.count({ path: chemin, title: titre, event: true }); } catch (e) {}
+  }
+  (function charger() {
+    if (document.querySelector("script[data-goatcounter]")) return;
+    if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) return; // pas de comptage en local
+    var s = document.createElement("script");
+    s.async = true;
+    s.src = "https://gc.zgo.at/count.js";
+    s.setAttribute("data-goatcounter", GOATCOUNTER);
+    s.onload = function () { enAttente.splice(0).forEach(function (a) { compter(a[0], a[1]); }); };
+    document.head.appendChild(s);
+  })();
+
   // Exposé pour les tests automatiques.
   window.LearningRProgression = { serie: serie, encoder: encoder, decoder: decoder, expliquer: expliquer, jourISO: jourISO };
 
@@ -210,7 +230,7 @@
           (faite
             ? '<span class="btn btn-success disabled" aria-disabled="true">Leçon terminée ✓</span> <button type="button" class="lr-lien-bouton" id="lr-annuler">Marquer comme non terminée</button>'
             : '<button type="button" class="btn btn-primary" id="lr-terminer">Marquer la leçon comme terminée</button>') +
-          ' <a class="btn btn-outline-primary" target="_blank" rel="noopener" href="' + esc(partage) + '">Partager sur WhatsApp</a>' +
+          ' <a class="btn btn-outline-primary" id="lr-partager" target="_blank" rel="noopener" href="' + esc(partage) + '">Partager sur WhatsApp</a>' +
         "</div>" +
         '<p class="lr-etat">Module ' + mod.num + " · " + esc(mod.titre) + " : " + n + " " + (n > 1 ? "leçons terminées" : "leçon terminée") + " sur " + total +
           ' · <a href="' + esc(RACINE + "progression.html") + '">Ma progression</a></p>' +
@@ -223,8 +243,13 @@
         if (s.jours.indexOf(j) === -1) s.jours.push(j);
         if (!ecrire(s)) { rendre("Votre navigateur bloque l'enregistrement (navigation privée ?) : la progression ne peut pas être gardée."); return; }
         var k = serie(s.jours);
+        compter("evenement/lecon-terminee/" + lecon.id, "Leçon terminée : " + lecon.id + " " + lecon.titre);
         rendre("Bravo ! Série en cours : " + accord(k, "jour") + " de suite.");
         marquerLiens();
+      });
+      var w = bloc.querySelector("#lr-partager");
+      if (w) w.addEventListener("click", function () {
+        compter("evenement/partage-whatsapp/" + lecon.id, "Partage WhatsApp : " + lecon.id + " " + lecon.titre);
       });
       var a = bloc.querySelector("#lr-annuler");
       if (a) a.addEventListener("click", function () {
@@ -278,7 +303,7 @@
         '<form id="lr-coller" class="lr-ligne"><label for="lr-champ" style="width:100%">Vous avez un code ? Collez-le ici :</label>' +
         '<input id="lr-champ" class="form-control" style="max-width:14rem" placeholder="LR-XXXX-XXXX" autocomplete="off" autocapitalize="characters"> <button type="submit" class="btn btn-primary btn-sm">Reprendre</button></form>' +
         (message ? '<p class="lr-message" role="status">' + esc(message) + "</p>" : "") + "</div>";
-      html += '<p class="lr-etat">Votre progression est enregistrée dans ce navigateur, sur cet appareil. Elle n\'est envoyée nulle part. ' +
+      html += '<p class="lr-etat">Votre progression est enregistrée dans ce navigateur, sur cet appareil : elle n\'est envoyée nulle part. Seuls des comptages anonymes (pages vues, leçons terminées), sans cookie, servent à améliorer les cours. ' +
         '<button type="button" class="lr-lien-bouton" id="lr-effacer">' + (confirmerEffacement ? "Confirmer : tout effacer" : "Effacer ma progression") + "</button></p>";
       racineEl.innerHTML = html;
 
@@ -301,6 +326,7 @@
         var ajout = 0;
         ids.forEach(function (id) { if (!s.faites[id]) { s.faites[id] = jourISO(new Date()); ajout += 1; } });
         ecrire(s);
+        compter("evenement/code-de-reprise", "Code de reprise utilisé");
         message = "Progression reprise : " + accord(ajout, "leçon") + " " + (ajout > 1 ? "ajoutées" : "ajoutée") + ".";
         rendre();
         marquerLiens();
@@ -341,7 +367,19 @@
   function demarrer() {
     var m = location.pathname.match(/\/(\d\.\d)-[^\/]*\.html$/);
     var lecon = m ? leconDuChemin(cheminRelatif(location.href)) : null;
-    if (lecon) blocFinDeLecon(lecon);
+    if (lecon) {
+      blocFinDeLecon(lecon);
+      // Premier « Run Code » de la page : mesure le passage de la lecture à la pratique.
+      var lance = false;
+      document.addEventListener("click", function (e) {
+        if (lance || !e.target.closest) return;
+        var b = e.target.closest("button");
+        if (b && /Run Code/i.test(b.textContent || "")) {
+          lance = true;
+          compter("evenement/premier-lancer/" + lecon.id, "Premier « Run Code » : " + lecon.id + " " + lecon.titre);
+        }
+      }, true);
+    }
     var p = document.getElementById("lr-progression");
     if (p) pageProgression(p);
     marquerLiens();

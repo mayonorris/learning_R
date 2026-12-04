@@ -15,6 +15,10 @@ lang: fr
 
 website:
   title: "Learning R"
+  # Pas de raccourci clavier pour la recherche : la touche « s » l'ouvrait
+  # (Win + Maj + S, ou en tapant du code). La loupe reste disponible.
+  search:
+    keyboard-shortcut: []
   page-navigation: true
   navbar:
     left:
