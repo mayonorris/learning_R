@@ -1,0 +1,159 @@
+---
+title: "2.7 Mini-projet : une enquête nutritionnelle"
+subtitle: "Module 2 · Structures de données · 15 minutes"
+format:
+  live-html:
+    theme: [cosmo, ../../assets/theme.scss]
+    include-after-body: ../../assets/progression.html
+engine: knitr
+---
+
+{{< include ../../_extensions/r-wasm/live/_knitr.qmd >}}
+
+::: {.callout-note title="Objectif"}
+Réunir le module 2 : enrichir un data frame, résumer une variable par groupe et
+croiser deux variables qualitatives.
+:::
+
+## La situation
+
+Vous analysez l'enquête des leçons précédentes : dix enfants de 3 à 4 ans,
+pesés et mesurés en zone rurale et urbaine (données d'exemple). Votre
+responsable vous demande l'indice de masse corporelle (IMC) et une comparaison
+entre zones.
+
+```{r}
+enfants <- data.frame(
+  sexe   = c("F", "F", "G", "F", "G", "G", "G", "G", "G", "G"),
+  zone   = c("Rurale", "Rurale", "Rurale", "Rurale", "Urbaine",
+             "Rurale", "Urbaine", "Rurale", "Rurale", "Rurale"),
+  poids  = c(16, 14, 13.5, 15.4, 16.5, 16, 17, 14.8, 17, 16.7),
+  taille = c(100, 97, 95.5, 101, 100, 98.5, 103, 98, 101.5, 100)
+)
+```
+
+L'IMC se calcule ainsi : poids en kilogrammes divisé par le carré de la taille
+en mètres.
+
+::: {.callout-warning title="Prudence"}
+Chez l'enfant, l'interprétation de l'IMC dépend de l'âge et du sexe, avec des
+courbes de référence. Ici, on se contente de calculer l'IMC et de comparer les
+groupes, sans conclure sur l'état nutritionnel.
+:::
+
+## Étape 1 : ajouter l'IMC
+
+Ajoutez la colonne `imc`, puis calculez l'IMC moyen des dix enfants.
+
+```{webr}
+#| exercise: ex_imc
+enfants <- data.frame(
+  zone   = c("Rurale", "Rurale", "Rurale", "Rurale", "Urbaine",
+             "Rurale", "Urbaine", "Rurale", "Rurale", "Rurale"),
+  poids  = c(16, 14, 13.5, 15.4, 16.5, 16, 17, 14.8, 17, 16.7),
+  taille = c(100, 97, 95.5, 101, 100, 98.5, 103, 98, 101.5, 100)
+)
+enfants$imc <- enfants$poids / (______)^2
+mean(enfants$imc)
+```
+
+```{webr}
+#| exercise: ex_imc
+#| check: true
+poids <- c(16, 14, 13.5, 15.4, 16.5, 16, 17, 14.8, 17, 16.7)
+taille <- c(100, 97, 95.5, 101, 100, 98.5, 103, 98, 101.5, 100)
+attendu <- mean(poids / (taille / 100)^2)
+if (isTRUE(all.equal(.result, attendu))) {
+  list(correct = TRUE, message = "Bravo : l'IMC moyen est d'environ 15,8 kg/m².")
+} else if (isTRUE(all.equal(.result, mean(poids / taille^2)))) {
+  list(correct = FALSE, message = "La taille est en centimètres : divisez-la par 100 pour l'avoir en mètres.")
+} else {
+  list(correct = FALSE, message = "Pas encore. Le carré porte sur la taille en mètres : taille / 100.")
+}
+```
+
+::: {.hint exercise="ex_imc"}
+La taille est en centimètres : `enfants$taille / 100` la donne en mètres.
+:::
+
+::: {.solution exercise="ex_imc"}
+```r
+enfants$imc <- enfants$poids / (enfants$taille / 100)^2
+mean(enfants$imc)
+```
+:::
+
+## Étape 2 : comparer les zones
+
+`tapply(x, groupe, fonction)` applique une fonction à `x` pour chaque modalité
+du groupe. Calculez l'IMC moyen par zone.
+
+```{webr}
+#| exercise: ex_zone
+enfants <- data.frame(
+  zone   = c("Rurale", "Rurale", "Rurale", "Rurale", "Urbaine",
+             "Rurale", "Urbaine", "Rurale", "Rurale", "Rurale"),
+  poids  = c(16, 14, 13.5, 15.4, 16.5, 16, 17, 14.8, 17, 16.7),
+  taille = c(100, 97, 95.5, 101, 100, 98.5, 103, 98, 101.5, 100)
+)
+enfants$imc <- enfants$poids / (enfants$taille / 100)^2
+tapply(enfants$imc, ______, mean)
+```
+
+```{webr}
+#| exercise: ex_zone
+#| check: true
+zone <- c("Rurale", "Rurale", "Rurale", "Rurale", "Urbaine",
+          "Rurale", "Urbaine", "Rurale", "Rurale", "Rurale")
+poids <- c(16, 14, 13.5, 15.4, 16.5, 16, 17, 14.8, 17, 16.7)
+taille <- c(100, 97, 95.5, 101, 100, 98.5, 103, 98, 101.5, 100)
+attendu <- tapply(poids / (taille / 100)^2, zone, mean)
+if (isTRUE(all.equal(as.numeric(.result), as.numeric(attendu))) && length(.result) == 2) {
+  list(correct = TRUE, message = "Bravo : un IMC moyen par zone. Avec seulement 2 enfants en zone urbaine, la comparaison reste fragile.")
+} else {
+  list(correct = FALSE, message = "Pas encore. Le deuxième argument est la colonne des groupes : enfants$zone.")
+}
+```
+
+::: {.hint exercise="ex_zone"}
+Le groupe est la colonne `zone` : `enfants$zone`.
+:::
+
+::: {.solution exercise="ex_zone"}
+```r
+tapply(enfants$imc, enfants$zone, mean)
+```
+:::
+
+## Étape 3 : croiser deux variables
+
+`table()` avec deux variables donne un **tableau de contingence** :
+
+```{r}
+table(enfants$sexe, enfants$zone)
+```
+
+Chaque case compte les enfants qui ont à la fois ce sexe et cette zone. Vous
+retrouverez ces tableaux, et le test du χ², dans le module 5.
+
+## Pour aller plus loin
+
+Avec ces données, essayez ici :
+
+- le poids moyen par sexe, avec `tapply()` ;
+- la liste des enfants dont l'IMC dépasse la moyenne ;
+- un facteur `zone` avec `factor()`, puis ses proportions avec `prop.table()`.
+
+```{webr}
+enfants <- data.frame(
+  sexe  = c("F", "F", "G", "F", "G", "G", "G", "G", "G", "G"),
+  poids = c(16, 14, 13.5, 15.4, 16.5, 16, 17, 14.8, 17, 16.7)
+)
+tapply(enfants$poids, enfants$sexe, mean)
+```
+
+## Bilan du module 2
+
+Vous savez maintenant manipuler matrices, facteurs, listes et data frames. Le
+module 3 apprend à importer vos propres fichiers (CSV, Excel, Stata, SPSS) et
+à les préparer pour l'analyse.

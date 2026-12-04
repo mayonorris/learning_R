@@ -12,6 +12,7 @@ navigateur grâce à [webR](https://docs.r-wasm.org/webr/) et à l'extension
 - `progression.qmd`, `communaute.qmd` : ma progression, communauté et FAQ
 - `modules/00-demarrer/` : module 0, 4 leçons
 - `modules/01-initiation/` : module 1, 7 leçons
+- `modules/02-structures/` : module 2, 7 leçons
 - `assets/theme.scss` : couleurs et typographie
 - `assets/progression.html` : inclus dans chaque page ; progression et série de
   jours (stockées dans le navigateur), code de reprise, partage WhatsApp et

@@ -1,0 +1,144 @@
+---
+title: "2.2 Calculer avec des matrices"
+subtitle: "Module 2 · Structures de données · 10 minutes"
+format:
+  live-html:
+    theme: [cosmo, ../../assets/theme.scss]
+    include-after-body: ../../assets/progression.html
+engine: knitr
+---
+
+{{< include ../../_extensions/r-wasm/live/_knitr.qmd >}}
+
+::: {.callout-note title="Objectif"}
+Faire des calculs case par case, des produits matriciels et des résumés par
+ligne ou par colonne.
+:::
+
+## Case par case
+
+Les opérations `+`, `-`, `*`, `/` et `^` s'appliquent à chaque case :
+
+```{r}
+ventes <- matrix(c(12, 8, 15, 10, 9, 14), nrow = 2, byrow = TRUE,
+                 dimnames = list(c("Lundi", "Mardi"), c("Riz", "Maïs", "Mil")))
+ventes * 2
+ventes^2
+```
+
+::: {.callout-warning title="M^2 n'est pas M × M"}
+`ventes^2` met chaque case au carré. Le produit matriciel s'écrit `%*%`.
+:::
+
+## Le produit matriciel `%*%`
+
+Avec le prix d'un sac de chaque produit (en FCFA), le produit matriciel donne
+la recette de chaque jour :
+
+```{r}
+prix <- c(Riz = 500, Maïs = 300, Mil = 400)
+ventes %*% prix
+```
+
+Pour chaque jour, R multiplie les ventes par les prix, puis additionne. Le
+nombre de colonnes de la première matrice doit être égal au nombre de lignes
+de la seconde.
+
+## Le même calcul avec des boucles
+
+Voici ce que fait `%*%`, écrit avec trois boucles `for` :
+
+```{r}
+produit_matrices <- function(A, B) {
+  if (ncol(A) != nrow(B)) {
+    stop("Le nombre de colonnes de A doit être égal au nombre de lignes de B.")
+  }
+  resultat <- matrix(0, nrow(A), ncol(B))
+  for (i in 1:nrow(A)) {
+    for (j in 1:ncol(B)) {
+      for (k in 1:ncol(A)) {
+        resultat[i, j] <- resultat[i, j] + A[i, k] * B[k, j]
+      }
+    }
+  }
+  resultat
+}
+
+A <- matrix(1:6, nrow = 2)
+B <- matrix(c(1, 2, 3, 4, 0, 1), nrow = 3)
+produit_matrices(A, B)
+A %*% B
+```
+
+Les deux résultats sont identiques ; `%*%` est simplement plus court et plus
+rapide.
+
+## Transposée, déterminant, inverse
+
+```{r}
+X <- matrix(c(1, 5, 5, 0,
+              0, 5, 6, 1,
+              3, 0, 3, 3,
+              4, 4, 4, 2), nrow = 4, byrow = TRUE)
+t(X)          # transposée : les lignes deviennent des colonnes
+det(X)        # déterminant
+diag(X)       # diagonale
+round(solve(X), 3)   # inverse (existe si le déterminant n'est pas nul)
+```
+
+`diag(3)` crée la matrice identité d'ordre 3.
+
+## Résumer par ligne ou par colonne
+
+```{r}
+rowSums(ventes)      # total par jour
+colMeans(ventes)     # moyenne par produit
+apply(ventes, 2, max)   # 1 = par ligne, 2 = par colonne
+```
+
+`apply()` applique n'importe quelle fonction à chaque ligne (`1`) ou à chaque
+colonne (`2`).
+
+## Exercice
+
+Calculez la recette de chaque jour, en FCFA, avec le produit matriciel.
+
+```{webr}
+#| exercise: ex_recette
+ventes <- matrix(c(12, 8, 15, 10, 9, 14), nrow = 2, byrow = TRUE,
+                 dimnames = list(c("Lundi", "Mardi"), c("Riz", "Maïs", "Mil")))
+prix <- c(Riz = 500, Maïs = 300, Mil = 400)
+ventes ______ prix
+```
+
+```{webr}
+#| exercise: ex_recette
+#| check: true
+if (isTRUE(all.equal(as.numeric(.result), c(14400, 13300)))) {
+  list(correct = TRUE, message = "Bravo : 14 400 FCFA le lundi, 13 300 FCFA le mardi.")
+} else if (is.matrix(.result) && all(dim(.result) == c(2, 3))) {
+  list(correct = FALSE, message = "Vous avez multiplié case par case. Le produit matriciel s'écrit %*%.")
+} else {
+  list(correct = FALSE, message = "Pas encore. Utilisez l'opérateur du produit matriciel.")
+}
+```
+
+::: {.hint exercise="ex_recette"}
+Le produit matriciel s'écrit avec trois caractères : `%*%`.
+:::
+
+::: {.solution exercise="ex_recette"}
+```r
+ventes <- matrix(c(12, 8, 15, 10, 9, 14), nrow = 2, byrow = TRUE,
+                 dimnames = list(c("Lundi", "Mardi"), c("Riz", "Maïs", "Mil")))
+prix <- c(Riz = 500, Maïs = 300, Mil = 400)
+ventes %*% prix
+```
+:::
+
+## À retenir
+
+- `+`, `*`, `^` calculent case par case ; `%*%` fait le produit matriciel.
+- `t()`, `det()`, `solve()` et `diag()` donnent la transposée, le déterminant,
+  l'inverse et la diagonale.
+- `rowSums()`, `colMeans()` et `apply()` résument par ligne ou par colonne.

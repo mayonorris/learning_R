@@ -25,7 +25,8 @@ format:
 | --- | --- | --- |
 | [Module 0 · Démarrer](modules/00-demarrer/index.qmd) | À quoi sert R, premiers calculs, installation, aide et messages d'erreur | 4 |
 | [Module 1 · Initiation](modules/01-initiation/index.qmd) | Types, vecteurs, fonctions de base, conditions, boucles, vos propres fonctions | 7 |
+| [Module 2 · Structures de données](modules/02-structures/index.qmd) | Matrices, facteurs, listes, data frames, une enquête nutritionnelle | 7 |
 
-Les modules suivants (structures de données, manipulation, visualisation,
-analyse, reporting, Shiny) arrivent progressivement. Voir le
+Les modules suivants (manipulation, visualisation, analyse, reporting,
+Shiny) arrivent progressivement. Voir le
 [cursus complet](cursus.qmd).

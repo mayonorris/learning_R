@@ -1,0 +1,103 @@
+---
+title: "2.4 Listes"
+subtitle: "Module 2 · Structures de données · 10 minutes"
+format:
+  live-html:
+    theme: [cosmo, ../../assets/theme.scss]
+    include-after-body: ../../assets/progression.html
+engine: knitr
+---
+
+{{< include ../../_extensions/r-wasm/live/_knitr.qmd >}}
+
+::: {.callout-note title="Objectif"}
+Regrouper des objets de types différents dans une liste, et retrouver chaque
+élément.
+:::
+
+## Des objets différents dans un même conteneur
+
+Un vecteur et une matrice n'ont qu'un seul type. Une **liste** peut tout
+contenir : du texte, des vecteurs, des matrices, et même d'autres listes.
+
+```{r}
+etudiante <- list(nom = "Afi",
+                  notes = c(12, 15, 9),
+                  ville = "Lomé",
+                  boursiere = TRUE)
+etudiante
+```
+
+## Retrouver un élément
+
+```{r}
+etudiante$notes          # par son nom, avec $
+etudiante[["ville"]]     # par son nom, avec [[ ]]
+etudiante[[2]]           # par sa position
+```
+
+`[[ ]]` renvoie l'élément lui-même. Un seul crochet, `[ ]`, renvoie une
+**sous-liste** :
+
+```{r}
+class(etudiante[[2]])
+class(etudiante[2])
+```
+
+## Modifier une liste
+
+```{r}
+etudiante$notes <- c(etudiante$notes, 14)   # ajouter une note
+etudiante$niveau <- "Licence 2"             # ajouter un élément
+names(etudiante)
+length(etudiante)
+```
+
+`str()` affiche la structure d'une liste de façon compacte :
+
+```{r}
+str(etudiante)
+```
+
+::: {.callout-tip title="Pourquoi c'est important"}
+Beaucoup de fonctions de R renvoient leurs résultats sous forme de liste : un
+test statistique, un modèle de régression. Savoir lire une liste, c'est savoir
+retrouver ces résultats.
+:::
+
+## Exercice
+
+Calculez la moyenne des notes de l'étudiante.
+
+```{webr}
+#| exercise: ex_liste
+etudiante <- list(nom = "Afi", notes = c(12, 15, 9), ville = "Lomé")
+mean(etudiante______)
+```
+
+```{webr}
+#| exercise: ex_liste
+#| check: true
+if (isTRUE(all.equal(.result, 12))) {
+  list(correct = TRUE, message = "Bravo : la moyenne d'Afi est de 12.")
+} else {
+  list(correct = FALSE, message = "Pas encore 12. Retrouvez l'élément « notes » avec $ ou [[ ]].")
+}
+```
+
+::: {.hint exercise="ex_liste"}
+Collez `$notes` juste après le nom de la liste.
+:::
+
+::: {.solution exercise="ex_liste"}
+```r
+etudiante <- list(nom = "Afi", notes = c(12, 15, 9), ville = "Lomé")
+mean(etudiante$notes)
+```
+:::
+
+## À retenir
+
+- `list()` regroupe des objets de types différents, nommés ou non.
+- `$nom` et `[["nom"]]` renvoient un élément ; `[ ]` renvoie une sous-liste.
+- `names()`, `length()` et `str()` décrivent une liste.

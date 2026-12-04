@@ -1,0 +1,121 @@
+---
+title: "2.5 Data frames : créer et explorer"
+subtitle: "Module 2 · Structures de données · 10 minutes"
+format:
+  live-html:
+    theme: [cosmo, ../../assets/theme.scss]
+    include-after-body: ../../assets/progression.html
+engine: knitr
+---
+
+{{< include ../../_extensions/r-wasm/live/_knitr.qmd >}}
+
+::: {.callout-note title="Objectif"}
+Créer un data frame et en avoir une vue d'ensemble en quelques fonctions.
+:::
+
+## Le tableau de données
+
+Un **data frame** est le tableau que vous connaissez dans Excel : une ligne par
+individu, une colonne par variable. Chaque colonne a son propre type.
+
+Voici dix enfants de 3 à 4 ans, pesés et mesurés lors d'une enquête
+(données d'exemple).
+
+```{r}
+enfants <- data.frame(
+  prenom = c("Afi", "Yawa", "Koffi", "Abla", "Kodjo",
+             "Mawuli", "Sena", "Edem", "Komlan", "Kossi"),
+  sexe   = c("F", "F", "G", "F", "G", "G", "G", "G", "G", "G"),
+  zone   = c("Rurale", "Rurale", "Rurale", "Rurale", "Urbaine",
+             "Rurale", "Urbaine", "Rurale", "Rurale", "Rurale"),
+  poids  = c(16, 14, 13.5, 15.4, 16.5, 16, 17, 14.8, 17, 16.7),       # kg
+  taille = c(100, 97, 95.5, 101, 100, 98.5, 103, 98, 101.5, 100)      # cm
+)
+enfants
+```
+
+`sexe` vaut `F` pour fille et `G` pour garçon. Chaque colonne est un vecteur,
+et tous les vecteurs ont la même longueur.
+
+## Une vue d'ensemble
+
+```{r}
+head(enfants, 3)     # les 3 premières lignes
+dim(enfants)         # lignes, colonnes
+names(enfants)       # noms des colonnes
+str(enfants)         # type de chaque colonne
+```
+
+`tail()` montre les dernières lignes, `nrow()` et `ncol()` comptent les lignes
+et les colonnes. Dans RStudio, `View(enfants)` ouvre le tableau dans un onglet.
+
+## Le résumé statistique
+
+```{r}
+summary(enfants)
+```
+
+Pour chaque colonne numérique : minimum, quartiles, médiane, moyenne et
+maximum. Les colonnes de texte affichent seulement leur longueur.
+
+## Une colonne, c'est un vecteur
+
+`$` extrait une colonne, et tout ce que vous savez faire avec un vecteur
+s'applique :
+
+```{r}
+enfants$poids
+mean(enfants$poids)
+max(enfants$taille)
+table(enfants$sexe)
+```
+
+::: {.callout-tip title="Data frame et liste"}
+Un data frame est une liste dont tous les éléments ont la même longueur.
+C'est pourquoi `$` et `[[ ]]` marchent comme pour les listes.
+:::
+
+## Exercice
+
+Calculez le poids moyen des dix enfants.
+
+```{webr}
+#| exercise: ex_poids
+enfants <- data.frame(
+  sexe   = c("F", "F", "G", "F", "G", "G", "G", "G", "G", "G"),
+  poids  = c(16, 14, 13.5, 15.4, 16.5, 16, 17, 14.8, 17, 16.7),
+  taille = c(100, 97, 95.5, 101, 100, 98.5, 103, 98, 101.5, 100)
+)
+mean(______)
+```
+
+```{webr}
+#| exercise: ex_poids
+#| check: true
+if (isTRUE(all.equal(.result, 15.69))) {
+  list(correct = TRUE, message = "Bravo : le poids moyen est de 15,69 kg.")
+} else if (isTRUE(all.equal(.result, 99.45))) {
+  list(correct = FALSE, message = "C'est la taille moyenne. Choisissez la colonne poids.")
+} else {
+  list(correct = FALSE, message = "Pas encore. Extrayez la colonne avec $ : enfants$...")
+}
+```
+
+::: {.hint exercise="ex_poids"}
+Une colonne s'extrait avec `$` : `enfants$poids`.
+:::
+
+::: {.solution exercise="ex_poids"}
+```r
+mean(enfants$poids)
+```
+:::
+
+## À retenir
+
+- `data.frame()` crée un tableau : une ligne par individu, une colonne par
+  variable.
+- `head()`, `dim()`, `names()`, `str()` et `summary()` donnent une vue
+  d'ensemble.
+- `df$colonne` extrait une colonne, qui est un vecteur.
