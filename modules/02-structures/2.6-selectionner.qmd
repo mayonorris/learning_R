@@ -1,0 +1,118 @@
+---
+title: "2.6 Data frames : choisir et transformer"
+subtitle: "Module 2 · Structures de données · 10 minutes"
+format:
+  live-html:
+    theme: [cosmo, ../../assets/theme.scss]
+    include-after-body: ../../assets/progression.html
+engine: knitr
+---
+
+{{< include ../../_extensions/r-wasm/live/_knitr.qmd >}}
+
+::: {.callout-note title="Objectif"}
+Choisir des lignes et des colonnes, filtrer selon une condition, ajouter une
+colonne et trier.
+:::
+
+```{r}
+#| echo: false
+enfants <- data.frame(
+  prenom = c("Afi", "Yawa", "Koffi", "Abla", "Kodjo",
+             "Mawuli", "Sena", "Edem", "Komlan", "Kossi"),
+  sexe   = c("F", "F", "G", "F", "G", "G", "G", "G", "G", "G"),
+  zone   = c("Rurale", "Rurale", "Rurale", "Rurale", "Urbaine",
+             "Rurale", "Urbaine", "Rurale", "Rurale", "Rurale"),
+  poids  = c(16, 14, 13.5, 15.4, 16.5, 16, 17, 14.8, 17, 16.7),
+  taille = c(100, 97, 95.5, 101, 100, 98.5, 103, 98, 101.5, 100)
+)
+```
+
+On reprend le data frame `enfants` de la leçon précédente.
+
+## Lignes et colonnes
+
+Comme pour une matrice : `df[lignes, colonnes]`.
+
+```{r}
+enfants[2, ]                          # la 2e ligne
+enfants[1:3, c("prenom", "poids")]    # 3 lignes, 2 colonnes
+enfants[, "taille"]                   # une colonne, comme enfants$taille
+```
+
+## Filtrer avec une condition
+
+Une condition sur une colonne garde les lignes qui la respectent :
+
+```{r}
+enfants[enfants$sexe == "F", ]
+enfants[enfants$poids > 16 & enfants$zone == "Rurale", c("prenom", "poids")]
+```
+
+N'oubliez pas la virgule : la condition porte sur les **lignes**, et la place
+vide après la virgule garde **toutes les colonnes**.
+
+`subset()` écrit la même chose plus simplement :
+
+```{r}
+subset(enfants, sexe == "F", select = c(prenom, taille))
+```
+
+## Ajouter une colonne
+
+Il suffit d'affecter un vecteur de la bonne longueur à un nouveau nom :
+
+```{r}
+enfants$taille_m <- enfants$taille / 100
+head(enfants, 3)
+```
+
+## Trier
+
+`order()` donne l'ordre des lignes ; on l'utilise entre crochets :
+
+```{r}
+enfants[order(enfants$poids, decreasing = TRUE), c("prenom", "poids")]
+```
+
+## Exercice
+
+Calculez la taille moyenne des filles.
+
+```{webr}
+#| exercise: ex_filles
+enfants <- data.frame(
+  sexe   = c("F", "F", "G", "F", "G", "G", "G", "G", "G", "G"),
+  taille = c(100, 97, 95.5, 101, 100, 98.5, 103, 98, 101.5, 100)
+)
+mean(enfants$taille[enfants$sexe == ______])
+```
+
+```{webr}
+#| exercise: ex_filles
+#| check: true
+if (isTRUE(all.equal(.result, 298 / 3))) {
+  list(correct = TRUE, message = "Bravo : les filles mesurent 99,3 cm en moyenne.")
+} else if (isTRUE(all.equal(.result, 99.5))) {
+  list(correct = FALSE, message = "C'est la taille moyenne des garçons. La modalité des filles est \"F\".")
+} else {
+  list(correct = FALSE, message = "Pas encore. La modalité s'écrit entre guillemets.")
+}
+```
+
+::: {.hint exercise="ex_filles"}
+Remplacez `______` par la modalité des filles, entre guillemets : `"F"`.
+:::
+
+::: {.solution exercise="ex_filles"}
+```r
+mean(enfants$taille[enfants$sexe == "F"])
+```
+:::
+
+## À retenir
+
+- `df[lignes, colonnes]` choisit ; une place vide veut dire « tout ».
+- `df[condition, ]` filtre les lignes ; `subset()` fait de même.
+- `df$nouvelle <- ...` ajoute une colonne.
+- `df[order(df$colonne), ]` trie les lignes.

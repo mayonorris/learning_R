@@ -1,0 +1,116 @@
+---
+title: "2.1 Matrices : créer et lire"
+subtitle: "Module 2 · Structures de données · 10 minutes"
+format:
+  live-html:
+    theme: [cosmo, ../../assets/theme.scss]
+    include-after-body: ../../assets/progression.html
+engine: knitr
+---
+
+{{< include ../../_extensions/r-wasm/live/_knitr.qmd >}}
+
+::: {.callout-note title="Objectif"}
+Créer une matrice, nommer ses lignes et ses colonnes, et lire une case.
+:::
+
+## Un tableau d'un seul type
+
+Une boutique note ses ventes de riz, de maïs et de mil (en sacs) le lundi et
+le mardi. Une **matrice** range ces nombres en lignes et en colonnes.
+
+```{r}
+ventes <- matrix(c(12, 8, 15,
+                   10, 9, 14),
+                 nrow = 2, byrow = TRUE)
+ventes
+```
+
+Comme un vecteur, une matrice ne contient qu'un seul type : ici des nombres.
+
+## Remplir par ligne ou par colonne
+
+`matrix()` remplit **colonne par colonne** par défaut. `byrow = TRUE` remplit
+ligne par ligne :
+
+```{r}
+matrix(1:6, nrow = 2)                 # par colonne
+matrix(1:6, nrow = 2, byrow = TRUE)   # par ligne
+```
+
+`nrow` fixe le nombre de lignes ; `ncol` fait de même pour les colonnes.
+
+## Nommer les lignes et les colonnes
+
+```{r}
+dimnames(ventes) <- list(c("Lundi", "Mardi"), c("Riz", "Maïs", "Mil"))
+ventes
+dim(ventes)   # nombre de lignes, puis de colonnes
+```
+
+## Lire une case, une ligne, une colonne
+
+Entre crochets, la ligne vient d'abord, puis la colonne : `M[ligne, colonne]`.
+
+```{r}
+ventes[2, 3]          # mardi, mil
+ventes["Mardi", "Mil"]
+ventes["Lundi", ]     # toute la ligne du lundi
+ventes[, "Riz"]       # toute la colonne du riz
+```
+
+Laisser une place vide devant ou après la virgule veut dire « toutes les
+lignes » ou « toutes les colonnes ».
+
+## Assembler des vecteurs
+
+`rbind()` empile des vecteurs en lignes, `cbind()` les juxtapose en colonnes :
+
+```{r}
+lundi <- c(Riz = 12, Maïs = 8, Mil = 15)
+mardi <- c(Riz = 10, Maïs = 9, Mil = 14)
+rbind(lundi, mardi)
+```
+
+## Exercice
+
+Calculez le nombre total de sacs vendus le mardi, tous produits confondus.
+
+```{webr}
+#| exercise: ex_mardi
+ventes <- matrix(c(12, 8, 15, 10, 9, 14), nrow = 2, byrow = TRUE,
+                 dimnames = list(c("Lundi", "Mardi"), c("Riz", "Maïs", "Mil")))
+sum(ventes[______])
+```
+
+```{webr}
+#| exercise: ex_mardi
+#| check: true
+if (isTRUE(all.equal(.result, 33))) {
+  list(correct = TRUE, message = "Bravo : 33 sacs vendus le mardi.")
+} else if (isTRUE(all.equal(.result, 35))) {
+  list(correct = FALSE, message = "C'est le total du lundi. Choisissez la ligne « Mardi ».")
+} else {
+  list(correct = FALSE, message = "Pas encore 33. Prenez toute la ligne du mardi : ligne d'abord, puis une virgule.")
+}
+```
+
+::: {.hint exercise="ex_mardi"}
+Pour toute une ligne, écrivez son nom puis une virgule, sans rien après :
+`ventes["Mardi", ]`.
+:::
+
+::: {.solution exercise="ex_mardi"}
+```r
+ventes <- matrix(c(12, 8, 15, 10, 9, 14), nrow = 2, byrow = TRUE,
+                 dimnames = list(c("Lundi", "Mardi"), c("Riz", "Maïs", "Mil")))
+sum(ventes["Mardi", ])
+```
+:::
+
+## À retenir
+
+- `matrix(valeurs, nrow = , byrow = )` crée une matrice d'un seul type.
+- `dimnames()` nomme les lignes et les colonnes ; `dim()` donne la taille.
+- `M[ligne, colonne]` lit une case ; une place vide veut dire « tout ».
+- `rbind()` et `cbind()` assemblent des vecteurs.

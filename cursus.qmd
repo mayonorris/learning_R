@@ -4,13 +4,14 @@ subtitle: "Neuf modules et un parcours métier, du premier code à vos propres a
 format:
   html:
     theme: [cosmo, assets/theme.scss]
+    include-after-body: assets/progression.html
 ---
 
 | Module | Contenu | Accès | État |
 | --- | --- | --- | --- |
 | [0 · Démarrer](modules/00-demarrer/index.qmd) | À quoi sert R, premiers calculs, installation, aide | Gratuit | Disponible |
 | [1 · Initiation](modules/01-initiation/index.qmd) | Types, vecteurs, conditions, boucles, fonctions | Gratuit | Disponible |
-| 2 · Structures de données | Matrices, facteurs, listes, data frames | Gratuit | Bientôt |
+| [2 · Structures de données](modules/02-structures/index.qmd) | Matrices, facteurs, listes, data frames | Gratuit | Disponible |
 | 3 · Manipulation de données | Importer et exporter (CSV, Excel, Stata, SPSS), filtrer, résumer | Gratuit | Bientôt |
 | 4 · Visualisation | `plot()` puis ggplot2 | Freemium | Bientôt |
 | 5 · Analyse de données | Statistique descriptive, tests du χ² et de Student | Freemium | Bientôt |

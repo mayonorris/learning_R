@@ -5,8 +5,11 @@ project:
   render:
     - index.qmd
     - cursus.qmd
+    - progression.qmd
+    - communaute.qmd
     - "modules/00-demarrer/*.qmd"
     - "modules/01-initiation/*.qmd"
+    - "modules/02-structures/*.qmd"
 
 lang: fr
 
@@ -19,6 +22,10 @@ website:
         href: index.qmd
       - text: "Cursus"
         href: cursus.qmd
+      - text: "Ma progression"
+        href: progression.qmd
+      - text: "Communauté"
+        href: communaute.qmd
   sidebar:
     - title: "Cursus"
       style: docked
@@ -40,3 +47,13 @@ website:
             - modules/01-initiation/1.5-boucles.qmd
             - modules/01-initiation/1.6-ecrire-ses-fonctions.qmd
             - modules/01-initiation/1.7-mini-projet.qmd
+        - section: "Module 2 · Structures de données"
+          href: modules/02-structures/index.qmd
+          contents:
+            - modules/02-structures/2.1-matrices.qmd
+            - modules/02-structures/2.2-calcul-matriciel.qmd
+            - modules/02-structures/2.3-facteurs.qmd
+            - modules/02-structures/2.4-listes.qmd
+            - modules/02-structures/2.5-data-frames.qmd
+            - modules/02-structures/2.6-selectionner.qmd
+            - modules/02-structures/2.7-mini-projet.qmd

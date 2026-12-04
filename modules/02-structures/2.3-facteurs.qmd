@@ -1,0 +1,115 @@
+---
+title: "2.3 Facteurs"
+subtitle: "Module 2 · Structures de données · 10 minutes"
+format:
+  live-html:
+    theme: [cosmo, ../../assets/theme.scss]
+    include-after-body: ../../assets/progression.html
+engine: knitr
+---
+
+{{< include ../../_extensions/r-wasm/live/_knitr.qmd >}}
+
+::: {.callout-note title="Objectif"}
+Coder une variable qualitative avec un facteur, ordonner ses modalités et les
+compter.
+:::
+
+## Une variable qualitative
+
+Le sexe, la zone de résidence ou le niveau d'études sont des variables
+**qualitatives** : leurs valeurs sont des catégories, appelées **modalités**.
+En R, on les range dans un **facteur**.
+
+```{r}
+zone <- factor(c("Urbaine", "Rurale", "Rurale", "Urbaine", "Rurale"))
+zone
+levels(zone)    # les modalités
+nlevels(zone)   # leur nombre
+```
+
+Les modalités sont classées par ordre alphabétique : « Rurale » avant
+« Urbaine ».
+
+## Compter les modalités
+
+```{r}
+table(zone)
+prop.table(table(zone))   # proportions
+```
+
+## Des modalités ordonnées
+
+Pour une variable dont les modalités ont un ordre (un niveau d'études, une
+mention), utilisez `ordered()` et précisez l'ordre avec `levels` :
+
+```{r}
+niveau <- ordered(c("Master", "Licence", "Doctorat", "Licence"),
+                  levels = c("Licence", "Master", "Doctorat"))
+niveau
+niveau > "Licence"
+```
+
+On peut alors comparer les modalités entre elles.
+
+## Changer les étiquettes
+
+`labels` remplace des codes par des libellés lisibles :
+
+```{r}
+sexe <- factor(c("F", "G", "G", "F"), levels = c("F", "G"),
+               labels = c("Fille", "Garçon"))
+sexe
+```
+
+`gl()` génère un facteur en répétant des modalités, utile pour un plan
+d'expérience :
+
+```{r}
+gl(2, 3, labels = c("Témoin", "Traité"))
+```
+
+::: {.callout-tip title="Astuce"}
+Un facteur est un vecteur particulier : les opérations sur les vecteurs
+(sélection, `length()`, `%in%`…) marchent aussi.
+:::
+
+## Exercice
+
+Combien d'enquêtés vivent en zone rurale ? Utilisez `table()`.
+
+```{webr}
+#| exercise: ex_rurale
+zone <- factor(c("Urbaine", "Rurale", "Rurale", "Urbaine", "Rurale", "Rurale"))
+table(zone)[______]
+```
+
+```{webr}
+#| exercise: ex_rurale
+#| check: true
+if (isTRUE(all.equal(as.numeric(.result), 4))) {
+  list(correct = TRUE, message = "Bravo : 4 enquêtés vivent en zone rurale.")
+} else if (isTRUE(all.equal(as.numeric(.result), 2))) {
+  list(correct = FALSE, message = "C'est le nombre d'urbains. Choisissez la modalité « Rurale ».")
+} else {
+  list(correct = FALSE, message = "Pas encore. Entre crochets, mettez le nom de la modalité, entre guillemets.")
+}
+```
+
+::: {.hint exercise="ex_rurale"}
+Le résultat de `table()` se lit par le nom de la modalité : `["Rurale"]`.
+:::
+
+::: {.solution exercise="ex_rurale"}
+```r
+zone <- factor(c("Urbaine", "Rurale", "Rurale", "Urbaine", "Rurale", "Rurale"))
+table(zone)["Rurale"]
+```
+:::
+
+## À retenir
+
+- `factor()` code une variable qualitative ; `levels()` liste ses modalités.
+- `table()` compte les modalités, `prop.table()` donne les proportions.
+- `ordered()` crée un facteur dont les modalités ont un ordre.
+- `labels` remplace des codes par des libellés.

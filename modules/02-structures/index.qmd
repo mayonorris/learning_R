@@ -1,0 +1,41 @@
+---
+title: "Module 2 · Structures de données"
+subtitle: "7 leçons · environ 75 minutes · Gratuit"
+format:
+  html:
+    theme: [cosmo, ../../assets/theme.scss]
+    include-after-body: ../../assets/progression.html
+---
+
+Les vecteurs ne suffisent pas pour un vrai jeu de données. Ce module présente
+les quatre structures que vous utiliserez tous les jours : matrices, facteurs,
+listes et data frames.
+
+## Ce que vous saurez faire
+
+- Créer une matrice, la lire et calculer avec
+- Coder une variable qualitative avec un facteur et compter ses modalités
+- Regrouper des objets différents dans une liste
+- Créer, explorer, filtrer et enrichir un data frame
+
+## Prérequis
+
+[Module 1 · Initiation](../01-initiation/index.qmd), en particulier les
+vecteurs et les conditions.
+
+## Leçons
+
+| Leçon | Durée |
+| --- | --- |
+| [2.1 Matrices : créer et lire](2.1-matrices.qmd) | 10 min |
+| [2.2 Calculer avec des matrices](2.2-calcul-matriciel.qmd) | 10 min |
+| [2.3 Facteurs](2.3-facteurs.qmd) | 10 min |
+| [2.4 Listes](2.4-listes.qmd) | 10 min |
+| [2.5 Data frames : créer et explorer](2.5-data-frames.qmd) | 10 min |
+| [2.6 Data frames : choisir et transformer](2.6-selectionner.qmd) | 10 min |
+| [2.7 Mini-projet : une enquête nutritionnelle](2.7-mini-projet.qmd) | 15 min |
+
+::: {.callout-note appearance="minimal"}
+Ce module s'appuie sur le support de formation « R for Data Science »
+(IMSP-CEA, décembre 2023) de Mayo T. Norris Kadanga.
+:::
