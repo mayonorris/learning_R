@@ -12,6 +12,8 @@ navigateur grâce à [webR](https://docs.r-wasm.org/webr/) et à l'extension
 
 - `index.qmd`, `cursus.qmd` : accueil et catalogue des modules
 - `progression.qmd`, `communaute.qmd` : ma progression, communauté et FAQ
+- `classe.qmd` : suivi de la classe pour les enseignants, à partir des codes de
+  reprise de leurs étudiants
 - `modules/00-demarrer/` : module 0, 4 leçons
 - `modules/01-initiation/` : module 1, 7 leçons
 - `modules/02-structures/` : module 2, 7 leçons
@@ -22,7 +24,8 @@ navigateur grâce à [webR](https://docs.r-wasm.org/webr/) et à l'extension
 - `modules/05-textes/` : module 5 (stringr et regex), même organisation : leçon
   5.1 complète, aperçus des leçons Pro 5.2 à 5.7
 - `data/` : jeux de données des leçons, données d'exemple inventées
-- `_variables.yml` : lien du groupe WhatsApp, modifiable sans toucher aux pages
+- `_variables.yml` : lien du groupe WhatsApp, promotion datée (nom, premier jour,
+  groupe) et formulaire « me prévenir », modifiables sans toucher aux pages
 - `assets/theme.scss` : couleurs et typographie
 - `assets/insecables.lua` : filtre Quarto qui rend insécables les espaces de la
   typographie française (après « et avant », :, ;, ?, !), pour qu'un signe ne
@@ -31,7 +34,8 @@ navigateur grâce à [webR](https://docs.r-wasm.org/webr/) et à l'extension
   et image d'aperçu des partages (`partage.png`)
 - `assets/progression.html` : inclus dans chaque page ; progression et rythme de
   la semaine (stockés dans le navigateur), leçon validée par l'exercice réussi,
-  bouton « Reprendre », rendez-vous dans l'agenda, code de reprise, partage
+  bouton « Reprendre », rendez-vous dans l'agenda, code de reprise, attestation
+  de fin de module, suivi de la classe, calendrier de la promotion, partage
   WhatsApp, erreurs R expliquées en français et événements anonymes de mesure
 - `assets/mesure.html` : barre de mesure du test technique (voir
   [`SPIKE.md`](SPIKE.md)), à inclure dans une page pour refaire un test
