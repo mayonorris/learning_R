@@ -12,6 +12,7 @@ project:
     - "modules/02-structures/*.qmd"
     - "modules/03-manipulation/*.qmd"
     - "modules/04-manipulation-avancee/*.qmd"
+    - "modules/05-textes/*.qmd"
   # Le code R des leçons s'exécute depuis la racine du projet : le chemin
   # data/prix_marches.csv fonctionne ainsi à la publication et dans le navigateur.
   execute-dir: project
@@ -97,3 +98,13 @@ website:
             - modules/04-manipulation-avancee/4.6-creer-des-variables.qmd
             - modules/04-manipulation-avancee/4.7-long-et-large.qmd
             - modules/04-manipulation-avancee/4.8-mini-projet.qmd
+        - section: "Module 5 · Textes et expressions régulières"
+          href: modules/05-textes/index.qmd
+          contents:
+            - modules/05-textes/5.1-le-texte-dans-vos-donnees.qmd
+            - modules/05-textes/5.2-assembler-et-mettre-en-forme.qmd
+            - modules/05-textes/5.3-decouper.qmd
+            - modules/05-textes/5.4-chercher-un-motif.qmd
+            - modules/05-textes/5.5-un-peu-de-regex.qmd
+            - modules/05-textes/5.6-harmoniser-noms-et-lieux.qmd
+            - modules/05-textes/5.7-mini-projet.qmd

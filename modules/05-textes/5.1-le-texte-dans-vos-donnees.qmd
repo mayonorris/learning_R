@@ -1,0 +1,292 @@
+---
+title: "5.1 Le texte dans vos données"
+subtitle: "Module 5 · Textes et expressions régulières · 10 minutes · Leçon gratuite"
+format:
+  live-html:
+    theme: [cosmo, ../../assets/theme.scss]
+    include-after-body: ../../assets/progression.html
+engine: knitr
+webr:
+  packages:
+    - dplyr
+    - stringr
+  resources:
+    - ../../data/beneficiaires_a.csv
+    - ../../data/beneficiaires_b.csv
+---
+
+{{< include ../../_extensions/r-wasm/live/_knitr.qmd >}}
+
+::: {.callout-note title="Objectif"}
+Découvrir le package stringr, puis mesurer, nettoyer et découper une colonne de
+texte : longueur, majuscules, espaces en trop, extraits.
+:::
+
+::: {.callout-warning title="Données mobiles" appearance="minimal"}
+Ce module utilise stringr, qui s'appuie sur le package stringi : la première
+fois, comptez environ 14 Mo de plus que pour dplyr. Ouvrez cette leçon en Wi-Fi
+si vous le pouvez ; votre navigateur garde ensuite les packages en mémoire une
+semaine.
+:::
+
+## Deux listes, un même programme
+
+Un programme de transfert d'argent par mobile money aide des ménages au Togo
+et au Bénin. Deux associations partenaires ont inscrit les bénéficiaires,
+chacune à sa façon :
+
+- l'association A a tout saisi dans Excel ;
+- l'association B a utilisé un formulaire KoboToolbox.
+
+Les personnes et les numéros sont **inventés** pour le cours, mais les défauts
+sont ceux de vraies listes. Voici le début de la liste A :
+
+```{r}
+#| message: false
+library(dplyr)
+library(stringr)
+a <- read.csv("data/beneficiaires_a.csv")
+head(a, 4)
+```
+
+Tout a l'air lisible, et pourtant rien ne se compare facilement. Le nom de la
+ligne 3 commence par une espace, invisible à l'affichage ; son téléphone
+contient la lettre « O » au lieu d'un zéro ; un autre numéro commence par
+`00229` ; un montant est saisi « 15.000 F » ; la commune de la ligne 4 est mal
+orthographiée. Les colonnes de texte sont la première source de désordre dans
+les données de terrain. Ce module vous apprend à les remettre en ordre.
+
+## Pourquoi stringr
+
+R sait traiter le texte sans package : `nchar()`, `toupper()`, `gsub()`... Le
+package **stringr** reprend ces outils avec trois avantages :
+
+- toutes ses fonctions commencent par `str_`. Tapez `str_` dans RStudio et la
+  liste complète s'affiche ;
+- le texte est toujours le **premier argument**. Les fonctions s'enchaînent
+  donc avec le pipe `|>` ;
+- le résultat a toujours la même longueur que le texte de départ, et une valeur
+  manquante reste manquante.
+
+Sur votre ordinateur, installez-le une fois avec `install.packages("stringr")`,
+puis chargez-le avec `library(stringr)` en tête de script. Ici, il est déjà
+chargé.
+
+## Mesurer : `str_length()`
+
+`str_length()` compte les caractères, espaces et accents compris :
+
+```{r}
+str_length(c("Tsévié", "Tsévié ", " Tsévié", NA))
+```
+
+Les trois premiers textes s'affichent presque pareil, mais ils ne sont pas
+égaux pour R : `"Tsévié" == "Tsévié "` vaut `FALSE`. Une longueur inattendue
+trahit souvent une espace invisible.
+
+## Changer la casse
+
+La **casse**, c'est le choix entre majuscules et minuscules. Trois fonctions
+la changent, et toutes gardent les accents :
+
+```{r}
+noms <- c("AKAKPO Kossi", "ékué ama", "Ahouandjinou SÊMÉVO")
+str_to_upper(noms)
+str_to_lower(noms)
+str_to_title(noms)
+```
+
+`str_to_title()` met une majuscule au début de chaque mot. C'est l'écriture
+habituelle des noms de lieux.
+
+## Les espaces en trop
+
+Deux fonctions retirent les espaces en trop :
+
+- `str_trim()` retire les espaces **au début et à la fin** ;
+- `str_squish()` fait de même, et réduit en plus les espaces répétées à
+  l'intérieur à une seule.
+
+```{r}
+communes <- c(" Ouidah", "Ouidah ", "Abomey  Calavi")
+str_trim(communes)
+str_squish(communes)
+```
+
+Dans la liste A, la colonne `commune` compte 53 écritures différentes pour dix
+communes. Lancez ce code, puis ajoutez une étape `str_to_title()` avant
+`unique()`, sans oublier le `|>` : le nombre d'écritures diminue.
+
+```{webr}
+a <- read.csv("data/beneficiaires_a.csv")
+a$commune |>
+  str_squish() |>
+  unique() |>
+  sort()
+```
+
+## Exercice 1
+
+Combien d'écritures différentes reste-t-il dans la colonne `commune` une fois
+les espaces retirées et la casse harmonisée ? Complétez la première étape de la
+chaîne.
+
+```{webr}
+#| setup: true
+#| exercise: ex_communes
+a <- read.csv("data/beneficiaires_a.csv")
+```
+
+```{webr}
+#| exercise: ex_communes
+a$commune |>
+  ______() |>
+  str_to_title() |>
+  n_distinct()
+```
+
+```{webr}
+#| exercise: ex_communes
+#| check: true
+x <- read.csv("data/beneficiaires_a.csv")$commune
+attendu <- length(unique(stringr::str_to_title(stringr::str_squish(x))))
+trim <- length(unique(stringr::str_to_title(stringr::str_trim(x))))
+rien <- length(unique(stringr::str_to_title(x)))
+if (is.numeric(.result) && length(.result) == 1 && .result == attendu) {
+  list(correct = TRUE, message = paste0("Bravo : il reste ", attendu, " écritures au lieu de 53. Les accents et les fautes de frappe expliquent le reste : la leçon 5.6 s'en occupe."))
+} else if (is.numeric(.result) && length(.result) == 1 && .result == trim) {
+  list(correct = FALSE, message = paste0(trim, " : str_trim() laisse la double espace de « Abomey  Calavi ». Utilisez str_squish()."))
+} else if (is.numeric(.result) && length(.result) == 1 && .result == rien) {
+  list(correct = FALSE, message = "Les espaces en trop sont toujours là. La première étape est str_squish().")
+} else {
+  list(correct = FALSE, message = "Pas encore. Remplacez ______ par str_squish, la fonction qui retire toutes les espaces en trop.")
+}
+```
+
+::: {.hint exercise="ex_communes"}
+La fonction qui retire les espaces au début, à la fin et en double à
+l'intérieur est `str_squish`.
+:::
+
+::: {.solution exercise="ex_communes"}
+```r
+a$commune |>
+  str_squish() |>
+  str_to_title() |>
+  n_distinct()
+```
+:::
+
+## Extraire un morceau : `str_sub()`
+
+Chaque bénéficiaire de la liste A a un code comme `TG-TSE-0012` : le pays, la
+commune, puis un numéro. `str_sub(texte, début, fin)` garde les caractères
+entre deux positions. Une position négative compte depuis la fin :
+
+```{r}
+code <- "TG-TSE-0012"
+str_sub(code, 1, 2)    # le pays
+str_sub(code, 4, 6)    # la commune
+str_sub(code, -4)      # les 4 derniers caractères : le numéro
+```
+
+Une fonction de stringr s'applique à toute une colonne d'un coup :
+
+```{r}
+a$code |> str_sub(1, 2) |> table()
+```
+
+Quelques codes ont été saisis en minuscules : `tg` et `TG` sont comptés à part.
+
+## Exercice 2
+
+Comptez les bénéficiaires de chaque pays à partir du code : extrayez les deux
+premiers caractères, puis mettez-les en majuscules.
+
+```{webr}
+#| setup: true
+#| exercise: ex_pays
+a <- read.csv("data/beneficiaires_a.csv")
+```
+
+```{webr}
+#| exercise: ex_pays
+a$code |>
+  str_sub(______, ______) |>
+  str_to_upper() |>
+  table()
+```
+
+```{webr}
+#| exercise: ex_pays
+#| check: true
+x <- read.csv("data/beneficiaires_a.csv")$code
+attendu <- table(toupper(substr(x, 1, 2)))
+r <- .result
+if (inherits(r, "table") && identical(names(r), c("BJ", "TG")) && all(as.numeric(r) == as.numeric(attendu))) {
+  list(correct = TRUE, message = paste0("Bravo : ", r[["BJ"]], " bénéficiaires au Bénin et ", r[["TG"]], " au Togo, une fois les minuscules corrigées."))
+} else if (inherits(r, "table") && any(c("bj", "tg") %in% names(r))) {
+  list(correct = FALSE, message = "Des minuscules restent : gardez l'étape str_to_upper().")
+} else {
+  list(correct = FALSE, message = "Pas encore. Le pays occupe les caractères 1 à 2 : str_sub(1, 2).")
+}
+```
+
+::: {.hint exercise="ex_pays"}
+Le pays occupe les deux premiers caractères : `str_sub(1, 2)`.
+:::
+
+::: {.solution exercise="ex_pays"}
+```r
+a$code |>
+  str_sub(1, 2) |>
+  str_to_upper() |>
+  table()
+```
+:::
+
+## stringr et R de base
+
+Vous croiserez les deux écritures dans les scripts de vos collègues et sur
+les forums. Les noms changent, et surtout l'ordre des arguments : R de base
+place souvent le motif **avant** le texte.
+
+| Pour... | stringr | R de base |
+| --- | --- | --- |
+| compter les caractères | `str_length(x)` | `nchar(x)` |
+| majuscules, minuscules | `str_to_upper(x)`, `str_to_lower(x)` | `toupper(x)`, `tolower(x)` |
+| majuscule à chaque mot | `str_to_title(x)` | `tools::toTitleCase(x)`, qui laisse les petits mots en minuscules |
+| retirer les espaces | `str_trim(x)`, `str_squish(x)` | `trimws(x)` |
+| extraire un morceau | `str_sub(x, 1, 2)` | `substr(x, 1, 2)` |
+| chercher un motif | `str_detect(x, motif)` | `grepl(motif, x)` |
+| remplacer | `str_replace_all(x, motif, remplacement)` | `gsub(motif, remplacement, x)` |
+| découper | `str_split(x, " ")` | `strsplit(x, " ")` |
+
+## Ce qui vous attend
+
+L'objectif du module est de réunir les deux listes sans payer deux fois la
+même personne. Il faut pour cela apprendre à comparer des noms, des lieux et
+des numéros de téléphone écrits de façons différentes.
+
+| Leçon | Ce que vous apprenez |
+| --- | --- |
+| 5.2 Assembler et mettre en forme | codes, étiquettes, phrases de rapport, nombres à la française |
+| 5.3 Découper | nom et prénoms, réponses à choix multiples |
+| 5.4 Chercher un motif | classer les SMS des bénéficiaires par thème |
+| 5.5 Un peu de regex | extraire des montants, normaliser les téléphones |
+| 5.6 Harmoniser noms et lieux | accents, clés de comparaison, fautes de frappe |
+| 5.7 Mini-projet | fusionner les deux listes et isoler les cas à vérifier |
+
+[Télécharger beneficiaires_a.csv](../../data/beneficiaires_a.csv) ·
+[Télécharger beneficiaires_b.csv](../../data/beneficiaires_b.csv)
+
+## À retenir
+
+- stringr regroupe les fonctions de texte sous le préfixe `str_`, avec le
+  texte en premier argument.
+- `str_length()` mesure, `str_to_upper()`, `str_to_lower()` et
+  `str_to_title()` changent la casse.
+- `str_squish()` retire toutes les espaces en trop, `str_trim()` seulement
+  celles des bords.
+- `str_sub()` extrait un morceau par positions ; une position négative compte
+  depuis la fin.

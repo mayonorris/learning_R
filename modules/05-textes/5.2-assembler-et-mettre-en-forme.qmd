@@ -1,0 +1,33 @@
+---
+title: "5.2 Assembler et mettre en forme"
+subtitle: "Module 5 · Textes et expressions régulières · 10 minutes · Accès Pro"
+format:
+  html:
+    theme: [cosmo, ../../assets/theme.scss]
+    include-after-body: ../../assets/progression.html
+---
+
+::: {.callout-note title="Objectif"}
+Assembler des morceaux de texte pour fabriquer des codes, des étiquettes et des
+phrases de rapport, et écrire les nombres à la française.
+:::
+
+## Au programme
+
+- coller des morceaux de texte avec `str_c()`, sans laisser passer un « NA » ;
+- réunir un vecteur en une phrase avec `str_flatten_comma()` ;
+- fabriquer des codes à largeur fixe avec `str_pad()` ;
+- écrire des phrases de rapport avec `str_glue()`, et les nombres à la française.
+
+La leçon compte 2 exercices corrigés automatiquement, sur les listes de bénéficiaires du module.
+
+::::: {#lr-apercu-pro}
+::: {.callout-tip title="Leçon de l'accès Pro"}
+Cette leçon fait partie de l'accès Pro, qui ouvrira avec le paiement par
+mobile money. En attendant, la leçon
+[5.1 Le texte dans vos données](5.1-le-texte-dans-vos-donnees.qmd) est gratuite et présente
+tout le module.
+
+[Être prévenu de l'ouverture](../../communaute.qmd#whatsapp){.btn .btn-primary}
+:::
+:::::

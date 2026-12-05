@@ -185,7 +185,7 @@ Une valeur manquante peut fausser une moyenne par groupe, même avec
 write.csv(par_pays, "resultats/prix_mais_par_pays.csv", row.names = FALSE)
 ```
 
-Le fichier s'ouvre ensuite dans Excel pour le rapport. Le module 5 montrera
+Le fichier s'ouvre ensuite dans Excel pour le rapport. Le module 6 montrera
 comment en faire un graphique.
 
 ## Pour aller plus loin

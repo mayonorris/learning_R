@@ -147,7 +147,7 @@ table(enfants$sexe, enfants$zone)
 ```
 
 Chaque case compte les enfants qui ont à la fois ce sexe et cette zone. Vous
-retrouverez ces tableaux, et le test du χ², dans le module 6.
+retrouverez ces tableaux, et le test du χ², dans le module 7.
 
 ## Pour aller plus loin
 
