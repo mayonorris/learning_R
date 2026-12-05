@@ -1,0 +1,36 @@
+---
+title: "4.3 Corriger les types"
+subtitle: "Module 4 · Manipulation avancée · 10 minutes · Accès Pro"
+format:
+  html:
+    theme: [cosmo, ../../assets/theme.scss]
+    include-after-body: ../../assets/progression.html
+---
+
+::: {.callout-note title="Objectif"}
+Donner à chaque colonne le bon type : des nombres pour les montants, `NA` à la
+place des codes, des modalités harmonisées, des facteurs ordonnés pour les
+échelles et des dates.
+:::
+
+## Au programme
+
+- convertir des montants saisis en texte : « 45 000 », « 152 000 FCFA », « NSP » ;
+- remplacer les codes 999 par `NA` avec `na_if()` ;
+- harmoniser une modalité écrite de sept façons avec `case_match()` ;
+- ranger une échelle de satisfaction dans le bon ordre avec un facteur ordonné ;
+- transformer plusieurs colonnes d'un coup avec `across()`.
+
+La leçon compte 2 exercices corrigés automatiquement, sur l'export Kobo
+du module.
+
+::::: {#lr-apercu-pro}
+::: {.callout-tip title="Leçon de l'accès Pro"}
+Cette leçon fait partie de l'accès Pro, qui ouvrira avec le paiement par
+mobile money. En attendant, la leçon
+[4.1 Penser en pipeline](4.1-penser-en-pipeline.qmd) est gratuite et présente
+tout le module.
+
+[Être prévenu de l'ouverture](../../communaute.qmd#whatsapp){.btn .btn-primary}
+:::
+:::::

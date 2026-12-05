@@ -11,6 +11,7 @@ project:
     - "modules/01-initiation/*.qmd"
     - "modules/02-structures/*.qmd"
     - "modules/03-manipulation/*.qmd"
+    - "modules/04-manipulation-avancee/*.qmd"
   # Le code R des leçons s'exécute depuis la racine du projet : le chemin
   # data/prix_marches.csv fonctionne ainsi à la publication et dans le navigateur.
   execute-dir: project
@@ -85,3 +86,14 @@ website:
             - modules/03-manipulation/3.5-dplyr-resumer.qmd
             - modules/03-manipulation/3.6-joindre.qmd
             - modules/03-manipulation/3.7-mini-projet.qmd
+        - section: "Module 4 · Manipulation avancée"
+          href: modules/04-manipulation-avancee/index.qmd
+          contents:
+            - modules/04-manipulation-avancee/4.1-penser-en-pipeline.qmd
+            - modules/04-manipulation-avancee/4.2-passer-en-revue.qmd
+            - modules/04-manipulation-avancee/4.3-corriger-les-types.qmd
+            - modules/04-manipulation-avancee/4.4-role-des-variables.qmd
+            - modules/04-manipulation-avancee/4.5-valeurs-manquantes.qmd
+            - modules/04-manipulation-avancee/4.6-creer-des-variables.qmd
+            - modules/04-manipulation-avancee/4.7-long-et-large.qmd
+            - modules/04-manipulation-avancee/4.8-mini-projet.qmd

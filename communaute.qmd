@@ -33,15 +33,16 @@ comment installer R et RStudio sur votre ordinateur.
 ::: {.callout-note collapse="true" title="Une leçon consomme-t-elle beaucoup de données ?"}
 À l'ouverture de votre première leçon, le navigateur télécharge R, soit
 environ 18 Mo. Il le garde ensuite en mémoire pendant une semaine : les leçons
-suivantes ne coûtent presque plus rien. Les leçons du module 3 qui utilisent
-dplyr ajoutent environ 5 Mo la première fois. Si vous le pouvez, ouvrez la
+suivantes ne coûtent presque plus rien. Les leçons des modules 3 et 4 qui
+utilisent dplyr ajoutent environ 5 Mo la première fois. Si vous le pouvez, ouvrez la
 première leçon en Wi-Fi.
 :::
 
 ::: {.callout-note collapse="true" title="Est-ce vraiment gratuit ?"}
 Oui. Les modules Démarrer, Initiation, Structures de données et Manipulation de
-données sont gratuits et sans compte. Les parcours avancés et le parcours
-métier seront payants, par mobile money.
+données sont gratuits et sans compte. À partir du module 4, la première leçon
+de chaque module reste gratuite ; les autres leçons, comme le parcours métier,
+feront partie de l'accès Pro, payé par mobile money.
 :::
 
 ::: {.callout-note collapse="true" title="Ma progression est-elle sauvegardée ?"}

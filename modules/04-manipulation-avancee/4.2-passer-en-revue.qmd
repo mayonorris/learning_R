@@ -1,0 +1,33 @@
+---
+title: "4.2 Passer en revue un export brut"
+subtitle: "Module 4 · Manipulation avancée · 10 minutes · Accès Pro"
+format:
+  html:
+    theme: [cosmo, ../../assets/theme.scss]
+    include-after-body: ../../assets/progression.html
+---
+
+::: {.callout-note title="Objectif"}
+Lire un export KoboToolbox sans abîmer ses noms, en faire le tour en quelques
+fonctions, puis donner à ses colonnes des noms courts et réguliers.
+:::
+
+## Au programme
+
+- lire un export Kobo sans abîmer ses noms, et repérer les cases vides dès la lecture ;
+- faire le tour d'un tableau avec `glimpse()`, `slice_sample()` et `sapply()` ;
+- écrire votre fonction `normaliser_noms()`, réutilisable sur tous vos exports.
+
+La leçon compte 2 exercices corrigés automatiquement, sur l'export Kobo
+du module.
+
+::::: {#lr-apercu-pro}
+::: {.callout-tip title="Leçon de l'accès Pro"}
+Cette leçon fait partie de l'accès Pro, qui ouvrira avec le paiement par
+mobile money. En attendant, la leçon
+[4.1 Penser en pipeline](4.1-penser-en-pipeline.qmd) est gratuite et présente
+tout le module.
+
+[Être prévenu de l'ouverture](../../communaute.qmd#whatsapp){.btn .btn-primary}
+:::
+:::::
