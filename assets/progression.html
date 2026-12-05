@@ -235,6 +235,7 @@
         "</div>" +
         '<p class="lr-etat">Module ' + mod.num + " · " + esc(mod.titre) + " : " + n + " " + (n > 1 ? "leçons terminées" : "leçon terminée") + " sur " + total +
           ' · <a href="' + esc(RACINE + "progression.html") + '">Ma progression</a></p>' +
+        '<p class="lr-etat">Une question ? <a href="' + esc(RACINE + "communaute.html#whatsapp") + '">Le groupe d\'entraide WhatsApp</a></p>' +
         (message ? '<p class="lr-message" role="status">' + esc(message) + "</p>" : "");
       var b = bloc.querySelector("#lr-terminer");
       if (b) b.addEventListener("click", function () {
@@ -391,6 +392,11 @@
       attente = setTimeout(annoterErreurs, 300);
     });
     observateur.observe(document.querySelector("main") || document.body, { childList: true, subtree: true, characterData: true });
+    // Clic sur « Rejoindre le groupe WhatsApp » (page Communauté).
+    document.addEventListener("click", function (e) {
+      var a = e.target.closest && e.target.closest('a[href*="chat.whatsapp.com"]');
+      if (a) compter("evenement/rejoindre-whatsapp", "Clic sur « Rejoindre le groupe WhatsApp »");
+    }, true);
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", demarrer);
