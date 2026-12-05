@@ -49,6 +49,9 @@ website:
   sidebar:
     - title: "Cursus"
       style: docked
+      # Seul le module de la leçon ouverte est déplié : la liste complète des
+      # leçons, affichée d'un coup, pouvait décourager au premier clic.
+      collapse-level: 1
       contents:
         - section: "Module 0 · Démarrer"
           href: modules/00-demarrer/index.qmd
