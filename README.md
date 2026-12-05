@@ -26,9 +26,10 @@ navigateur grâce à [webR](https://docs.r-wasm.org/webr/) et à l'extension
 - `assets/theme.scss` : couleurs et typographie
 - `assets/logo/` : logo (`logo.svg`, `logo-blanc.svg` pour la barre bleue), favicon
   et image d'aperçu des partages (`partage.png`)
-- `assets/progression.html` : inclus dans chaque page ; progression et série de
-  jours (stockées dans le navigateur), code de reprise, partage WhatsApp et
-  erreurs R expliquées en français
+- `assets/progression.html` : inclus dans chaque page ; progression et rythme de
+  la semaine (stockés dans le navigateur), leçon validée par l'exercice réussi,
+  bouton « Reprendre », rendez-vous dans l'agenda, code de reprise, partage
+  WhatsApp, erreurs R expliquées en français et événements anonymes de mesure
 - `assets/mesure.html` : barre de mesure du test technique (voir
   [`SPIKE.md`](SPIKE.md)), à inclure dans une page pour refaire un test
 

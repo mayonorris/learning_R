@@ -1,8 +1,10 @@
-<!-- Progression (US-05, US-09, US-16), partage WhatsApp (US-10), erreurs R
-     expliquées en français (US-07), boutons des exercices en français et
-     mesure d'audience (US-12). La progression
-     reste dans le navigateur ; seuls des comptages anonymes, sans cookie, sont
-     envoyés à GoatCounter. Inclus dans chaque page via include-after-body. -->
+<!-- Progression (US-05, US-09), rythme de la semaine (US-17), leçon validée
+     par l'exercice réussi, bouton « Reprendre », rendez-vous dans l'agenda,
+     partage WhatsApp (US-10), erreurs R expliquées en français (US-07), boutons
+     des exercices en français et mesure d'audience (US-12), dont le retour des
+     apprenants à J+7 et à J+28. La progression reste dans le navigateur ; seuls
+     des comptages anonymes, sans cookie, sont envoyés à GoatCounter. Inclus dans
+     chaque page via include-after-body. -->
 <style>
   .lr-fin { margin: 2.5rem 0 1rem; padding: 1.25rem; border: 1px dashed #C9D3E0; border-radius: 12px; display: grid; gap: .75rem; }
   .lr-ligne { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; }
@@ -16,11 +18,33 @@
   .lr-erreur { margin: .5rem 0 1rem; padding: .6rem .8rem; border-left: 4px solid #C2571A; background: #FBEADF; border-radius: 6px; font-size: .95rem; color: #14233A; }
   .lr-erreur strong { display: block; font-size: .75rem; text-transform: uppercase; letter-spacing: .05em; color: #9C4313; }
   .lr-carte { border: 1px solid #D9E0EB; border-radius: 12px; padding: 1rem 1.25rem; margin-bottom: 1rem; }
-  .lr-grand { font-size: 2.2rem; font-weight: 800; line-height: 1; }
-  .lr-jours { display: flex; gap: .4rem; margin-top: .75rem; }
-  .lr-jour { display: grid; justify-items: center; gap: .2rem; font-size: .75rem; color: #56647A; }
-  .lr-jour b { width: 1.9rem; height: 1.9rem; border-radius: 8px; background: #E9EEF5; display: block; }
-  .lr-jour.lr-actif b { background: #C2571A; }
+  .lr-grand { font-size: 2.2rem; font-weight: 800; line-height: 1; margin: .25rem 0; }
+  .lr-grand small { font-size: 1rem; font-weight: 600; color: #56647A; }
+  /* Rythme de la semaine : objectif de trois leçons, puis les six dernières semaines. */
+  .lr-objectif { display: flex; gap: .3rem; max-width: 12rem; margin: .5rem 0; }
+  .lr-objectif i { flex: 1; height: 8px; border-radius: 99px; background: #E9EEF5; }
+  .lr-objectif i.lr-plein { background: #C2571A; }
+  .lr-semaines { display: flex; gap: .3rem; margin-top: .75rem; }
+  .lr-semaine { display: grid; justify-items: center; gap: .2rem; font-size: .75rem; color: #56647A; }
+  .lr-semaine b { width: 2.4rem; height: 1.9rem; border-radius: 8px; background: #E9EEF5; display: grid; place-items: center; font-size: .85rem; color: #14233A; }
+  .lr-semaine.lr-actif b { background: #F6D3BD; }
+  .lr-semaine.lr-atteint b { background: #C2571A; color: #fff; }
+  /* Leçon validée sous l'exercice réussi. */
+  .lr-valide { margin: .5rem 0 1rem; padding: .6rem .8rem; border-left: 4px solid #1E7B4F; background: #E6F2EC; border-radius: 6px; color: #14233A; }
+  .lr-valide a { font-weight: 600; }
+  /* « Reprendre » sur l'accueil, affiché seulement aux apprenants déjà venus. */
+  #lr-reprendre:not(.lr-plein) { display: none; }
+  .lr-reprise { display: flex; flex-wrap: wrap; gap: .75rem 1.25rem; align-items: center; justify-content: space-between; max-width: 40rem; margin: 0 0 1.25rem; padding: .9rem 1.1rem; border: 1px solid #D9E0EB; border-left: 4px solid #276DC3; border-radius: 12px; }
+  .lr-reprise p { margin: 0; }
+  .lr-reprise-titre { font-size: .8rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: #276DC3; }
+  /* Rendez-vous dans l'agenda : jours à cocher. */
+  .lr-jours-choix { display: flex; flex-wrap: wrap; gap: .35rem; margin: .25rem 0 .75rem; padding: 0; border: 0; }
+  .lr-jours-choix legend { font-size: 1rem; margin-bottom: .35rem; }
+  .lr-jours-choix label { position: relative; margin: 0; }
+  .lr-jours-choix input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .lr-jours-choix span { display: inline-block; min-width: 2.75rem; padding: .5rem .4rem; text-align: center; border: 1px solid #C9D3E0; border-radius: 8px; cursor: pointer; }
+  .lr-jours-choix input:checked + span { background: #276DC3; border-color: #276DC3; color: #fff; }
+  .lr-jours-choix input:focus-visible + span { outline: 2px solid #276DC3; outline-offset: 2px; }
   .lr-code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 1.2rem; font-weight: 700; letter-spacing: .06em; background: #F4F1EC; padding: .4rem .8rem; border-radius: 8px; user-select: all; }
   .lr-liste { list-style: none; padding: 0; margin: .5rem 0 0; }
   .lr-liste li { padding: .15rem 0; }
@@ -94,16 +118,37 @@
     { num: "4", titre: "Manipulation avancée", chemin: "modules/04-manipulation-avancee/" },
     { num: "5", titre: "Textes et expressions régulières", chemin: "modules/05-textes/" }
   ];
+  // Durée des leçons en minutes, comme dans leur sous-titre : 10, sauf ici.
+  var MINUTES = { "1.7": 15, "2.7": 15, "3.7": 20, "4.8": 20, "5.5": 15, "5.7": 20 };
   var CLE = "learningr-progression-v1";
-  var JOURS_SEMAINE = ["D", "L", "M", "M", "J", "V", "S"];
+  var OBJECTIF = 3; // leçons par semaine (US-17)
+  // Jours proposés pour le rendez-vous : numéro JavaScript (0 = dimanche) et code iCalendar.
+  var JOURS = [
+    { js: 1, ical: "MO", court: "Lun", nom: "lundi" },
+    { js: 2, ical: "TU", court: "Mar", nom: "mardi" },
+    { js: 3, ical: "WE", court: "Mer", nom: "mercredi" },
+    { js: 4, ical: "TH", court: "Jeu", nom: "jeudi" },
+    { js: 5, ical: "FR", court: "Ven", nom: "vendredi" },
+    { js: 6, ical: "SA", court: "Sam", nom: "samedi" },
+    { js: 0, ical: "SU", court: "Dim", nom: "dimanche" }
+  ];
 
   /* ---------- Stockage ---------- */
+  // faites : date de fin de chaque leçon (AAAA-MM-JJ), ou « reprise » si elle
+  // vient d'un code de reprise. reussis : exercices réussis par leçon.
+  // derniere : dernière leçon ouverte. retours : événements de retour déjà
+  // envoyés. rendezVous : jours et heure choisis pour l'agenda.
+  function vide() { return { faites: {}, jours: [], reussis: {}, retours: {} }; }
   function lire() {
     try {
       var s = JSON.parse(localStorage.getItem(CLE));
-      if (s && typeof s.faites === "object" && s.faites !== null && Array.isArray(s.jours)) return s;
+      if (s && typeof s.faites === "object" && s.faites !== null && Array.isArray(s.jours)) {
+        if (!s.reussis || typeof s.reussis !== "object") s.reussis = {};
+        if (!s.retours || typeof s.retours !== "object") s.retours = {};
+        return s;
+      }
     } catch (e) {}
-    return { faites: {}, jours: [] };
+    return vide();
   }
   function ecrire(s) {
     try { localStorage.setItem(CLE, JSON.stringify(s)); return true; } catch (e) { return false; }
@@ -112,20 +157,59 @@
     try { localStorage.setItem(CLE + "-test", "1"); localStorage.removeItem(CLE + "-test"); return true; } catch (e) { return false; }
   }
 
-  /* ---------- Dates et série ---------- */
+  /* ---------- Dates et rythme de la semaine ---------- */
   function deux(n) { return (n < 10 ? "0" : "") + n; }
   function jourISO(d) { return d.getFullYear() + "-" + deux(d.getMonth() + 1) + "-" + deux(d.getDate()); }
-  function serie(jours, ref) {
-    var presents = {};
-    jours.forEach(function (j) { presents[j] = true; });
-    var d = new Date((ref || new Date()).getTime());
-    if (!presents[jourISO(d)]) {
-      d.setDate(d.getDate() - 1);
-      if (!presents[jourISO(d)]) return 0;
+  function dateDe(iso) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || "");
+    return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null;
+  }
+  function lundi(d) {
+    var x = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+    x.setDate(x.getDate() - (x.getDay() + 6) % 7);
+    return x;
+  }
+  // Leçons terminées sur cet appareil, par semaine du lundi au dimanche. Un
+  // rythme compté en semaines ne punit pas une coupure de courant ou un forfait
+  // épuisé, contrairement à une série de jours.
+  function rythme(etat, ref) {
+    var parSemaine = {};
+    Object.keys(etat.faites).forEach(function (id) {
+      var d = dateDe(etat.faites[id]);
+      if (d) { var k = jourISO(lundi(d)); parSemaine[k] = (parSemaine[k] || 0) + 1; }
+    });
+    var l = lundi(ref || new Date());
+    var semaines = [];
+    for (var i = 5; i >= 0; i--) {
+      var d = new Date(l.getFullYear(), l.getMonth(), l.getDate() - 7 * i);
+      semaines.push({ lundi: d, n: parSemaine[jourISO(d)] || 0 });
     }
-    var n = 0;
-    while (presents[jourISO(d)]) { n += 1; d.setDate(d.getDate() - 1); }
-    return n;
+    // Semaines de suite avec au moins une leçon : la semaine en cours ne casse pas la suite.
+    var suite = 0, s = new Date(l.getTime());
+    if (!parSemaine[jourISO(s)]) s.setDate(s.getDate() - 7);
+    while (parSemaine[jourISO(s)]) { suite += 1; s.setDate(s.getDate() - 7); }
+    return { cette: semaines[5].n, semaines: semaines, suite: suite };
+  }
+  function phraseRythme(n) {
+    if (n >= OBJECTIF) return "Objectif de la semaine atteint : " + accord(n, "leçon") + " " + (n > 1 ? "terminées" : "terminée") + ".";
+    return "Cette semaine : " + n + " " + (n > 1 ? "leçons" : "leçon") + " sur " + OBJECTIF + ". Encore " + (OBJECTIF - n) + " pour atteindre l'objectif.";
+  }
+  // Retour à J+7 et à J+28 : calculé ici, puis envoyé une seule fois, sans
+  // identifiant. Renvoie les événements à envoyer après l'enregistrement.
+  var RETOURS = [["semaine-2", 7, "7 jours"], ["mois-2", 28, "28 jours"]];
+  function retoursAEnvoyer(s, ref) {
+    var dates = Object.keys(s.faites).map(function (id) { return dateDe(s.faites[id]); }).filter(Boolean);
+    if (!dates.length) return [];
+    var aujourdhui = dateDe(jourISO(ref || new Date()));
+    var ecart = Math.round((aujourdhui - Math.min.apply(null, dates)) / 86400000);
+    var envois = [];
+    RETOURS.forEach(function (r) {
+      if (ecart >= r[1] && !s.retours[r[0]]) {
+        s.retours[r[0]] = jourISO(aujourdhui);
+        envois.push(["evenement/retour/" + r[0], "Retour : leçon terminée au moins " + r[2] + " après la première"]);
+      }
+    });
+    return envois;
   }
 
   /* ---------- Code de reprise ---------- */
@@ -231,8 +315,8 @@
     document.head.appendChild(s);
   })();
 
-  // Exposé pour les tests automatiques.
-  window.LearningRProgression = { serie: serie, encoder: encoder, decoder: decoder, expliquer: expliquer, jourISO: jourISO };
+  // Exposé pour les tests automatiques (voir plus bas pour les autres fonctions).
+  window.LearningRProgression = { rythme: rythme, retoursAEnvoyer: retoursAEnvoyer, encoder: encoder, decoder: decoder, expliquer: expliquer, jourISO: jourISO };
 
   /* ---------- Repères dans la page ---------- */
   function racine() {
@@ -256,6 +340,29 @@
   function leconsDuModule(mod) { return LECONS.filter(function (l) { return l.id.split(".")[0] === mod.num; }); }
   function nbFaites(etat, mod) { return leconsDuModule(mod).filter(function (l) { return etat.faites[l.id]; }).length; }
   function accord(n, mot) { return n + " " + mot + (n > 1 ? "s" : ""); }
+
+  /* ---------- Ordre du cursus, leçon suivante et leçon à reprendre ---------- */
+  // LECONS garde l'ordre du code de reprise ; le cursus suit l'ordre des numéros.
+  var ORDRE = LECONS.slice().sort(function (a, b) {
+    var x = a.id.split("."), y = b.id.split(".");
+    return (x[0] - y[0]) || (x[1] - y[1]);
+  });
+  function duree(l) { return (MINUTES[l.id] || 10) + " min"; }
+  function apres(lecon, filtre) {
+    for (var k = ORDRE.indexOf(lecon) + 1; k < ORDRE.length; k++) if (!filtre || filtre(ORDRE[k])) return ORDRE[k];
+    return null;
+  }
+  function gratuite(l) { return !l.pro; }
+  // La dernière leçon ouverte si elle n'est pas terminée, sinon la première
+  // leçon gratuite non terminée qui la suit, sinon la première du cursus.
+  function aReprendre(etat) {
+    var d = -1;
+    ORDRE.forEach(function (l, i) { if (l.id === etat.derniere) d = i; });
+    if (d >= 0 && !ORDRE[d].pro && !etat.faites[ORDRE[d].id]) return ORDRE[d];
+    var libre = function (l) { return !l.pro && !etat.faites[l.id]; };
+    return ORDRE.slice(d + 1).filter(libre)[0] || ORDRE.filter(libre)[0] || null;
+  }
+  function nomLecon(l) { return l.id + " " + esc(l.titre); }
   function el(tag, attrs, html) {
     var e = document.createElement(tag);
     Object.keys(attrs || {}).forEach(function (k) { e.setAttribute(k, attrs[k]); });
@@ -270,7 +377,7 @@
     Array.prototype.forEach.call(document.querySelectorAll(".lr-coche-auto, .lr-badge-auto"), function (n) { n.remove(); });
     Array.prototype.forEach.call(document.querySelectorAll("a[href]"), function (a) {
       // Ni dans la barre de navigation, ni sur les boutons (« Commencer la première leçon »).
-      if (a.closest(".lr-fin, #lr-progression, .navbar") || a.classList.contains("btn")) return;
+      if (a.closest(".lr-fin, .lr-valide, #lr-progression, #lr-reprendre, .navbar") || a.classList.contains("btn")) return;
       var chemin = cheminRelatif(a.href);
       if (chemin === null) return;
       var cible = a.querySelector(".menu-text, .sidebar-item-text") || a;
@@ -291,13 +398,47 @@
     });
   }
 
+  /* ---------- Terminer une leçon (bouton ou exercice réussi) ---------- */
+  var MESSAGE_BLOCAGE = "Votre navigateur bloque l'enregistrement (navigation privée ?) : la progression ne peut pas être gardée.";
+  function terminer(lecon, comment) {
+    var s = lire();
+    if (s.faites[lecon.id]) return { etat: s, deja: true };
+    var j = jourISO(new Date());
+    s.faites[lecon.id] = j;
+    if (s.jours.indexOf(j) === -1) s.jours.push(j);
+    var envois = retoursAEnvoyer(s);
+    if (!ecrire(s)) return { erreur: true };
+    compter("evenement/lecon-terminee/" + lecon.id, "Leçon terminée (" + comment + ") : " + lecon.id + " " + lecon.titre);
+    envois.forEach(function (e) { compter(e[0], e[1]); });
+    marquerLiens();
+    return { etat: s };
+  }
+  // Lien vers la suite du cursus. Après une leçon gratuite suivie d'une leçon
+  // Pro, on propose la leçon gratuite suivante, sans pousser vers le Pro.
+  function lienSuite(lecon, classe, avecPrefixe) {
+    var suite = apres(lecon, gratuite);
+    if (!suite) return "";
+    var prochaine = apres(lecon);
+    var prefixe = avecPrefixe ? (prochaine && prochaine.pro ? "Leçon gratuite suivante : " : "Leçon suivante : ") : "";
+    return '<a class="lr-suite' + (classe ? " " + classe : "") + '" href="' + esc(RACINE + suite.chemin) + '">' +
+      prefixe + nomLecon(suite) + " · " + duree(suite) + " →</a>";
+  }
+  function suivreClicsSuite(lecon) {
+    document.addEventListener("click", function (e) {
+      if (e.target.closest && e.target.closest("a.lr-suite"))
+        compter("evenement/lecon-suivante/" + lecon.id, "Clic sur la leçon suivante après " + lecon.id);
+    }, true);
+  }
+
   /* ---------- Bloc de fin de leçon ---------- */
-  function blocFinDeLecon(lecon) {
+  // Renvoie la fonction qui redessine le bloc, pour la validation par l'exercice.
+  function blocFinDeLecon(lecon, aExercices) {
     var main = document.querySelector("main.content") || document.querySelector("main");
-    if (!main) return;
+    if (!main) return function () {};
     var mod = MODULES.filter(function (m) { return m.num === lecon.id.split(".")[0]; })[0];
     var titre = document.title.replace(/ – .*$/, "");
     var partage = "https://wa.me/?text=" + encodeURIComponent("J'apprends R en français avec Learning R : " + titre + " " + location.href.split("#")[0]);
+    var prochaine = apres(lecon);
     var bloc = el("section", { "class": "lr-fin", "aria-label": "Fin de la leçon" });
     main.appendChild(bloc);
 
@@ -305,28 +446,34 @@
       var etat = lire();
       var faite = !!etat.faites[lecon.id];
       var n = nbFaites(etat, mod), total = leconsDuModule(mod).length;
-      bloc.innerHTML =
+      var suite = lienSuite(lecon, "btn btn-primary", true);
+      var html =
         '<div class="lr-ligne">' +
           (faite
             ? '<span class="btn btn-success disabled" aria-disabled="true">Leçon terminée ✓</span> <button type="button" class="lr-lien-bouton" id="lr-annuler">Marquer comme non terminée</button>'
             : '<button type="button" class="btn btn-primary" id="lr-terminer">Marquer la leçon comme terminée</button>') +
           ' <a class="btn btn-outline-primary" id="lr-partager" target="_blank" rel="noopener" href="' + esc(partage) + '">Partager sur WhatsApp</a>' +
-        "</div>" +
+        "</div>";
+      if (!faite && aExercices) html += '<p class="lr-etat">La leçon se valide aussi toute seule dès que l\'exercice est réussi.</p>';
+      if (message) html += '<p class="lr-message" role="status">' + esc(message) + "</p>";
+      if (faite && suite) html += '<div class="lr-ligne">' + suite + "</div>";
+      else if (!faite && suite) html += '<p class="lr-etat">' + lienSuite(lecon, "", true) + "</p>";
+      else if (faite) html += '<p class="lr-etat">Vous avez terminé la dernière leçon gratuite disponible. Bravo !</p>';
+      if (prochaine && prochaine.pro)
+        html += '<p class="lr-etat">La suite du module ' + mod.num + ' fait partie de l\'accès Pro : <a href="' + esc(RACINE + prochaine.chemin) + '">' + nomLecon(prochaine) + "</a> (aperçu).</p>";
+      html +=
         '<p class="lr-etat">Module ' + mod.num + " · " + esc(mod.titre) + " : " + n + " " + (n > 1 ? "leçons terminées" : "leçon terminée") + " sur " + total +
-          ' · <a href="' + esc(RACINE + "progression.html") + '">Ma progression</a></p>' +
-        '<p class="lr-etat">Une question ? <a href="' + esc(RACINE + "communaute.html#whatsapp") + '">Le groupe d\'entraide WhatsApp</a></p>' +
-        (message ? '<p class="lr-message" role="status">' + esc(message) + "</p>" : "");
+          ' · <a href="' + esc(RACINE + "progression.html") + '">Ma progression</a></p>';
+      if (faite && !etat.rendezVous)
+        html += '<p class="lr-etat"><a href="' + esc(RACINE + "progression.html#lr-rendez-vous") + '">Fixer vos jours de leçon dans l\'agenda du téléphone</a></p>';
+      html += '<p class="lr-etat">Une question ? <a href="' + esc(RACINE + "communaute.html#whatsapp") + '">Le groupe d\'entraide WhatsApp</a></p>';
+      bloc.innerHTML = html;
+
       var b = bloc.querySelector("#lr-terminer");
       if (b) b.addEventListener("click", function () {
-        var s = lire();
-        s.faites[lecon.id] = jourISO(new Date());
-        var j = jourISO(new Date());
-        if (s.jours.indexOf(j) === -1) s.jours.push(j);
-        if (!ecrire(s)) { rendre("Votre navigateur bloque l'enregistrement (navigation privée ?) : la progression ne peut pas être gardée."); return; }
-        var k = serie(s.jours);
-        compter("evenement/lecon-terminee/" + lecon.id, "Leçon terminée : " + lecon.id + " " + lecon.titre);
-        rendre("Bravo ! Série en cours : " + accord(k, "jour") + " de suite.");
-        marquerLiens();
+        var r = terminer(lecon, "bouton");
+        if (r.erreur) { rendre(MESSAGE_BLOCAGE); return; }
+        rendre("Bravo ! " + phraseRythme(rythme(r.etat).cette));
       });
       var w = bloc.querySelector("#lr-partager");
       if (w) w.addEventListener("click", function () {
@@ -336,40 +483,194 @@
       if (a) a.addEventListener("click", function () {
         var s = lire();
         delete s.faites[lecon.id];
+        delete s.reussis[lecon.id];
         ecrire(s);
         rendre("");
         marquerLiens();
       });
     }
     rendre("");
+    return rendre;
   }
+
+  /* ---------- Leçon validée par l'exercice réussi ---------- */
+  // quarto-live affiche la correction dans .exercise-grade, avec la classe
+  // alert-success si l'exercice est juste. La leçon est validée quand tous ses
+  // exercices corrigés ont été réussis, même lors de visites différentes.
+  function exercicesCorriges() {
+    var ids = [];
+    Array.prototype.forEach.call(document.querySelectorAll('[data-exercise][data-check="true"]'), function (e) {
+      var id = e.getAttribute("data-exercise");
+      if (ids.indexOf(id) === -1) ids.push(id);
+    });
+    return ids;
+  }
+  function suivreExercices(lecon, attendus, rendreFin) {
+    var notes = {};
+    function reussite(alerte) {
+      if (alerte._lrVue) return; // chaque correction n'est traitée qu'une fois
+      alerte._lrVue = true;
+      var cellule = alerte.closest("[data-exercise]");
+      var id = cellule && cellule.getAttribute("data-exercise");
+      if (!id || attendus.indexOf(id) === -1) return;
+      var s = lire();
+      var liste = s.reussis[lecon.id] || [];
+      if (liste.indexOf(id) === -1) { liste.push(id); s.reussis[lecon.id] = liste; ecrire(s); }
+      var restants = attendus.filter(function (x) { return liste.indexOf(x) === -1; }).length;
+      var texte;
+      if (restants > 0) {
+        texte = "<strong>Exercice réussi.</strong> Encore " + accord(restants, "exercice") + " pour valider la leçon.";
+      } else {
+        var r = terminer(lecon, "exercice réussi");
+        if (r.erreur) texte = esc(MESSAGE_BLOCAGE);
+        else {
+          var suite = lienSuite(lecon, "", false);
+          texte = "<strong>✓ Leçon validée.</strong> " + (r.deja ? "" : esc(phraseRythme(rythme(r.etat).cette)) + " ") +
+            (suite ? "<br>Suite : " + suite : "");
+          if (!r.deja) rendreFin("Leçon validée par l'exercice réussi. " + phraseRythme(rythme(r.etat).cette));
+        }
+      }
+      if (notes[id]) notes[id].remove();
+      notes[id] = el("div", { "class": "lr-valide", role: "status" }, texte);
+      cellule.insertAdjacentElement("afterend", notes[id]);
+    }
+    function examiner(n) {
+      if (n.nodeType !== 1) return;
+      if (n.matches(".exercise-grade.alert-success")) reussite(n);
+      else Array.prototype.forEach.call(n.querySelectorAll(".exercise-grade.alert-success"), reussite);
+    }
+    new MutationObserver(function (mutations) {
+      mutations.forEach(function (m) {
+        if (m.type === "attributes") examiner(m.target);
+        else Array.prototype.forEach.call(m.addedNodes, examiner);
+      });
+    }).observe(document.querySelector("main") || document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["class"] });
+  }
+
+  /* ---------- « Reprendre » sur l'accueil ---------- */
+  function carteReprendre(zone) {
+    var etat = lire();
+    if (!etat.derniere && !Object.keys(etat.faites).length) return; // première visite
+    var l = aReprendre(etat);
+    zone.innerHTML = '<div class="lr-reprise">' + (l
+      ? '<p><span class="lr-reprise-titre">Bon retour</span><br>Prochaine leçon : <strong>' + nomLecon(l) + "</strong> · " + duree(l) +
+          '<br><span class="lr-etat">' + esc(phraseRythme(rythme(etat).cette)) + "</span></p>" +
+          '<a class="btn btn-primary" id="lr-reprendre-lien" href="' + esc(RACINE + l.chemin) + '">Reprendre</a>'
+      : '<p><span class="lr-reprise-titre">Bravo</span><br>Vous avez terminé toutes les leçons gratuites disponibles.</p>' +
+          '<a class="btn btn-outline-primary" href="' + esc(RACINE + "progression.html") + '">Ma progression</a>') + "</div>";
+    zone.classList.add("lr-plein");
+    var a = zone.querySelector("#lr-reprendre-lien");
+    if (a) a.addEventListener("click", function () { compter("evenement/reprendre/accueil", "Reprendre depuis l'accueil"); });
+  }
+
+  /* ---------- Rendez-vous dans l'agenda du téléphone ---------- */
+  // Un rendez-vous hebdomadaire fixé à l'avance aide à revenir. Il est créé
+  // dans l'agenda de l'apprenant : rien n'est envoyé à Learning R.
+  var DUREE_RDV = 20; // minutes
+  var TITRE_RDV = "Learning R : ma leçon de R";
+  function heureLisible(h) { var p = h.split(":"); return +p[0] + " h" + (p[1] !== "00" ? " " + p[1] : ""); }
+  function joursLisibles(js) {
+    var noms = JOURS.filter(function (j) { return js.indexOf(j.js) !== -1; }).map(function (j) { return j.nom; });
+    return noms.length > 1 ? noms.slice(0, -1).join(", ") + " et " + noms[noms.length - 1] : noms.join("");
+  }
+  function premierRendezVous(js, heure, ref) {
+    var h = heure.split(":"), maintenant = ref || new Date();
+    for (var i = 0; i < 8; i++) {
+      var d = new Date(maintenant.getFullYear(), maintenant.getMonth(), maintenant.getDate() + i, +h[0], +h[1]);
+      if (js.indexOf(d.getDay()) !== -1 && d > maintenant) return d;
+    }
+    return null;
+  }
+  function horodatage(d) { return "" + d.getFullYear() + deux(d.getMonth() + 1) + deux(d.getDate()) + "T" + deux(d.getHours()) + deux(d.getMinutes()) + "00"; }
+  function regleRepetition(js) {
+    return "RRULE:FREQ=WEEKLY;BYDAY=" + JOURS.filter(function (j) { return js.indexOf(j.js) !== -1; }).map(function (j) { return j.ical; }).join(",");
+  }
+  function detailsRendezVous() { return "Une leçon de R de 10 minutes. Reprendre où vous en étiez : " + RACINE; }
+  // Heure « flottante » (sans fuseau) : l'agenda la place à l'heure locale du téléphone.
+  function lienGoogleAgenda(js, heure, ref) {
+    var debut = premierRendezVous(js, heure, ref);
+    var fin = new Date(debut.getTime() + DUREE_RDV * 60000);
+    return "https://calendar.google.com/calendar/render?action=TEMPLATE" +
+      "&text=" + encodeURIComponent(TITRE_RDV) +
+      "&dates=" + horodatage(debut) + "/" + horodatage(fin) +
+      "&details=" + encodeURIComponent(detailsRendezVous()) +
+      "&recur=" + encodeURIComponent(regleRepetition(js));
+  }
+  function texteICS(t) { return String(t).replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\n/g, "\\n"); }
+  function fichierICS(js, heure, ref) {
+    var debut = premierRendezVous(js, heure, ref), maintenant = ref || new Date();
+    var utc = maintenant.toISOString().replace(/[-:]/g, "").replace(/\.\d+Z$/, "Z");
+    return [
+      "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Learning R//Rendez-vous//FR", "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
+      "BEGIN:VEVENT",
+      "UID:" + maintenant.getTime() + "-rendez-vous@learning-r",
+      "DTSTAMP:" + utc,
+      "DTSTART:" + horodatage(debut),
+      "DURATION:PT" + DUREE_RDV + "M",
+      regleRepetition(js),
+      "SUMMARY:" + texteICS(TITRE_RDV),
+      "DESCRIPTION:" + texteICS(detailsRendezVous()),
+      "URL:" + RACINE,
+      "BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:" + texteICS(TITRE_RDV), "TRIGGER:-PT10M", "END:VALARM",
+      "END:VEVENT", "END:VCALENDAR", ""
+    ].join("\r\n");
+  }
+  window.LearningRProgression.aReprendre = aReprendre;
+  window.LearningRProgression.lienGoogleAgenda = lienGoogleAgenda;
+  window.LearningRProgression.fichierICS = fichierICS;
 
   /* ---------- Page « Ma progression » ---------- */
   function pageProgression(racineEl) {
     var message = "";
     var confirmerEffacement = false;
 
+    var messageRdv = "";
+    var rdv = lire().rendezVous || {};
+    var choixJours = Array.isArray(rdv.jours) && rdv.jours.length ? rdv.jours.slice() : [2, 4]; // mardi et jeudi
+    var choixHeure = /^\d{2}:\d{2}$/.test(rdv.heure || "") ? rdv.heure : "20:00";
+
+    function carteRendezVous(etat) {
+      var cases = JOURS.map(function (j) {
+        return '<label><input type="checkbox" name="lr-jour" value="' + j.js + '"' + (choixJours.indexOf(j.js) !== -1 ? " checked" : "") +
+          '><span title="' + j.nom + '">' + j.court + "</span></label>";
+      }).join("");
+      return '<div class="lr-carte" id="lr-rendez-vous"><h2 style="margin-top:0">Vos jours de leçon</h2>' +
+        "<p>Choisissez les jours et l'heure de vos leçons, puis ajoutez-les à l'agenda de votre téléphone. Il vous les rappellera chaque semaine, dix minutes avant.</p>" +
+        '<fieldset class="lr-jours-choix"><legend>Jours</legend>' + cases + "</fieldset>" +
+        '<p class="lr-ligne"><label for="lr-heure">Heure</label> <input type="time" id="lr-heure" class="form-control" style="max-width:8rem" value="' + choixHeure + '"></p>' +
+        '<p class="lr-ligne"><a class="btn btn-primary" id="lr-google" target="_blank" rel="noopener" href="#">Ajouter à Google Agenda</a> ' +
+        '<button type="button" class="btn btn-outline-primary" id="lr-ics">Autre agenda (fichier .ics)</button></p>' +
+        (messageRdv ? '<p class="lr-message" role="status">' + esc(messageRdv) + "</p>"
+          : etat.rendezVous ? '<p class="lr-etat">Dernier choix : ' + esc(joursLisibles(etat.rendezVous.jours)) + " à " + esc(heureLisible(etat.rendezVous.heure)) + ".</p>" : "") +
+        "<p class=\"lr-etat\">Rien n'est envoyé à Learning R : le rendez-vous est créé dans votre propre agenda.</p></div>";
+    }
+
     function rendre() {
       var etat = lire();
-      var k = serie(etat.jours);
-      var presents = {};
-      etat.jours.forEach(function (j) { presents[j] = true; });
-      var jours = "";
-      for (var i = 6; i >= 0; i--) {
-        var d = new Date(); d.setDate(d.getDate() - i);
-        jours += '<div class="lr-jour' + (presents[jourISO(d)] ? " lr-actif" : "") + '"><b></b>' + (i === 0 ? "Auj." : JOURS_SEMAINE[d.getDay()]) + "</div>";
-      }
-      var suivante = LECONS.filter(function (l) { return !etat.faites[l.id] && !l.pro; })[0];
+      var r = rythme(etat);
+      var segments = "";
+      for (var i = 0; i < OBJECTIF; i++) segments += "<i" + (i < r.cette ? ' class="lr-plein"' : "") + "></i>";
+      var semaines = r.semaines.map(function (w, i) {
+        var cls = w.n >= OBJECTIF ? " lr-atteint" : w.n > 0 ? " lr-actif" : "";
+        var nom = i === r.semaines.length - 1 ? "Cette sem." : deux(w.lundi.getDate()) + "/" + deux(w.lundi.getMonth() + 1);
+        return '<div class="lr-semaine' + cls + '" title="Semaine du ' + deux(w.lundi.getDate()) + "/" + deux(w.lundi.getMonth() + 1) + " : " + accord(w.n, "leçon") + '"><b>' + (w.n || "") + "</b>" + nom + "</div>";
+      }).join("");
+      var suivante = aReprendre(etat);
       var html = "";
       if (!stockageDisponible()) {
         html += '<div class="lr-carte"><p>Votre navigateur bloque l\'enregistrement (navigation privée, ou données du site bloquées) : votre progression ne peut pas être gardée.</p></div>';
       }
-      html += '<div class="lr-carte"><p class="lr-grand">' + k + '</p><p class="lr-etat">' + (k > 1 ? "jours de suite" : "jour de suite") + " avec au moins une leçon terminée</p><div class=\"lr-jours\">" + jours + "</div></div>";
+      html += '<div class="lr-carte"><p class="lr-etat">Cette semaine</p><p class="lr-grand">' + r.cette + " <small>/ " + OBJECTIF + " leçons</small></p>" +
+        '<div class="lr-objectif" aria-hidden="true">' + segments + "</div>" +
+        '<p class="lr-etat">' + (r.cette >= OBJECTIF ? "Objectif de la semaine atteint. Bravo !" : "L'objectif est de trois leçons par semaine, à votre rythme. La semaine commence le lundi.") + "</p>" +
+        '<div class="lr-semaines" role="img" aria-label="Leçons terminées au cours des six dernières semaines : ' + r.semaines.map(function (w) { return w.n; }).join(", ") + '">' + semaines + "</div>" +
+        (r.suite > 1 ? '<p class="lr-etat" style="margin-top:.5rem">Vous apprenez depuis ' + r.suite + " semaines de suite.</p>" : "") + "</div>";
       html += '<div class="lr-carte">' + (suivante
-        ? "<p><strong>Reprendre :</strong> <a href=\"" + esc(RACINE + suivante.chemin) + "\">" + suivante.id + " " + esc(suivante.titre) + "</a></p>"
+        ? '<a class="btn btn-primary" id="lr-reprendre-prog" href="' + esc(RACINE + suivante.chemin) + '">Reprendre : ' + nomLecon(suivante) + " · " + duree(suivante) + "</a>"
         : LECONS.some(function (l) { return l.pro && !etat.faites[l.id]; })
           ? "<p><strong>Bravo :</strong> vous avez terminé toutes les leçons gratuites. Les leçons Pro ouvriront avec le paiement par mobile money.</p>"
           : "<p><strong>Bravo :</strong> vous avez terminé toutes les leçons disponibles.</p>") + "</div>";
+      html += carteRendezVous(etat);
       MODULES.forEach(function (mod) {
         var liste = leconsDuModule(mod);
         var n = nbFaites(etat, mod);
@@ -391,6 +692,48 @@
         '<button type="button" class="lr-lien-bouton" id="lr-effacer">' + (confirmerEffacement ? "Confirmer : tout effacer" : "Effacer ma progression") + "</button></p>";
       racineEl.innerHTML = html;
 
+      var reprise = racineEl.querySelector("#lr-reprendre-prog");
+      if (reprise) reprise.addEventListener("click", function () { compter("evenement/reprendre/progression", "Reprendre depuis Ma progression"); });
+
+      // Rendez-vous : le lien Google Agenda suit les jours et l'heure choisis.
+      var google = racineEl.querySelector("#lr-google"), ics = racineEl.querySelector("#lr-ics");
+      function majRendezVous() {
+        choixJours = Array.prototype.map.call(racineEl.querySelectorAll('input[name="lr-jour"]:checked'), function (c) { return +c.value; });
+        var h = racineEl.querySelector("#lr-heure").value;
+        if (/^\d{2}:\d{2}$/.test(h)) choixHeure = h;
+        var possible = choixJours.length > 0;
+        google.classList.toggle("disabled", !possible);
+        google.setAttribute("aria-disabled", String(!possible));
+        ics.disabled = !possible;
+        google.href = possible ? lienGoogleAgenda(choixJours, choixHeure) : "#";
+      }
+      function retenirRendezVous(agenda) {
+        var s = lire();
+        s.rendezVous = { jours: choixJours.slice(), heure: choixHeure };
+        ecrire(s);
+        compter("evenement/rendez-vous/" + agenda, "Rendez-vous ajouté à l'agenda (" + agenda + ")");
+        messageRdv = "Rendez-vous préparé : " + joursLisibles(choixJours) + " à " + heureLisible(choixHeure) + ". Vérifiez qu'il apparaît bien dans votre agenda.";
+      }
+      Array.prototype.forEach.call(racineEl.querySelectorAll('input[name="lr-jour"], #lr-heure'), function (c) {
+        c.addEventListener("change", majRendezVous);
+        c.addEventListener("input", majRendezVous);
+      });
+      majRendezVous();
+      google.addEventListener("click", function (e) {
+        if (!choixJours.length) { e.preventDefault(); return; }
+        retenirRendezVous("google");
+        setTimeout(rendre, 0); // après l'ouverture de l'onglet Google Agenda
+      });
+      ics.addEventListener("click", function () {
+        if (!choixJours.length) return;
+        var url = URL.createObjectURL(new Blob([fichierICS(choixJours, choixHeure)], { type: "text/calendar;charset=utf-8" }));
+        var a = el("a", { href: url, download: "learning-r-rendez-vous.ics" });
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(function () { URL.revokeObjectURL(url); }, 10000);
+        retenirRendezVous("ics");
+        rendre();
+      });
+
       racineEl.querySelector("#lr-copier").addEventListener("click", function () {
         var code = racineEl.querySelector("#lr-code");
         var selectionner = function () {
@@ -408,7 +751,8 @@
         if (!ids) { message = "Ce code n'est pas valide. Il ressemble à LR-XXXX-XXXX, parfois avec quelques caractères de plus : vérifiez chaque caractère."; rendre(); return; }
         var s = lire();
         var ajout = 0;
-        ids.forEach(function (id) { if (!s.faites[id]) { s.faites[id] = jourISO(new Date()); ajout += 1; } });
+        // « reprise » et non la date du jour : ces leçons ne comptent pas dans le rythme de la semaine.
+        ids.forEach(function (id) { if (!s.faites[id]) { s.faites[id] = "reprise"; ajout += 1; } });
         ecrire(s);
         compter("evenement/code-de-reprise", "Code de reprise utilisé");
         message = "Progression reprise : " + accord(ajout, "leçon") + " " + (ajout > 1 ? "ajoutées" : "ajoutée") + ".";
@@ -417,7 +761,7 @@
       });
       racineEl.querySelector("#lr-effacer").addEventListener("click", function () {
         if (!confirmerEffacement) { confirmerEffacement = true; message = ""; rendre(); return; }
-        ecrire({ faites: {}, jours: [] });
+        ecrire(vide());
         confirmerEffacement = false;
         message = "Progression effacée.";
         rendre();
@@ -425,6 +769,12 @@
       });
     }
     rendre();
+    // Lien « Fixer vos jours de leçon » depuis une leçon : la carte n'existe
+    // qu'après le rendu, donc le navigateur ne peut pas y descendre seul.
+    if (location.hash === "#lr-rendez-vous") {
+      var cible = document.getElementById("lr-rendez-vous");
+      if (cible) cible.scrollIntoView();
+    }
   }
 
   /* ---------- Erreurs expliquées : sorties statiques et sorties de webR ---------- */
@@ -519,7 +869,13 @@
     // Une page d'aperçu d'une leçon Pro ne se termine pas : pas de bloc de fin.
     if (lecon && document.getElementById("lr-apercu-pro")) lecon = null;
     if (lecon) {
-      blocFinDeLecon(lecon);
+      // Dernière leçon ouverte, pour le bouton « Reprendre ».
+      var s = lire();
+      if (s.derniere !== lecon.id) { s.derniere = lecon.id; ecrire(s); }
+      var attendus = exercicesCorriges();
+      var rendreFin = blocFinDeLecon(lecon, attendus.length > 0);
+      if (attendus.length) suivreExercices(lecon, attendus, rendreFin);
+      suivreClicsSuite(lecon);
       // Premier « Run Code » de la page : mesure le passage de la lecture à la pratique.
       var lance = false;
       document.addEventListener("click", function (e) {
@@ -534,6 +890,8 @@
     }
     var p = document.getElementById("lr-progression");
     if (p) pageProgression(p);
+    var reprendre = document.getElementById("lr-reprendre");
+    if (reprendre) carteReprendre(reprendre);
     marquerLiens();
     annoterErreurs();
     var attente = null;

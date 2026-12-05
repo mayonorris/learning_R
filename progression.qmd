@@ -1,6 +1,6 @@
 ---
 title: "Ma progression"
-subtitle: "Vos leçons terminées, votre série de jours et votre code de reprise."
+subtitle: "Vos leçons terminées, votre rythme de la semaine, vos jours de leçon et votre code de reprise."
 format:
   html:
     theme: [cosmo, assets/theme.scss]
