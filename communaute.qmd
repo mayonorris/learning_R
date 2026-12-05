@@ -31,9 +31,11 @@ comment installer R et RStudio sur votre ordinateur.
 :::
 
 ::: {.callout-note collapse="true" title="Une leçon consomme-t-elle beaucoup de données ?"}
-Les résultats des exemples sont déjà affichés : vous pouvez lire toute la
-leçon sans lancer R. R se télécharge pour pratiquer, puis votre navigateur le
-garde en mémoire pour les leçons suivantes.
+À l'ouverture de votre première leçon, le navigateur télécharge R, soit
+environ 18 Mo. Il le garde ensuite en mémoire pendant une semaine : les leçons
+suivantes ne coûtent presque plus rien. Les leçons du module 3 qui utilisent
+dplyr ajoutent environ 5 Mo la première fois. Si vous le pouvez, ouvrez la
+première leçon en Wi-Fi.
 :::
 
 ::: {.callout-note collapse="true" title="Est-ce vraiment gratuit ?"}
