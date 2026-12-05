@@ -7,6 +7,9 @@ format:
     include-after-body: assets/progression.html
 ---
 
+::: {#lr-reprendre}
+:::
+
 [Commencer la première leçon](modules/00-demarrer/0.1-pourquoi-r.qmd){.btn .btn-primary .btn-lg}
 [Voir le cursus](cursus.qmd){.btn .btn-outline-primary .btn-lg}
 
