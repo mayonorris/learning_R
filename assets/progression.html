@@ -29,14 +29,13 @@
   .lr-semaine b { width: 2.4rem; height: 1.9rem; border-radius: 8px; background: #E9EEF5; display: grid; place-items: center; font-size: .85rem; color: #14233A; }
   .lr-semaine.lr-actif b { background: #F6D3BD; }
   .lr-semaine.lr-atteint b { background: #C2571A; color: #fff; }
-  /* Leçon validée sous l'exercice réussi. */
-  .lr-valide { margin: .5rem 0 1rem; padding: .6rem .8rem; border-left: 4px solid #1E7B4F; background: #E6F2EC; border-radius: 6px; color: #14233A; }
+  /* Leçon validée : une ligne sous la correction, sans encadré. */
+  .lr-valide { margin: .25rem 0 1.25rem; color: #14233A; }
+  .lr-valide strong { color: #1E7B4F; }
   .lr-valide a { font-weight: 600; }
-  /* « Reprendre » sur l'accueil, affiché seulement aux apprenants déjà venus. */
+  /* Accueil, apprenant de retour : une phrase au-dessus des boutons, sans encadré. */
   #lr-reprendre:not(.lr-plein) { display: none; }
-  .lr-reprise { display: flex; flex-wrap: wrap; gap: .75rem 1.25rem; align-items: center; justify-content: space-between; max-width: 40rem; margin: 0 0 1.25rem; padding: .9rem 1.1rem; border: 1px solid #D9E0EB; border-left: 4px solid #276DC3; border-radius: 12px; }
-  .lr-reprise p { margin: 0; }
-  .lr-reprise-titre { font-size: .8rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: #276DC3; }
+  .lr-bon-retour { font-size: 1.1rem; margin: 0 0 1rem; max-width: 40rem; }
   /* Rendez-vous dans l'agenda : jours à cocher. */
   .lr-jours-choix { display: flex; flex-wrap: wrap; gap: .35rem; margin: .25rem 0 .75rem; padding: 0; border: 0; }
   .lr-jours-choix legend { font-size: 1rem; margin-bottom: .35rem; }
@@ -362,7 +361,9 @@
     var libre = function (l) { return !l.pro && !etat.faites[l.id]; };
     return ORDRE.slice(d + 1).filter(libre)[0] || ORDRE.filter(libre)[0] || null;
   }
-  function nomLecon(l) { return l.id + " " + esc(l.titre); }
+  // Apostrophe typographique, comme dans le reste du site.
+  function joli(t) { return String(t).replace(/'/g, "’"); }
+  function nomLecon(l) { return l.id + " " + esc(joli(l.titre)); }
   function el(tag, attrs, html) {
     var e = document.createElement(tag);
     Object.keys(attrs || {}).forEach(function (k) { e.setAttribute(k, attrs[k]); });
@@ -548,19 +549,24 @@
   }
 
   /* ---------- « Reprendre » sur l'accueil ---------- */
+  // Pour un apprenant déjà venu : une phrase d'accueil au-dessus des boutons, et
+  // le bouton « Commencer la première leçon » devient « Reprendre la leçon … ».
   function carteReprendre(zone) {
     var etat = lire();
     if (!etat.derniere && !Object.keys(etat.faites).length) return; // première visite
     var l = aReprendre(etat);
-    zone.innerHTML = '<div class="lr-reprise">' + (l
-      ? '<p><span class="lr-reprise-titre">Bon retour</span><br>Prochaine leçon : <strong>' + nomLecon(l) + "</strong> · " + duree(l) +
-          '<br><span class="lr-etat">' + esc(phraseRythme(rythme(etat).cette)) + "</span></p>" +
-          '<a class="btn btn-primary" id="lr-reprendre-lien" href="' + esc(RACINE + l.chemin) + '">Reprendre</a>'
-      : '<p><span class="lr-reprise-titre">Bravo</span><br>Vous avez terminé toutes les leçons gratuites disponibles.</p>' +
-          '<a class="btn btn-outline-primary" href="' + esc(RACINE + "progression.html") + '">Ma progression</a>') + "</div>";
+    var bouton = document.querySelector('a.btn-primary[href*="0.1-pourquoi-r"]');
+    zone.innerHTML = '<p class="lr-bon-retour">' + (l
+      ? "Bon retour ! Vous en êtes à la leçon " + l.id + ", « " + esc(joli(l.titre)) + " » (" + duree(l) + "). " + esc(phraseRythme(rythme(etat).cette))
+      : "Bravo, vous avez terminé toutes les leçons gratuites disponibles.") + "</p>";
     zone.classList.add("lr-plein");
-    var a = zone.querySelector("#lr-reprendre-lien");
-    if (a) a.addEventListener("click", function () { compter("evenement/reprendre/accueil", "Reprendre depuis l'accueil"); });
+    if (!bouton) return;
+    // Un nouveau lien plutôt que l'ancien modifié : Quarto remet l'adresse
+    // d'origine des liens qui portent data-original-href.
+    var neuf = el("a", { "class": bouton.className, href: RACINE + (l ? l.chemin : "progression.html") });
+    neuf.textContent = l ? "Reprendre la leçon " + l.id : "Voir ma progression";
+    bouton.parentNode.replaceChild(neuf, bouton);
+    if (l) neuf.addEventListener("click", function () { compter("evenement/reprendre/accueil", "Reprendre depuis l'accueil"); });
   }
 
   /* ---------- Rendez-vous dans l'agenda du téléphone ---------- */

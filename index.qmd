@@ -1,6 +1,6 @@
 ---
 title: "Apprenez R en français, même avec un petit forfait"
-subtitle: "Des leçons de 10 minutes, du code à lancer dans votre navigateur et des exemples tirés de données d'ici. Gratuit, sans inscription."
+subtitle: "Des leçons de 10 minutes, du code à lancer dans votre navigateur et des exemples tirés de données d'ici. Modules 0 à 3 gratuits, sans inscription."
 format:
   html:
     theme: [cosmo, assets/theme.scss]
@@ -13,16 +13,14 @@ format:
 [Commencer la première leçon](modules/00-demarrer/0.1-pourquoi-r.qmd){.btn .btn-primary .btn-lg}
 [Voir le cursus](cursus.qmd){.btn .btn-outline-primary .btn-lg}
 
-::: {.lr-exemple}
-[Votre première ligne de R]{.lr-exemple-titre}
+## Votre première ligne de R
 
-Le prix moyen du kilo de maïs relevé sur quatre marchés, en FCFA. Le résultat
-s'affiche juste en dessous du code.
+Cette ligne calcule le prix moyen du kilo de maïs relevé sur quatre marchés,
+en FCFA. Le résultat s'affiche juste en dessous du code.
 
 ```{r}
 mean(c(250, 300, 200, 275))
 ```
-:::
 
 ## Chaque leçon se déroule en trois temps
 
