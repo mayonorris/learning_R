@@ -10,17 +10,26 @@ project:
     - "modules/00-demarrer/*.qmd"
     - "modules/01-initiation/*.qmd"
     - "modules/02-structures/*.qmd"
+  resources:
+    - "assets/logo/*"
 
 lang: fr
 
 website:
   title: "Learning R"
+  site-url: "https://mayonorris.github.io/learning_R/"
+  favicon: assets/logo/favicon.png
+  # Aperçu des liens partagés (WhatsApp, réseaux sociaux).
+  image: assets/logo/partage.png
+  open-graph: true
   # Pas de raccourci clavier pour la recherche : la touche « s » l'ouvrait
   # (Win + Maj + S, ou en tapant du code). La loupe reste disponible.
   search:
     keyboard-shortcut: []
   page-navigation: true
   navbar:
+    logo: assets/logo/logo-blanc.svg
+    logo-alt: "Learning R, accueil"
     left:
       - text: "Accueil"
         href: index.qmd
