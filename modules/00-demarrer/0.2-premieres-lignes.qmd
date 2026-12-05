@@ -16,7 +16,7 @@ Lancer du code dans le navigateur et utiliser R comme une calculatrice.
 
 ## Lancez votre première ligne
 
-Appuyez sur « Run Code ». R tourne directement dans votre navigateur : il se
+Appuyez sur « Exécuter ». R tourne directement dans votre navigateur : il se
 télécharge à l'ouverture de la leçon, soit environ 18 Mo la première fois, puis
 le navigateur le garde en mémoire pendant une semaine.
 
@@ -69,7 +69,7 @@ cat("La valeur de pi dans R est :", pi)
 
 ## À vous de lancer
 
-Essayez vos propres calculs, puis appuyez sur « Run Code ».
+Essayez vos propres calculs, puis appuyez sur « Exécuter ».
 
 ```{webr}
 250 + 300
@@ -107,7 +107,7 @@ La division s'écrit avec `/` : prix divisé par poids.
 
 ## À retenir
 
-- « Run Code » lance le code ; R se charge à l'ouverture de la leçon, puis
+- « Exécuter » lance le code ; R se charge à l'ouverture de la leçon, puis
   reste en mémoire une semaine.
 - R calcule avec `+`, `-`, `*`, `/`, `^`, `%/%` et `%%`.
 - `#` commence un commentaire, que R ignore.

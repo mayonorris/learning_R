@@ -71,7 +71,7 @@ devient du texte.
 
 ## À vous de lancer
 
-Modifiez le code, puis appuyez sur « Run Code ».
+Modifiez le code, puis appuyez sur « Exécuter ».
 
 ```{webr}
 notes <- c(12, 15, 9)

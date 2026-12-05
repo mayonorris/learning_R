@@ -22,3 +22,32 @@ $code-block-bg: #F4F1EC;
 .navbar-brand-logo .navbar-logo {
   max-height: 32px;
 }
+
+// Accueil : le mini-exemple du maïs, sous les boutons.
+.lr-exemple {
+  margin: 1.75rem 0 2rem;
+  padding: 1rem 1.25rem .25rem;
+  border: 1px solid #D9E0EB;
+  border-left: 4px solid #C2571A;
+  border-radius: 12px;
+  background: #FFFFFF;
+  max-width: 40rem;
+
+  p { margin-bottom: .75rem; }
+}
+
+.lr-exemple-titre {
+  display: block;
+  font-size: .8rem;
+  font-weight: 700;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  color: #9C4313;
+}
+
+// Leçon 0.1 : lien « Essayer maintenant » sous le premier résultat.
+.lr-essayer {
+  display: inline-block;
+  margin: -.25rem 0 1rem;
+  font-weight: 600;
+}
