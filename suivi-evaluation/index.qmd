@@ -80,8 +80,9 @@ parcours. Il est prévu qu'il comprenne également :
 - une attestation vérifiable par lien ou par QR code à la fin du parcours.
 
 Le prix sera annoncé à l'ouverture. Le paiement se fera par mobile money, sans
-carte bancaire, et une facture au nom de votre organisation pourra être
-demandée.
+carte bancaire, et chaque paiement donnera lieu à un reçu. Si votre
+organisation prend en charge l'inscription et a besoin d'une facture,
+précisez-le au moment de la demande d'accès.
 
 ::: {.callout-tip title="Commencer dès maintenant"}
 Les modules 0 à 3 du [cursus](../cursus.qmd) sont gratuits et préparent au
