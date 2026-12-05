@@ -22,6 +22,10 @@ project:
 
 lang: fr
 
+# Espaces insécables avant « » », :, ;, ?, ! et après « « » dans le texte des pages.
+filters:
+  - assets/insecables.lua
+
 website:
   title: "Learning R"
   site-url: "https://mayonorris.github.io/learning_R/"

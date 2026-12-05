@@ -24,6 +24,9 @@ navigateur grâce à [webR](https://docs.r-wasm.org/webr/) et à l'extension
 - `data/` : jeux de données des leçons, données d'exemple inventées
 - `_variables.yml` : lien du groupe WhatsApp, modifiable sans toucher aux pages
 - `assets/theme.scss` : couleurs et typographie
+- `assets/insecables.lua` : filtre Quarto qui rend insécables les espaces de la
+  typographie française (après « et avant », :, ;, ?, !), pour qu'un signe ne
+  parte jamais seul au début d'une ligne
 - `assets/logo/` : logo (`logo.svg`, `logo-blanc.svg` pour la barre bleue), favicon
   et image d'aperçu des partages (`partage.png`)
 - `assets/progression.html` : inclus dans chaque page ; progression et rythme de

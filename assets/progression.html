@@ -365,10 +365,25 @@
   // Apostrophe typographique, comme dans le reste du site.
   function joli(t) { return String(t).replace(/'/g, "’"); }
   function nomLecon(l) { return l.id + " " + esc(joli(l.titre)); }
+  // Espaces insécables de la typographie française, comme le filtre
+  // assets/insecables.lua pour le texte des pages : après « et avant », :, ;,
+  // ? et !, pour qu'un signe ne parte jamais seul au début de la ligne suivante.
+  // Le code, les sorties de R et l'éditeur des exercices ne sont pas touchés.
+  function insecables(racine) {
+    if (!racine) return racine;
+    var parcours = document.createTreeWalker(racine, NodeFilter.SHOW_TEXT, null), n;
+    while ((n = parcours.nextNode())) {
+      var parent = n.parentElement;
+      if (parent && parent.closest("code, pre, script, style, textarea, .cm-editor")) continue;
+      var t = n.nodeValue.replace(/« /g, "«\u00A0").replace(/ ([»:;?!])/g, "\u00A0$1");
+      if (t !== n.nodeValue) n.nodeValue = t;
+    }
+    return racine;
+  }
   function el(tag, attrs, html) {
     var e = document.createElement(tag);
     Object.keys(attrs || {}).forEach(function (k) { e.setAttribute(k, attrs[k]); });
-    if (html !== undefined) e.innerHTML = html;
+    if (html !== undefined) { e.innerHTML = html; insecables(e); }
     return e;
   }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
@@ -470,6 +485,7 @@
         html += '<p class="lr-etat"><a href="' + esc(RACINE + "progression.html#lr-rendez-vous") + '">Fixer vos jours de leçon dans l\'agenda du téléphone</a></p>';
       html += '<p class="lr-etat">Une question ? <a href="' + esc(RACINE + "communaute.html#whatsapp") + '">Le groupe d\'entraide WhatsApp</a></p>';
       bloc.innerHTML = html;
+      insecables(bloc);
 
       var b = bloc.querySelector("#lr-terminer");
       if (b) b.addEventListener("click", function () {
@@ -560,6 +576,7 @@
     zone.innerHTML = '<p class="lr-bon-retour">' + (l
       ? "Bon retour ! Vous en êtes à la leçon " + l.id + ", « " + esc(joli(l.titre)) + " » (" + duree(l) + "). " + esc(phraseRythme(rythme(etat).cette))
       : "Bravo, vous avez terminé toutes les leçons gratuites disponibles.") + "</p>";
+    insecables(zone);
     zone.classList.add("lr-plein");
     if (!bouton) return;
     // Un nouveau lien plutôt que l'ancien modifié : Quarto remet l'adresse
@@ -698,6 +715,7 @@
       html += '<p class="lr-etat">Votre progression est enregistrée dans ce navigateur, sur cet appareil : elle n\'est envoyée nulle part. Seuls des comptages anonymes (pages vues, leçons terminées), sans cookie, servent à améliorer les cours. ' +
         '<button type="button" class="lr-lien-bouton" id="lr-effacer">' + (confirmerEffacement ? "Confirmer : tout effacer" : "Effacer ma progression") + "</button></p>";
       racineEl.innerHTML = html;
+      insecables(racineEl);
 
       var reprise = racineEl.querySelector("#lr-reprendre-prog");
       if (reprise) reprise.addEventListener("click", function () { compter("evenement/reprendre/progression", "Reprendre depuis Ma progression"); });
