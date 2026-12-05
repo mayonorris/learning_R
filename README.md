@@ -19,6 +19,8 @@ navigateur grâce à [webR](https://docs.r-wasm.org/webr/) et à l'extension
 - `modules/04-manipulation-avancee/` : module 4, leçon 4.1 complète et pages
   d'aperçu des leçons Pro 4.2 à 4.8 ; les leçons Pro complètes sont dans un
   dépôt privé, hors de ce dépôt public
+- `modules/05-textes/` : module 5 (stringr et regex), même organisation : leçon
+  5.1 complète, aperçus des leçons Pro 5.2 à 5.7
 - `data/` : jeux de données des leçons, données d'exemple inventées
 - `_variables.yml` : lien du groupe WhatsApp, modifiable sans toucher aux pages
 - `assets/theme.scss` : couleurs et typographie
@@ -31,6 +33,8 @@ navigateur grâce à [webR](https://docs.r-wasm.org/webr/) et à l'extension
   [`SPIKE.md`](SPIKE.md)), à inclure dans une page pour refaire un test
 
 ## Rendre le site sur son ordinateur
+
+Il faut Quarto, et R avec les packages knitr, rmarkdown, dplyr et stringr.
 
 ```bash
 tmp="$(mktemp -d)" && (cd "$tmp" && quarto add r-wasm/quarto-live --no-prompt) && cp -r "$tmp/_extensions" .

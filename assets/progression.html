@@ -64,14 +64,22 @@
     { id: "4.5", titre: "Valeurs manquantes", chemin: "modules/04-manipulation-avancee/4.5-valeurs-manquantes.html", pro: true },
     { id: "4.6", titre: "Créer des variables", chemin: "modules/04-manipulation-avancee/4.6-creer-des-variables.html", pro: true },
     { id: "4.7", titre: "Format long, format large", chemin: "modules/04-manipulation-avancee/4.7-long-et-large.html", pro: true },
-    { id: "4.8", titre: "Mini-projet", chemin: "modules/04-manipulation-avancee/4.8-mini-projet.html", pro: true }
+    { id: "4.8", titre: "Mini-projet", chemin: "modules/04-manipulation-avancee/4.8-mini-projet.html", pro: true },
+    { id: "5.1", titre: "Le texte dans vos données", chemin: "modules/05-textes/5.1-le-texte-dans-vos-donnees.html" },
+    { id: "5.2", titre: "Assembler et mettre en forme", chemin: "modules/05-textes/5.2-assembler-et-mettre-en-forme.html", pro: true },
+    { id: "5.3", titre: "Découper", chemin: "modules/05-textes/5.3-decouper.html", pro: true },
+    { id: "5.4", titre: "Chercher un motif", chemin: "modules/05-textes/5.4-chercher-un-motif.html", pro: true },
+    { id: "5.5", titre: "Un peu de regex", chemin: "modules/05-textes/5.5-un-peu-de-regex.html", pro: true },
+    { id: "5.6", titre: "Harmoniser noms et lieux", chemin: "modules/05-textes/5.6-harmoniser-noms-et-lieux.html", pro: true },
+    { id: "5.7", titre: "Mini-projet", chemin: "modules/05-textes/5.7-mini-projet.html", pro: true }
   ];
   var MODULES = [
     { num: "0", titre: "Démarrer", chemin: "modules/00-demarrer/" },
     { num: "1", titre: "Initiation", chemin: "modules/01-initiation/" },
     { num: "2", titre: "Structures de données", chemin: "modules/02-structures/" },
     { num: "3", titre: "Manipulation de données", chemin: "modules/03-manipulation/" },
-    { num: "4", titre: "Manipulation avancée", chemin: "modules/04-manipulation-avancee/" }
+    { num: "4", titre: "Manipulation avancée", chemin: "modules/04-manipulation-avancee/" },
+    { num: "5", titre: "Textes et expressions régulières", chemin: "modules/05-textes/" }
   ];
   var CLE = "learningr-progression-v1";
   var JOURS_SEMAINE = ["D", "L", "M", "M", "J", "V", "S"];
@@ -232,7 +240,7 @@
     for (var i = 0; i < MODULES.length; i++) if (MODULES[i].chemin === chemin) return MODULES[i];
     return null;
   }
-  function leconsDuModule(mod) { return LECONS.filter(function (l) { return l.id.charAt(0) === mod.num; }); }
+  function leconsDuModule(mod) { return LECONS.filter(function (l) { return l.id.split(".")[0] === mod.num; }); }
   function nbFaites(etat, mod) { return leconsDuModule(mod).filter(function (l) { return etat.faites[l.id]; }).length; }
   function accord(n, mot) { return n + " " + mot + (n > 1 ? "s" : ""); }
   function el(tag, attrs, html) {
@@ -274,7 +282,7 @@
   function blocFinDeLecon(lecon) {
     var main = document.querySelector("main.content") || document.querySelector("main");
     if (!main) return;
-    var mod = MODULES.filter(function (m) { return m.num === lecon.id.charAt(0); })[0];
+    var mod = MODULES.filter(function (m) { return m.num === lecon.id.split(".")[0]; })[0];
     var titre = document.title.replace(/ – .*$/, "");
     var partage = "https://wa.me/?text=" + encodeURIComponent("J'apprends R en français avec Learning R : " + titre + " " + location.href.split("#")[0]);
     var bloc = el("section", { "class": "lr-fin", "aria-label": "Fin de la leçon" });

@@ -1,0 +1,34 @@
+---
+title: "5.4 Chercher un motif"
+subtitle: "Module 5 · Textes et expressions régulières · 10 minutes · Accès Pro"
+format:
+  html:
+    theme: [cosmo, ../../assets/theme.scss]
+    include-after-body: ../../assets/progression.html
+---
+
+::: {.callout-note title="Objectif"}
+Repérer les textes qui contiennent un mot, avec ou sans majuscules, puis classer
+les messages des bénéficiaires par thème. Ce sont vos premières expressions
+régulières.
+:::
+
+## Au programme
+
+- repérer les textes qui contiennent un mot avec `str_detect()` et `str_subset()` ;
+- ignorer les majuscules avec `regex(ignore_case = TRUE)` ;
+- écrire vos premières expressions régulières : `|`, `[ée]`, `^`, `$` ;
+- classer les messages des bénéficiaires par thème.
+
+La leçon compte 2 exercices corrigés automatiquement, sur les listes de bénéficiaires du module.
+
+::::: {#lr-apercu-pro}
+::: {.callout-tip title="Leçon de l'accès Pro"}
+Cette leçon fait partie de l'accès Pro, qui ouvrira avec le paiement par
+mobile money. En attendant, la leçon
+[5.1 Le texte dans vos données](5.1-le-texte-dans-vos-donnees.qmd) est gratuite et présente
+tout le module.
+
+[Être prévenu de l'ouverture](../../communaute.qmd#whatsapp){.btn .btn-primary}
+:::
+:::::

@@ -1,0 +1,34 @@
+---
+title: "5.5 Un peu de regex"
+subtitle: "Module 5 · Textes et expressions régulières · 15 minutes · Accès Pro"
+format:
+  html:
+    theme: [cosmo, ../../assets/theme.scss]
+    include-after-body: ../../assets/progression.html
+---
+
+::: {.callout-note title="Objectif"}
+Lire et écrire la douzaine de symboles d'expressions régulières qui suffisent
+sur le terrain, pour extraire des montants et des années, et normaliser des
+numéros de téléphone.
+:::
+
+## Au programme
+
+- lire une douzaine de symboles de regex, et comprendre les deux barres obliques ;
+- extraire un montant ou une année d'un texte saisi n'importe comment ;
+- découper un code en morceaux avec des groupes et `str_match()` ;
+- normaliser les numéros de téléphone du Togo et du Bénin, y compris le passage à 10 chiffres au Bénin.
+
+La leçon compte 2 exercices corrigés automatiquement, sur les listes de bénéficiaires du module.
+
+::::: {#lr-apercu-pro}
+::: {.callout-tip title="Leçon de l'accès Pro"}
+Cette leçon fait partie de l'accès Pro, qui ouvrira avec le paiement par
+mobile money. En attendant, la leçon
+[5.1 Le texte dans vos données](5.1-le-texte-dans-vos-donnees.qmd) est gratuite et présente
+tout le module.
+
+[Être prévenu de l'ouverture](../../communaute.qmd#whatsapp){.btn .btn-primary}
+:::
+:::::

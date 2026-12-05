@@ -1,0 +1,34 @@
+---
+title: "5.7 Mini-projet : fusionner deux listes de bénéficiaires"
+subtitle: "Module 5 · Textes et expressions régulières · 20 minutes · Accès Pro"
+format:
+  html:
+    theme: [cosmo, ../../assets/theme.scss]
+    include-after-body: ../../assets/progression.html
+---
+
+::: {.callout-note title="Objectif"}
+Réunir les deux listes de bénéficiaires : repérer les doublons, retrouver les
+personnes inscrites par les deux associations, et isoler les cas qu'un humain
+doit vérifier.
+:::
+
+## Au programme
+
+- préparer des clés comparables pour deux listes de bénéficiaires ;
+- distinguer un vrai doublon d'un téléphone partagé par un foyer ;
+- croiser les deux listes, puis isoler les changements de numéro et les homonymes ;
+- dresser le bilan à transmettre aux associations.
+
+La leçon compte 4 exercices corrigés automatiquement, sur les listes de bénéficiaires du module.
+
+::::: {#lr-apercu-pro}
+::: {.callout-tip title="Leçon de l'accès Pro"}
+Cette leçon fait partie de l'accès Pro, qui ouvrira avec le paiement par
+mobile money. En attendant, la leçon
+[5.1 Le texte dans vos données](5.1-le-texte-dans-vos-donnees.qmd) est gratuite et présente
+tout le module.
+
+[Être prévenu de l'ouverture](../../communaute.qmd#whatsapp){.btn .btn-primary}
+:::
+:::::

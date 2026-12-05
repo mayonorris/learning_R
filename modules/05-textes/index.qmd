@@ -1,0 +1,82 @@
+---
+title: "Module 5 · Textes et expressions régulières"
+subtitle: "7 leçons · environ 85 minutes · Freemium : la leçon 5.1 est gratuite"
+format:
+  html:
+    theme: [cosmo, ../../assets/theme.scss]
+    include-after-body: ../../assets/progression.html
+---
+
+Dans un fichier de terrain, le désordre se cache surtout dans le texte : noms
+écrits de trois façons, communes sans accents, téléphones dans tous les
+formats, montants saisis « 15.000 F », messages libres. Ce module vous apprend
+à le remettre en ordre avec le package **stringr** et un peu d'expressions
+régulières.
+
+Le fil conducteur : deux listes de bénéficiaires d'un transfert par mobile
+money, tenues par deux associations partenaires au Togo et au Bénin. Les
+personnes sont **inventées**, mais les défauts sont ceux des vraies listes.
+L'objectif final est de réunir les deux listes sans payer deux fois la même
+personne.
+
+## Ce que vous saurez faire
+
+- Mesurer, nettoyer et découper une colonne de texte avec stringr
+- Fabriquer des codes, des étiquettes et des phrases de rapport, et écrire les
+  nombres à la française
+- Compter les réponses d'une question à choix multiples
+- Classer des messages libres par thème
+- Lire et écrire les symboles de regex les plus utiles : extraire un montant,
+  une année, normaliser un numéro de téléphone
+- Comparer des noms et des lieux malgré les accents et les fautes de frappe
+- Croiser deux listes et isoler les cas à vérifier
+
+## Prérequis
+
+[Module 4 · Manipulation avancée](../04-manipulation-avancee/index.qmd), ou au
+moins le [module 3](../03-manipulation/index.qmd) : dplyr et les jointures
+(leçon 3.6).
+
+## Leçons
+
+| Leçon | Durée | Accès |
+| --- | --- | --- |
+| [5.1 Le texte dans vos données](5.1-le-texte-dans-vos-donnees.qmd) | 10 min | Gratuit |
+| [5.2 Assembler et mettre en forme](5.2-assembler-et-mettre-en-forme.qmd) | 10 min | Pro |
+| [5.3 Découper](5.3-decouper.qmd) | 10 min | Pro |
+| [5.4 Chercher un motif](5.4-chercher-un-motif.qmd) | 10 min | Pro |
+| [5.5 Un peu de regex](5.5-un-peu-de-regex.qmd) | 15 min | Pro |
+| [5.6 Harmoniser noms et lieux](5.6-harmoniser-noms-et-lieux.qmd) | 10 min | Pro |
+| [5.7 Mini-projet : fusionner deux listes de bénéficiaires](5.7-mini-projet.qmd) | 20 min | Pro |
+
+::: {.callout-tip title="L'accès Pro"}
+Les leçons 5.2 à 5.7 ouvriront avec le paiement par mobile money. Pour être
+prévenu, rejoignez le [groupe WhatsApp](../../communaute.qmd#whatsapp).
+:::
+
+## Les données du module
+
+- [beneficiaires_a.csv](../../data/beneficiaires_a.csv) : 154 lignes saisies
+  dans Excel par l'association A ;
+- [beneficiaires_b.csv](../../data/beneficiaires_b.csv) : 110 lignes exportées
+  du formulaire KoboToolbox de l'association B, avec les messages des
+  bénéficiaires.
+
+Les numéros suivent les règles actuelles : 8 chiffres au Togo (+228) ; au
+Bénin, 10 chiffres depuis le 30 novembre 2024, date à laquelle `01` a été
+ajouté devant les anciens numéros (+229).
+
+::: {.callout-warning title="Données mobiles"}
+stringr s'appuie sur le package stringi, qui pèse environ 14 Mo à télécharger
+la première fois, en plus de dplyr. Ouvrez la première leçon du module en
+Wi-Fi si vous le pouvez : votre navigateur garde ensuite les packages en
+mémoire une semaine.
+:::
+
+::: {.callout-note appearance="minimal"}
+Le module s'inspire des chapitres « Strings » et « Regular expressions » de
+*R for Data Science* (H. Wickham, M. Çetinkaya-Rundel et G. Grolemund,
+2e édition, O'Reilly, 2023), de la documentation de stringr et des questions
+les plus fréquentes sur Stack Overflow, adaptés aux listes de terrain. Les
+leçons sont écrites par Mayo T. Norris Kadanga.
+:::
