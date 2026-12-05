@@ -1,0 +1,5 @@
+# Liens modifiables sans toucher aux pages.
+# Pour changer le lien du groupe (par exemple après l'avoir réinitialisé dans
+# WhatsApp) : modifiez la ligne ci-dessous sur GitHub (icône crayon), puis
+# « Commit changes ». Le site se met à jour tout seul en quelques minutes.
+whatsapp: "https://chat.whatsapp.com/IhZB013R8GpLaXdzkqCA8k"

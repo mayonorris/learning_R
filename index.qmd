@@ -30,3 +30,8 @@ format:
 Les modules suivants (manipulation, visualisation, analyse, reporting,
 Shiny) arrivent progressivement. Voir le
 [cursus complet](cursus.qmd).
+
+## Une question ?
+
+Rejoignez le [groupe d'entraide WhatsApp](communaute.qmd#whatsapp) : on y
+pose ses questions en français, et on s'aide entre apprenants.

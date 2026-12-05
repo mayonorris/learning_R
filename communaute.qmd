@@ -7,13 +7,16 @@ format:
     include-after-body: assets/progression.html
 ---
 
-## Groupe d'entraide WhatsApp
+## Groupe d'entraide WhatsApp {#whatsapp}
 
 Partagez une erreur que vous ne comprenez pas, montrez votre mini-projet,
 aidez un camarade. Le groupe est animé en français.
 
+[Rejoindre le groupe WhatsApp]({{< var whatsapp >}}){.btn .btn-success .btn-lg target="_blank" rel="noopener"}
+
 ::: {.callout-note appearance="minimal"}
-Le lien du groupe sera publié ici à l'ouverture.
+Chaque demande d'adhésion est validée par un administrateur. Dans un groupe
+WhatsApp, votre numéro de téléphone est visible par les autres membres.
 :::
 
 Pour poser une question efficacement, collez trois choses : votre **code**, le
