@@ -17,6 +17,7 @@ promotion:
   groupe: ""
 
 # Formulaire « Me prévenir » du parcours Suivi-évaluation (Tally ou Google
-# Forms). Tant que la ligne est vide, la page Communauté indique que le
+# Forms). Le bouton figure sur la page du parcours et à la fin de sa leçon
+# d'essai. Tant que la ligne est vide, ces deux pages indiquent que le
 # formulaire arrive bientôt.
 prevenir_suivi_evaluation: ""

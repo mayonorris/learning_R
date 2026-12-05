@@ -1,0 +1,285 @@
+---
+title: "Votre rapport mensuel en 15 minutes"
+subtitle: "Parcours Suivi-évaluation · Leçon d'essai · 15 minutes · Gratuite"
+format:
+  live-html:
+    theme: [cosmo, ../assets/theme.scss]
+    include-after-body: ../assets/progression.html
+engine: knitr
+webr:
+  packages:
+    - dplyr
+  resources:
+    - ../data/enquete_menages.csv
+---
+
+{{< include ../_extensions/r-wasm/live/_knitr.qmd >}}
+
+::: {.callout-note title="Objectif"}
+Partir d'un export KoboToolbox brut, en tirer le tableau par commune d'un
+rapport mensuel, puis refaire ce tableau pour un autre mois en changeant une
+seule ligne.
+:::
+
+::: {.callout-note title="Données mobiles" appearance="minimal"}
+Cette leçon utilise dplyr. S'il n'est pas déjà en mémoire dans votre
+navigateur, il ajoute environ 5 Mo la première fois. Aucune installation et
+aucun compte ne sont nécessaires.
+:::
+
+## L'export du mois
+
+Le fichier de la leçon est un export KoboToolbox fictif, construit comme ceux
+que reçoit un chargé de suivi-évaluation. Il s'agit d'une enquête sur l'accès
+à l'eau auprès de ménages du Togo et du Bénin, menée de février à juillet 2026.
+Lancez ce code pour en faire le tour.
+
+```{webr}
+ds <- read.csv("data/enquete_menages.csv")
+dim(ds)
+table(ds$menage.sexe_chef)
+head(ds$revenus.revenu_mensuel, 12)
+```
+
+On compte 122 fiches et 32 colonnes. Le sexe du chef de ménage est pourtant
+écrit de sept façons, dont deux « Femme » qui ne diffèrent que par une espace
+invisible à la fin. Le revenu, lui, est du texte, avec des « FCFA » et des
+« NSP ». D'autres défauts ne se voient pas ici, à savoir des âges codés 999 et
+deux fiches envoyées deux fois. Dans Excel, ces corrections se refont à la main
+à chaque nouvel export.
+
+## Une fonction qui prépare l'export
+
+Avec R, les corrections s'écrivent une seule fois, dans une fonction. Celle-ci,
+`preparer()`, prend l'export brut et rend un tableau propre. Lancez-la.
+
+```{webr}
+library(dplyr)
+
+preparer <- function(ds) {
+  # identification.commune devient commune, eau.source_eau devient source_eau
+  names(ds) <- sub(".*\\.", "", names(ds))
+  ds |>
+    # une fiche envoyée deux fois a la même heure de début et le même enquêteur
+    distinct(start, enqueteur, .keep_all = TRUE) |>
+    mutate(
+      mois      = substr(date_enquete, 1, 7),
+      sexe_chef = ifelse(grepl("^f", trimws(sexe_chef), ignore.case = TRUE),
+                         "Femme", "Homme"),
+      revenu    = as.numeric(gsub("[^0-9]", "", revenu_mensuel)),
+      age_chef  = ifelse(age_chef == 999, NA, age_chef)
+    ) |>
+    select(mois, commune, sexe_chef, age_chef, revenu,
+           source_eau, satisfaction_eau)
+}
+
+ds <- read.csv("data/enquete_menages.csv")
+menages <- preparer(ds)
+dim(menages)
+table(menages$sexe_chef)
+```
+
+Chaque étape corrige un défaut. Les noms sont d'abord raccourcis, puis
+`distinct()` retire les fiches envoyées deux fois. Ensuite, `mutate()` tire le
+mois de la date, ramène les sept écritures du sexe à deux, garde seulement les
+chiffres du revenu et remplace le code 999 par une valeur manquante. Enfin,
+`select()` ne garde que les colonnes utiles au rapport. Il reste 120 ménages,
+car les deux doublons ont été retirés.
+
+Le parcours vous apprend à écrire ce type de fonction pour vos propres
+questionnaires. Ici, elle est déjà prête, si bien que vous pouvez passer
+directement au rapport.
+
+## Le tableau du rapport
+
+Le tableau de juillet donne, pour chaque commune, le nombre de ménages
+enquêtés, le revenu médian, la part des ménages qui puisent l'eau à la rivière
+ou au marigot et la part des ménages satisfaits de leur accès à l'eau. Lancez
+ce code après celui de la fonction.
+
+```{webr}
+mois_du_rapport <- "2026-07"
+
+menages |>
+  filter(mois == mois_du_rapport) |>
+  group_by(commune) |>
+  summarise(
+    menages        = n(),
+    revenu_median  = median(revenu, na.rm = TRUE),
+    riviere_pct    = round(100 * mean(source_eau == "Rivière ou marigot"), 1),
+    satisfaits_pct = round(100 * mean(satisfaction_eau %in% c("Satisfait", "Très satisfait")), 1)
+  )
+```
+
+Chaque ligne de `summarise()` produit une colonne du tableau. `n()` compte les
+ménages et `median()` calcule le revenu médian. Quant à `mean()`, appliquée à
+une condition, elle donne la part des ménages qui la remplissent, car R compte
+1 pour vrai et 0 pour faux. Multipliée par 100, cette part devient un
+pourcentage.
+
+## Exercice 1
+
+Votre responsable demande aussi la part des ménages dirigés par une femme.
+Remplacez `______` par le calcul, sur le modèle de la ligne `riviere_pct`.
+
+```{webr}
+#| setup: true
+#| exercise: [ex_femmes, ex_mois]
+library(dplyr)
+preparer <- function(ds) {
+  names(ds) <- sub(".*\\.", "", names(ds))
+  ds |>
+    distinct(start, enqueteur, .keep_all = TRUE) |>
+    mutate(
+      mois      = substr(date_enquete, 1, 7),
+      sexe_chef = ifelse(grepl("^f", trimws(sexe_chef), ignore.case = TRUE),
+                         "Femme", "Homme"),
+      revenu    = as.numeric(gsub("[^0-9]", "", revenu_mensuel)),
+      age_chef  = ifelse(age_chef == 999, NA, age_chef)
+    ) |>
+    select(mois, commune, sexe_chef, age_chef, revenu,
+           source_eau, satisfaction_eau)
+}
+menages <- preparer(read.csv("data/enquete_menages.csv"))
+```
+
+```{webr}
+#| exercise: ex_femmes
+mois_du_rapport <- "2026-07"
+
+menages |>
+  filter(mois == mois_du_rapport) |>
+  group_by(commune) |>
+  summarise(
+    menages        = n(),
+    femmes_pct     = ______,
+    revenu_median  = median(revenu, na.rm = TRUE),
+    riviere_pct    = round(100 * mean(source_eau == "Rivière ou marigot"), 1),
+    satisfaits_pct = round(100 * mean(satisfaction_eau %in% c("Satisfait", "Très satisfait")), 1)
+  )
+```
+
+```{webr}
+#| exercise: ex_femmes
+#| check: true
+attendu <- c(Bohicon = 41.7, Djougou = 50, Lokossa = 42.9)
+r <- as.data.frame(.result)
+if (!is.data.frame(.result) || !all(c("commune", "femmes_pct") %in% names(r))) {
+  list(correct = FALSE, message = "La colonne femmes_pct n'apparaît pas. Remplacez ______ par le calcul, sans toucher au reste.")
+} else if (nrow(r) == 3 && all(r$commune %in% names(attendu)) &&
+           isTRUE(all.equal(round(as.numeric(r$femmes_pct), 1), as.numeric(attendu[r$commune]), tolerance = 1e-6))) {
+  list(correct = TRUE, message = "Bravo. En juillet, la moitié des ménages enquêtés à Djougou sont dirigés par une femme, contre 41,7% à Bohicon.")
+} else if (nrow(r) == 3 && all(r$commune %in% names(attendu)) &&
+           isTRUE(all.equal(round(100 * as.numeric(r$femmes_pct), 1), as.numeric(attendu[r$commune]), tolerance = 1e-6))) {
+  list(correct = FALSE, message = "Presque. Ces valeurs sont des parts entre 0 et 1. Multipliez par 100 et arrondissez, comme pour riviere_pct.")
+} else {
+  list(correct = FALSE, message = "Pas encore. Reprenez la ligne riviere_pct en changeant la condition, qui devient sexe_chef == \"Femme\".")
+}
+```
+
+::: {.hint exercise="ex_femmes"}
+Le calcul a la même forme que celui de `riviere_pct`, avec la condition
+`sexe_chef == "Femme"` à l'intérieur de `mean()`.
+:::
+
+::: {.solution exercise="ex_femmes"}
+```r
+femmes_pct     = round(100 * mean(sexe_chef == "Femme"), 1),
+```
+:::
+
+## Exercice 2
+
+Le mois suivant, tout le travail tient en une ligne. Produisez le tableau de
+juin en changeant seulement la première ligne, puis lancez.
+
+```{webr}
+#| exercise: ex_mois
+mois_du_rapport <- "2026-07"
+
+menages |>
+  filter(mois == mois_du_rapport) |>
+  group_by(commune) |>
+  summarise(
+    menages        = n(),
+    femmes_pct     = round(100 * mean(sexe_chef == "Femme"), 1),
+    revenu_median  = median(revenu, na.rm = TRUE),
+    riviere_pct    = round(100 * mean(source_eau == "Rivière ou marigot"), 1),
+    satisfaits_pct = round(100 * mean(satisfaction_eau %in% c("Satisfait", "Très satisfait")), 1)
+  )
+```
+
+```{webr}
+#| exercise: ex_mois
+#| check: true
+r <- as.data.frame(.result)
+juin <- c(Bohicon = 12, Djougou = 5, Lokossa = 3)
+juillet <- c(Bohicon = 12, Djougou = 4, Lokossa = 7)
+if (!is.data.frame(.result) || !all(c("commune", "menages") %in% names(r))) {
+  list(correct = FALSE, message = "Le tableau n'apparaît plus. Ne changez que la première ligne, puis relancez.")
+} else if (nrow(r) == 0) {
+  list(correct = FALSE, message = "Aucune ligne. Le mois s'écrit entre guillemets, avec l'année d'abord, \"2026-06\".")
+} else if (nrow(r) == 3 && all(r$commune %in% names(juin)) &&
+           all(as.numeric(r$menages) == juin[r$commune])) {
+  list(correct = TRUE, message = "Bravo, le tableau de juin est prêt sans rien refaire à la main. À Lokossa, la fiche envoyée deux fois n'est comptée qu'une fois, soit 3 ménages et non 4.")
+} else if (nrow(r) == 3 && all(r$commune %in% names(juillet)) &&
+           all(as.numeric(r$menages) == juillet[r$commune])) {
+  list(correct = FALSE, message = "C'est encore le tableau de juillet. Remplacez \"2026-07\" par \"2026-06\" dans la première ligne.")
+} else {
+  list(correct = FALSE, message = "Pas encore. Seule la première ligne change, et elle devient mois_du_rapport <- \"2026-06\".")
+}
+```
+
+::: {.hint exercise="ex_mois"}
+Les mois sont écrits sous la forme année-mois. Juin 2026 s'écrit donc
+`"2026-06"`.
+:::
+
+::: {.solution exercise="ex_mois"}
+```r
+mois_du_rapport <- "2026-06"
+```
+:::
+
+Avec 3 à 12 ménages par commune, ces pourcentages varient beaucoup d'un mois à
+l'autre. Un rapport rigoureux devrait le signaler, par exemple en donnant le
+nombre de ménages à côté de chaque pourcentage, comme le fait ce tableau.
+
+## Ce que vous venez de faire
+
+En une quinzaine de minutes, vous avez :
+
+- lu un export KoboToolbox brut, avec ses défauts ;
+- préparé cet export avec une fonction écrite une seule fois ;
+- produit le tableau par commune d'un rapport mensuel ;
+- refait ce tableau pour un autre mois en changeant une ligne.
+
+Le mois prochain, le même script donnera le nouveau tableau dès que le nouvel
+export sera dans le dossier. C'est tout l'intérêt de R pour le
+suivi-évaluation, car le travail répétitif est fait une fois pour toutes.
+
+## La suite dans le parcours {#suite}
+
+Le parcours complet part de vos propres exports. Vous y apprenez à écrire
+vos fonctions de préparation, à calculer les indicateurs de votre cadre de
+résultats, à faire les graphiques du rapport et à produire le rapport entier,
+en Word ou en HTML, avec Quarto.
+
+[Voir le programme du parcours](index.qmd#programme){.btn .btn-primary} [Me prévenir de l'ouverture](#){#lr-prevenir-se-essai .btn .btn-outline-primary data-liste="suivi-evaluation" data-url="{{< var prevenir_suivi_evaluation >}}"}
+
+::: {#lr-prevenir-se-essai-attente}
+::: {.callout-note appearance="minimal"}
+Le formulaire pour être prévenu de l'ouverture sera publié ici. En attendant,
+le [groupe WhatsApp](../communaute.qmd#whatsapp) annonce chaque nouveauté.
+:::
+:::
+
+## À retenir
+
+- Les corrections d'un export s'écrivent une fois, dans une fonction, puis
+  resservent à chaque nouvel export.
+- `summarise()` produit une colonne du tableau par ligne de calcul.
+- `mean()` d'une condition donne une part, que l'on multiplie par 100 pour
+  obtenir un pourcentage.
+- Une variable en tête du script, comme `mois_du_rapport`, permet de refaire
+  tout le rapport en changeant une seule ligne.

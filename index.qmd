@@ -57,6 +57,11 @@ Les modules suivants (visualisation, analyse, reporting, Shiny) arrivent
 progressivement. Voir le
 [cursus complet](cursus.qmd).
 
+Vous travaillez en suivi-évaluation ? Le parcours
+[R pour le suivi-évaluation](suivi-evaluation/index.qmd) se prépare, et sa
+[leçon d'essai](suivi-evaluation/essai.qmd) produit en 15 minutes le tableau
+d'un rapport mensuel à partir d'un export KoboToolbox.
+
 ## Une question ?
 
 Rejoignez le [groupe d'entraide WhatsApp](communaute.qmd#whatsapp) : on y

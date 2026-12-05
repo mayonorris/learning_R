@@ -23,6 +23,9 @@ navigateur grâce à [webR](https://docs.r-wasm.org/webr/) et à l'extension
   dépôt privé, hors de ce dépôt public
 - `modules/05-textes/` : module 5 (stringr et regex), même organisation : leçon
   5.1 complète, aperçus des leçons Pro 5.2 à 5.7
+- `suivi-evaluation/` : page du parcours métier Suivi-évaluation (avant / après,
+  programme, accès Pro prévu) et sa leçon d'essai gratuite, sur l'export Kobo du
+  module 4
 - `data/` : jeux de données des leçons, données d'exemple inventées
 - `_variables.yml` : lien du groupe WhatsApp, promotion datée (nom, premier jour,
   groupe) et formulaire « me prévenir », modifiables sans toucher aux pages

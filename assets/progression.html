@@ -50,7 +50,7 @@
   /* Attestation de fin de module, sous la liste des leçons du module. */
   .lr-attestation { margin-top: 1rem; padding-top: .75rem; border-top: 1px solid #E9EEF5; }
   /* Cibles des liens venus d'une leçon : sous la barre bleue fixe, sinon. */
-  #lr-rendez-vous, .lr-attestation { scroll-margin-top: 5rem; }
+  #lr-rendez-vous, .lr-attestation, #suite { scroll-margin-top: 5rem; }
   .lr-apercu { display: block; width: 100%; max-width: 34rem; height: auto; border: 1px solid #D9E0EB; border-radius: 6px; margin: .5rem 0 .75rem; }
   /* Promotion datée et suivi de la classe : des tableaux simples. */
   .lr-promo-table td, .lr-classe-table td, .lr-classe-table th { vertical-align: top; }
@@ -543,14 +543,38 @@
     });
     return ids;
   }
-  function suivreExercices(lecon, attendus, rendreFin) {
-    var notes = {};
+  // Appelle quand(id, cellule) à chaque exercice corrigé avec succès, une seule
+  // fois par correction affichée.
+  function surReussite(attendus, quand) {
     function reussite(alerte) {
       if (alerte._lrVue) return; // chaque correction n'est traitée qu'une fois
       alerte._lrVue = true;
       var cellule = alerte.closest("[data-exercise]");
       var id = cellule && cellule.getAttribute("data-exercise");
       if (!id || attendus.indexOf(id) === -1) return;
+      quand(id, cellule);
+    }
+    function examiner(n) {
+      if (n.nodeType !== 1) return;
+      if (n.matches(".exercise-grade.alert-success")) reussite(n);
+      else Array.prototype.forEach.call(n.querySelectorAll(".exercise-grade.alert-success"), reussite);
+    }
+    new MutationObserver(function (mutations) {
+      mutations.forEach(function (m) {
+        if (m.type === "attributes") examiner(m.target);
+        else Array.prototype.forEach.call(m.addedNodes, examiner);
+      });
+    }).observe(document.querySelector("main") || document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["class"] });
+  }
+  // Note affichée sous l'exercice, remplacée à chaque nouvelle réussite.
+  function noteSous(notes, id, cellule, texte) {
+    if (notes[id]) notes[id].remove();
+    notes[id] = el("div", { "class": "lr-valide", role: "status" }, texte);
+    cellule.insertAdjacentElement("afterend", notes[id]);
+  }
+  function suivreExercices(lecon, attendus, rendreFin) {
+    var notes = {};
+    surReussite(attendus, function (id, cellule) {
       var s = lire();
       var liste = s.reussis[lecon.id] || [];
       if (liste.indexOf(id) === -1) { liste.push(id); s.reussis[lecon.id] = liste; ecrire(s); }
@@ -570,21 +594,40 @@
           if (!r.deja) rendreFin("Leçon validée par l'exercice réussi. " + phraseRythme(rythme(r.etat).cette));
         }
       }
-      if (notes[id]) notes[id].remove();
-      notes[id] = el("div", { "class": "lr-valide", role: "status" }, texte);
-      cellule.insertAdjacentElement("afterend", notes[id]);
-    }
-    function examiner(n) {
-      if (n.nodeType !== 1) return;
-      if (n.matches(".exercise-grade.alert-success")) reussite(n);
-      else Array.prototype.forEach.call(n.querySelectorAll(".exercise-grade.alert-success"), reussite);
-    }
-    new MutationObserver(function (mutations) {
-      mutations.forEach(function (m) {
-        if (m.type === "attributes") examiner(m.target);
-        else Array.prototype.forEach.call(m.addedNodes, examiner);
-      });
-    }).observe(document.querySelector("main") || document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["class"] });
+      noteSous(notes, id, cellule, texte);
+    });
+  }
+
+  /* ---------- Leçon d'essai d'un parcours métier ---------- */
+  // La leçon d'essai n'entre pas dans LECONS : elle ne compte ni parmi les
+  // leçons gratuites ni dans le code de reprise. Ses exercices réussis sont
+  // gardés à part (essais), et l'essai terminé est compté comme un événement.
+  function suivreEssai(parcours) {
+    var attendus = exercicesCorriges();
+    var notes = {};
+    var lance = false;
+    document.addEventListener("click", function (e) {
+      if (lance || !e.target.closest || !e.target.closest(".exercise-editor-btn-run-code")) return;
+      lance = true;
+      compter("evenement/essai-premier-lancer/" + parcours, "Premier « Exécuter » de la leçon d'essai : " + parcours);
+    }, true);
+    surReussite(attendus, function (id, cellule) {
+      var s = lire();
+      if (!s.essais || typeof s.essais !== "object") s.essais = {};
+      var essai = s.essais[parcours] || {};
+      if (!Array.isArray(essai.reussis)) essai.reussis = [];
+      if (essai.reussis.indexOf(id) === -1) essai.reussis.push(id);
+      var restants = attendus.filter(function (x) { return essai.reussis.indexOf(x) === -1; }).length;
+      var premiereFin = !restants && !essai.fin;
+      if (premiereFin) essai.fin = jourISO(new Date());
+      s.essais[parcours] = essai;
+      ecrire(s);
+      if (premiereFin) compter("evenement/essai-termine/" + parcours, "Leçon d'essai terminée : " + parcours);
+      noteSous(notes, id, cellule, restants
+        ? "<strong>Exercice réussi.</strong> Encore " + accord(restants, "exercice") + " pour terminer l'essai."
+        : "<strong>✓ Essai terminé.</strong> Vous avez préparé un export brut, puis produit le tableau du rapport pour deux mois." +
+          '<br><a href="#suite">Voir la suite dans le parcours</a>');
+    });
   }
 
   /* ---------- « Reprendre » sur l'accueil ---------- */
@@ -1283,6 +1326,9 @@
         }
       }, true);
     }
+    // Leçon d'essai d'un parcours métier, par exemple suivi-evaluation/essai.html.
+    var essai = location.pathname.match(/\/([a-z-]+)\/essai\.html$/);
+    if (essai) suivreEssai(essai[1]);
     var p = document.getElementById("lr-progression");
     if (p) pageProgression(p);
     var reprendre = document.getElementById("lr-reprendre");
