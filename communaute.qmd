@@ -93,16 +93,12 @@ vérifiable par lien ou QR code.
 
 ## Parcours Suivi-évaluation avec R {#suivi-evaluation}
 
-Un parcours métier pour les chargés de suivi-évaluation : de l'export
-KoboToolbox au rapport mensuel produit automatiquement.
+Un parcours métier pour les chargés de suivi-évaluation, de l'export
+KoboToolbox au rapport mensuel produit automatiquement. Sa page présente le
+programme et propose d'être prévenu de l'ouverture. Une leçon d'essai gratuite
+y permet aussi de produire un tableau de rapport en 15 minutes.
 
-[Me prévenir de l'ouverture](#suivi-evaluation){#lr-prevenir-se .btn .btn-primary data-liste="suivi-evaluation" data-url="{{< var prevenir_suivi_evaluation >}}"}
-
-::: {#lr-prevenir-se-attente}
-::: {.callout-note appearance="minimal"}
-Le formulaire pour être prévenu de l'ouverture sera publié ici.
-:::
-:::
+[Découvrir le parcours](suivi-evaluation/index.qmd){.btn .btn-primary}
 
 ## À propos
 

@@ -7,6 +7,7 @@ format:
     include-after-body: assets/progression.html
 ---
 
+::: {.table-responsive}
 | Module | Contenu | Accès | État |
 | --- | --- | --- | --- |
 | [0 · Démarrer](modules/00-demarrer/index.qmd) | À quoi sert R, premiers calculs, installation, aide | Gratuit | Disponible |
@@ -20,7 +21,8 @@ format:
 | 8 · Reporting | Rapports reproductibles avec Quarto | Freemium | Bientôt |
 | 9 · Shiny | Applications web interactives | Freemium | Bientôt |
 | 10 · R avancé | Programmation fonctionnelle, packages, tests | Freemium | Bientôt |
-| [Parcours métier · Suivi-évaluation](communaute.qmd#suivi-evaluation) | De l'export KoboToolbox au rapport automatique | Pro | Bientôt |
+| [Parcours métier · Suivi-évaluation](suivi-evaluation/index.qmd) | De l'export KoboToolbox au rapport automatique | Pro | Bientôt ([leçon d'essai](suivi-evaluation/essai.qmd) gratuite) |
+:::
 
 En « Freemium », la première leçon de chaque module est gratuite. Les autres
 leçons font partie de l'accès Pro, qui ouvrira avec le paiement par mobile

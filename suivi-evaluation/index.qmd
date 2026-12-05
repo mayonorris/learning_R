@@ -1,0 +1,91 @@
+---
+title: "R pour le suivi-évaluation"
+subtitle: "Parcours métier · De l'export KoboToolbox au rapport mensuel produit automatiquement"
+format:
+  html:
+    theme: [cosmo, ../assets/theme.scss]
+    include-after-body: ../assets/progression.html
+---
+
+Chaque mois, le même travail revient. Il faut télécharger l'export Kobo,
+corriger à la main les réponses mal saisies, retirer les fiches envoyées deux
+fois, refaire les tableaux croisés dans Excel, puis recopier les chiffres dans
+le rapport. Ce parcours vous apprend à confier ce travail à un script R, que
+vous relancez à chaque nouvel export.
+
+[Essayer la leçon gratuite (15 min)](essai.qmd){.btn .btn-primary} [Me prévenir de l'ouverture](#){#lr-prevenir-se .btn .btn-outline-primary data-liste="suivi-evaluation" data-url="{{< var prevenir_suivi_evaluation >}}"}
+
+::: {#lr-prevenir-se-attente}
+::: {.callout-note appearance="minimal"}
+Le formulaire pour être prévenu de l'ouverture sera publié ici. En attendant,
+le [groupe WhatsApp](../communaute.qmd#whatsapp) annonce chaque nouveauté.
+:::
+:::
+
+Le parcours s'adresse aux chargés et assistants de suivi-évaluation, aux
+gestionnaires de bases de données et aux chargés de programme qui reçoivent
+des données d'enquête chaque mois.
+
+## Avant, après {#avant-apres}
+
+Le tableau ci-dessous compare les deux façons de produire le même rapport
+mensuel.
+
+| Tâche | Avec Excel, chaque mois | Avec R, une fois le script écrit |
+| --- | --- | --- |
+| Réponses mal saisies (« F », « femme », « Femme ») | Corrigées à la main, cellule par cellule | Corrigées par une fonction écrite une seule fois |
+| Fiches envoyées deux fois | Repérées à l'œil, quand on les voit | Retirées à chaque lecture de l'export |
+| Tableaux par commune, par site ou par sexe | Tableaux croisés refaits à chaque export | Recalculés en relançant le script |
+| Nouveau mois | Tout est à refaire | Une ligne à changer |
+| Rapport remis au responsable | Chiffres recopiés dans Word, avec des risques d'erreur | Rapport Word ou HTML produit par Quarto |
+| Vérification par un collègue | Le chemin des chiffres est difficile à retrouver | Le script montre chaque étape |
+
+Il ressort de ce tableau que le gain ne tient pas seulement au temps. En effet,
+un rapport produit par un script se refait à l'identique, si bien qu'une erreur
+corrigée une fois l'est aussi pour les mois suivants.
+
+## Essayer en 15 minutes {#essai}
+
+La [leçon d'essai](essai.qmd) part d'un export KoboToolbox brut, construit
+comme ceux que vous recevez. Vous y préparez l'export avec une fonction, vous
+produisez le tableau par commune du rapport de juillet, puis vous refaites ce
+tableau pour juin en changeant une seule ligne. La leçon s'ouvre sur téléphone
+comme sur ordinateur, sans installation et sans compte.
+
+## Le programme {#programme}
+
+Le parcours suit le chemin d'un rapport mensuel, de l'export brut au document
+remis. Les deux premières étapes reprennent les modules 4 et 5 du cursus, dont
+les leçons sont déjà écrites. Les étapes suivantes sont propres au
+suivi-évaluation et sont en préparation.
+
+| Étape | Ce que vous saurez faire | État |
+| --- | --- | --- |
+| 1. Préparer un export Kobo | Passer en revue l'export, corriger les types, traiter les valeurs manquantes, créer des variables, passer du format large au format long, enregistrer un fichier propre | Leçons écrites ([module 4](../modules/04-manipulation-avancee/index.qmd)) |
+| 2. Harmoniser les réponses en texte | Nettoyer des noms de personnes et de lieux et des numéros de téléphone, classer des réponses libres, fusionner deux listes de bénéficiaires | Leçons écrites ([module 5](../modules/05-textes/index.qmd)) |
+| 3. Calculer les indicateurs | Taux, médianes et effectifs par site, par mois et par sexe, comparés aux cibles du cadre de résultats | En préparation |
+| 4. Faire les graphiques du rapport | Évolution mensuelle et comparaison entre sites, avec ggplot2 | En préparation |
+| 5. Produire le rapport avec Quarto | Un rapport Word ou HTML qui se met à jour en relançant le script | En préparation |
+| 6. Projet final | Votre propre rapport mensuel, sur vos propres données | En préparation |
+
+## Ce que comprendra l'accès Pro {#acces-pro}
+
+L'accès Pro ouvrira toutes les leçons Pro du cursus, y compris celles du
+parcours. Il est prévu qu'il comprenne également :
+
+- un groupe WhatsApp réservé aux apprenants Pro, pour l'entraide sur vos
+  propres données ;
+- une séance mensuelle de questions en direct ;
+- les projets des leçons à télécharger, pour travailler dans RStudio ;
+- une attestation vérifiable par lien ou par QR code à la fin du parcours.
+
+Le prix sera annoncé à l'ouverture. Le paiement se fera par mobile money, sans
+carte bancaire, et une facture au nom de votre organisation pourra être
+demandée.
+
+::: {.callout-tip title="Commencer dès maintenant"}
+Les modules 0 à 3 du [cursus](../cursus.qmd) sont gratuits et préparent au
+parcours. La leçon [4.1 Penser en pipeline](../modules/04-manipulation-avancee/4.1-penser-en-pipeline.qmd)
+présente le script modèle qui sert de point de départ à la préparation des
+exports.
+:::
