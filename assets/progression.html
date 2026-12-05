@@ -1,5 +1,6 @@
 <!-- Progression (US-05, US-09, US-16), partage WhatsApp (US-10), erreurs R
-     expliquées en français (US-07) et mesure d'audience (US-12). La progression
+     expliquées en français (US-07), boutons des exercices en français et
+     mesure d'audience (US-12). La progression
      reste dans le navigateur ; seuls des comptages anonymes, sans cookie, sont
      envoyés à GoatCounter. Inclus dans chaque page via include-after-body. -->
 <style>
@@ -24,6 +25,18 @@
   .lr-liste { list-style: none; padding: 0; margin: .5rem 0 0; }
   .lr-liste li { padding: .15rem 0; }
   .lr-message { margin: .5rem 0 0; font-weight: 600; }
+  /* Exercices : sur téléphone, quarto-live ne montre que les icônes des
+     boutons. On garde leurs libellés : le titre et « Exécuter » en haut, les
+     autres boutons sur toute la largeur en dessous. */
+  @media only screen and (max-width: 576px) {
+    body .card.exercise-editor .card-header { flex-wrap: wrap; row-gap: .5rem; column-gap: .75rem; }
+    body .card.exercise-editor .card-header > :first-child { display: contents !important; }
+    body .card.exercise-editor .card-header > :last-child { order: 1; margin-left: auto; }
+    body .card.exercise-editor .card-header > :first-child > .btn-group-exercise-editor { order: 2; flex: 1 0 100%; }
+    body .card.exercise-editor .card-header .btn-exercise-editor { justify-content: center; }
+    body .card.exercise-editor .card-header .btn-exercise-editor > .btn-label-exercise-editor,
+    body .card.exercise-editor .card-header .btn-exercise-editor:hover > .btn-label-exercise-editor { max-width: none; margin-left: 0; transition: none; }
+  }
   .lr-pro { display: inline-block; font-size: .7em; font-weight: 700; line-height: 1.4; color: #9C4313; background: #FBEADF; border-radius: 4px; padding: 0 .35em; margin-left: .4em; vertical-align: .1em; letter-spacing: .03em; }
 </style>
 <script>
@@ -435,7 +448,72 @@
     });
   }
 
+  /* ---------- Interface des exercices en français ---------- */
+  // quarto-live affiche ses boutons et ses messages en anglais : on les traduit
+  // dès leur apparition, avant qu'ils ne s'affichent. Le code tapé par
+  // l'apprenant et les sorties de R ne sont jamais modifiés.
+  var TRADUCTIONS = {
+    "Run Code": "Exécuter",
+    "Start Over": "Réinitialiser",
+    "Show Hint": "Voir l'indice",
+    "Next Hint": "Indice suivant",
+    "Show Solution": "Voir la solution",
+    "Exercise": "Exercice",
+    "R Code": "Code R",
+    "Please replace ______ with valid code.": "Remplacez ______ par votre code.",
+    "Initialise": "Démarrage de R",
+    "Downloading webR": "Téléchargement de R",
+    "Installing webR shims": "Préparation de R",
+    "WebR environment setup": "Préparation des exercices"
+  };
+  var PREFIXES = [
+    ["Downloading package: ", "Téléchargement du package "],
+    ["Downloading resource: ", "Téléchargement du fichier "]
+  ];
+  var ZONES_EXERCICE = ".exercise-editor .card-header, .exercise-grade, #exercise-loading-indicator";
+
+  function traduction(texte) {
+    var t = (texte || "").trim();
+    if (Object.prototype.hasOwnProperty.call(TRADUCTIONS, t)) return texte.replace(t, TRADUCTIONS[t]);
+    for (var i = 0; i < PREFIXES.length; i++) {
+      if (t.indexOf(PREFIXES[i][0]) === 0) return texte.replace(PREFIXES[i][0], PREFIXES[i][1]);
+    }
+    return null;
+  }
+
+  function traduireZone(zone) {
+    var marcheur = document.createTreeWalker(zone, NodeFilter.SHOW_TEXT);
+    var n;
+    while ((n = marcheur.nextNode())) {
+      if (n.parentElement && n.parentElement.closest(".cm-editor")) continue;
+      var t = traduction(n.nodeValue);
+      if (t !== null) n.nodeValue = t;
+    }
+    Array.prototype.forEach.call(zone.querySelectorAll("[aria-label]"), function (b) {
+      var t = traduction(b.getAttribute("aria-label"));
+      if (t !== null) b.setAttribute("aria-label", t);
+    });
+  }
+
+  function traduireExercices() {
+    function balayer(noeud) {
+      var e = noeud.nodeType === 3 ? noeud.parentElement : noeud;
+      if (!e || !e.closest) return;
+      var zone = e.closest(ZONES_EXERCICE);
+      if (zone) traduireZone(zone);
+      else Array.prototype.forEach.call(e.querySelectorAll(ZONES_EXERCICE), traduireZone);
+    }
+    balayer(document.body);
+    new MutationObserver(function (mutations) {
+      mutations.forEach(function (m) {
+        if (m.type === "characterData") balayer(m.target);
+        else Array.prototype.forEach.call(m.addedNodes, balayer);
+      });
+    }).observe(document.body, { childList: true, subtree: true, characterData: true });
+  }
+
   function demarrer() {
+    traduireExercices();
     var m = location.pathname.match(/\/(\d\.\d)-[^\/]*\.html$/);
     var lecon = m ? leconDuChemin(cheminRelatif(location.href)) : null;
     // Une page d'aperçu d'une leçon Pro ne se termine pas : pas de bloc de fin.
@@ -446,10 +524,11 @@
       var lance = false;
       document.addEventListener("click", function (e) {
         if (lance || !e.target.closest) return;
-        var b = e.target.closest("button");
-        if (b && /Run Code/i.test(b.textContent || "")) {
+        // quarto-live crée ses boutons avec <a role="button">, pas <button> :
+        // on reconnaît « Exécuter » à sa classe, quelle que soit sa langue.
+        if (e.target.closest(".exercise-editor-btn-run-code")) {
           lance = true;
-          compter("evenement/premier-lancer/" + lecon.id, "Premier « Run Code » : " + lecon.id + " " + lecon.titre);
+          compter("evenement/premier-lancer/" + lecon.id, "Premier « Exécuter » : " + lecon.id + " " + lecon.titre);
         }
       }, true);
     }

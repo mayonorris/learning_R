@@ -23,6 +23,8 @@ Cette ligne calcule le prix moyen du kilo de maïs relevé sur quatre marchés
 mean(c(250, 300, 200, 275))
 ```
 
+[Essayer maintenant ↓](#a-vous){.lr-essayer}
+
 `c()` regroupe les quatre prix et `mean()` calcule leur moyenne. Vous verrez
 ces deux fonctions en détail dans le module 1.
 
@@ -61,10 +63,11 @@ entreprise.
 | --- | --- |
 | Modules 0 et 1 | écrire du code R, vos propres fonctions |
 | Modules 2 et 3 | importer et préparer un tableau de données |
-| Modules 4 et 5 | faire des graphiques et des analyses statistiques |
-| Modules 6 à 8 | produire des rapports et des applications web |
+| Modules 4 et 5 | nettoyer des données de terrain, du texte aux codes |
+| Modules 6 et 7 | faire des graphiques et des analyses statistiques |
+| Modules 8 à 10 | produire des rapports et des applications web, approfondir R |
 
-## À vous
+## À vous {#a-vous}
 
 ```{webr}
 #| exercise: ex_total
