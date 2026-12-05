@@ -1,3 +1,5 @@
+<img src="assets/logo/logo.svg" width="64" alt="">
+
 # Learning R
 
 Plateforme de formation à R en français, d'abord pour le Togo et le Bénin.
@@ -14,6 +16,8 @@ navigateur grâce à [webR](https://docs.r-wasm.org/webr/) et à l'extension
 - `modules/01-initiation/` : module 1, 7 leçons
 - `modules/02-structures/` : module 2, 7 leçons
 - `assets/theme.scss` : couleurs et typographie
+- `assets/logo/` : logo (`logo.svg`, `logo-blanc.svg` pour la barre bleue), favicon
+  et image d'aperçu des partages (`partage.png`)
 - `assets/progression.html` : inclus dans chaque page ; progression et série de
   jours (stockées dans le navigateur), code de reprise, partage WhatsApp et
   erreurs R expliquées en français
