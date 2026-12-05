@@ -22,6 +22,30 @@ WhatsApp, votre numéro de téléphone est visible par les autres membres.
 Pour poser une question efficacement, collez trois choses : votre **code**, le
 **message d'erreur complet** et ce que vous **attendiez**.
 
+Chaque lundi, un défi propose une leçon et une capture à partager. Chaque
+vendredi, le **mur des réussites** rassemble ce que vous avez terminé dans la
+semaine, par exemple une attestation de fin de module, la capture d'un résultat
+ou un script qui marche sur vos propres données. Enfin, l'**entraideur de la
+semaine** est la personne qui a le plus aidé les autres, et le groupe la
+remercie chaque lundi.
+
+## Promotions {#promotion}
+
+Une promotion suit le module 1 en trois semaines, au même rythme, avec un
+groupe WhatsApp à elle et un défi chaque lundi. Une nouvelle promotion démarre
+chaque mois.
+
+::: {#lr-promotion data-nom="{{< var promotion.nom >}}" data-debut="{{< var promotion.debut >}}" data-groupe="{{< var promotion.groupe >}}"}
+La date de la prochaine promotion sera annoncée ici et dans le groupe
+d'entraide.
+:::
+
+## Enseignants {#enseignants}
+
+Vous recommandez Learning R à vos étudiants ? La page
+[Suivi de ma classe](classe.qmd) montre où en est chacun à partir de son code
+de reprise, sans compte ni inscription.
+
 ## Questions fréquentes
 
 ::: {.callout-note collapse="true" title="Faut-il installer R ?"}
@@ -60,17 +84,24 @@ elle, reste dans votre navigateur.
 :::
 
 ::: {.callout-note collapse="true" title="Puis-je obtenir une attestation ?"}
-Une attestation de fin des fondamentaux est prévue. Les parcours payants
-donneront une attestation vérifiable par lien ou QR code.
+Oui. À la fin de chaque module, la page [Ma progression](progression.qmd) crée
+une attestation en image, à votre nom, à partager sur WhatsApp ou LinkedIn.
+Elle est établie à partir des leçons validées sur votre appareil, si bien
+qu'elle n'est pas vérifiable. Les parcours payants donneront une attestation
+vérifiable par lien ou QR code.
 :::
 
-## Parcours Suivi-évaluation avec R
+## Parcours Suivi-évaluation avec R {#suivi-evaluation}
 
 Un parcours métier pour les chargés de suivi-évaluation : de l'export
 KoboToolbox au rapport mensuel produit automatiquement.
 
+[Me prévenir de l'ouverture](#suivi-evaluation){#lr-prevenir-se .btn .btn-primary data-liste="suivi-evaluation" data-url="{{< var prevenir_suivi_evaluation >}}"}
+
+::: {#lr-prevenir-se-attente}
 ::: {.callout-note appearance="minimal"}
 Le formulaire pour être prévenu de l'ouverture sera publié ici.
+:::
 :::
 
 ## À propos

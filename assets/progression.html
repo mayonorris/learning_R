@@ -1,10 +1,12 @@
 <!-- Progression (US-05, US-09), rythme de la semaine (US-17), leçon validée
      par l'exercice réussi, bouton « Reprendre », rendez-vous dans l'agenda,
-     partage WhatsApp (US-10), erreurs R expliquées en français (US-07), boutons
-     des exercices en français et mesure d'audience (US-12), dont le retour des
-     apprenants à J+7 et à J+28. La progression reste dans le navigateur ; seuls
-     des comptages anonymes, sans cookie, sont envoyés à GoatCounter. Inclus dans
-     chaque page via include-after-body. -->
+     attestation de fin de module, suivi de la classe pour les enseignants,
+     promotion datée, liste « me prévenir », partage WhatsApp (US-10), erreurs R
+     expliquées en français (US-07), boutons des exercices en français et mesure
+     d'audience (US-12), dont le retour des apprenants à J+7 et à J+28. La
+     progression reste dans le navigateur ; seuls des comptages anonymes, sans
+     cookie, sont envoyés à GoatCounter. Inclus dans chaque page via
+     include-after-body. -->
 <style>
   .lr-fin { margin: 2.5rem 0 1rem; padding: 1.25rem; border: 1px dashed #C9D3E0; border-radius: 12px; display: grid; gap: .75rem; }
   .lr-ligne { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; }
@@ -45,6 +47,16 @@
   .lr-jours-choix span { display: inline-block; min-width: 2.75rem; padding: .5rem .4rem; text-align: center; border: 1px solid #C9D3E0; border-radius: 8px; cursor: pointer; }
   .lr-jours-choix input:checked + span { background: #276DC3; border-color: #276DC3; color: #fff; }
   .lr-jours-choix input:focus-visible + span { outline: 2px solid #276DC3; outline-offset: 2px; }
+  /* Attestation de fin de module, sous la liste des leçons du module. */
+  .lr-attestation { margin-top: 1rem; padding-top: .75rem; border-top: 1px solid #E9EEF5; }
+  /* Cibles des liens venus d'une leçon : sous la barre bleue fixe, sinon. */
+  #lr-rendez-vous, .lr-attestation { scroll-margin-top: 5rem; }
+  .lr-apercu { display: block; width: 100%; max-width: 34rem; height: auto; border: 1px solid #D9E0EB; border-radius: 6px; margin: .5rem 0 .75rem; }
+  /* Promotion datée et suivi de la classe : des tableaux simples. */
+  .lr-promo-table td, .lr-classe-table td, .lr-classe-table th { vertical-align: top; }
+  .lr-promo-active td { background: #EEF4FB; }
+  #lr-promo-accueil:not(.lr-plein) { display: none; }
+  .lr-annonce { margin: 0 0 1rem; max-width: 40rem; }
   .lr-code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 1.2rem; font-weight: 700; letter-spacing: .06em; background: #F4F1EC; padding: .4rem .8rem; border-radius: 8px; user-select: all; }
   .lr-liste { list-style: none; padding: 0; margin: .5rem 0 0; }
   .lr-liste li { padding: .15rem 0; }
@@ -110,13 +122,14 @@
     { id: "5.6", titre: "Harmoniser noms et lieux", chemin: "modules/05-textes/5.6-harmoniser-noms-et-lieux.html", pro: true },
     { id: "5.7", titre: "Mini-projet", chemin: "modules/05-textes/5.7-mini-projet.html", pro: true }
   ];
+  // contenu : une ligne pour l'attestation de fin de module, comme sur l'accueil.
   var MODULES = [
-    { num: "0", titre: "Démarrer", chemin: "modules/00-demarrer/" },
-    { num: "1", titre: "Initiation", chemin: "modules/01-initiation/" },
-    { num: "2", titre: "Structures de données", chemin: "modules/02-structures/" },
-    { num: "3", titre: "Manipulation de données", chemin: "modules/03-manipulation/" },
-    { num: "4", titre: "Manipulation avancée", chemin: "modules/04-manipulation-avancee/" },
-    { num: "5", titre: "Textes et expressions régulières", chemin: "modules/05-textes/" }
+    { num: "0", titre: "Démarrer", chemin: "modules/00-demarrer/", contenu: "À quoi sert R, premiers calculs, installation, aide et messages d'erreur" },
+    { num: "1", titre: "Initiation", chemin: "modules/01-initiation/", contenu: "Types, vecteurs, fonctions de base, conditions, boucles et fonctions écrites soi-même" },
+    { num: "2", titre: "Structures de données", chemin: "modules/02-structures/", contenu: "Matrices, facteurs, listes et data frames, appliqués à une enquête nutritionnelle" },
+    { num: "3", titre: "Manipulation de données", chemin: "modules/03-manipulation/", contenu: "Importer, nettoyer, transformer avec dplyr et joindre des tables, sur les prix de quatre marchés" },
+    { num: "4", titre: "Manipulation avancée", chemin: "modules/04-manipulation-avancee/", contenu: "Un script modèle pour préparer un export KoboToolbox" },
+    { num: "5", titre: "Textes et expressions régulières", chemin: "modules/05-textes/", contenu: "stringr et expressions régulières, pour fusionner deux listes de bénéficiaires" }
   ];
   // Durée des leçons en minutes, comme dans leur sous-titre : 10, sauf ici.
   var MINUTES = { "1.7": 15, "2.7": 15, "3.7": 20, "4.8": 20, "5.5": 15, "5.7": 20 };
@@ -339,6 +352,8 @@
   }
   function leconsDuModule(mod) { return LECONS.filter(function (l) { return l.id.split(".")[0] === mod.num; }); }
   function nbFaites(etat, mod) { return leconsDuModule(mod).filter(function (l) { return etat.faites[l.id]; }).length; }
+  function moduleDeLecon(lecon) { return MODULES.filter(function (m) { return m.num === lecon.id.split(".")[0]; })[0]; }
+  function moduleTermine(etat, mod) { return !!mod && nbFaites(etat, mod) === leconsDuModule(mod).length; }
   function accord(n, mot) { return n + " " + mot + (n > 1 ? "s" : ""); }
 
   /* ---------- Ordre du cursus, leçon suivante et leçon à reprendre ---------- */
@@ -393,8 +408,9 @@
     var etat = lire();
     Array.prototype.forEach.call(document.querySelectorAll(".lr-coche-auto, .lr-badge-auto"), function (n) { n.remove(); });
     Array.prototype.forEach.call(document.querySelectorAll("a[href]"), function (a) {
-      // Ni dans la barre de navigation, ni sur les boutons (« Commencer la première leçon »).
-      if (a.closest(".lr-fin, .lr-valide, #lr-progression, #lr-reprendre, .navbar") || a.classList.contains("btn")) return;
+      // Ni dans la barre de navigation, ni sur les boutons (« Commencer la première leçon »),
+      // ni dans le calendrier de la promotion, qui a ses propres coches.
+      if (a.closest(".lr-fin, .lr-valide, #lr-progression, #lr-reprendre, #lr-promotion, .navbar") || a.classList.contains("btn")) return;
       var chemin = cheminRelatif(a.href);
       if (chemin === null) return;
       var cible = a.querySelector(".menu-text, .sidebar-item-text") || a;
@@ -427,6 +443,9 @@
     if (!ecrire(s)) return { erreur: true };
     compter("evenement/lecon-terminee/" + lecon.id, "Leçon terminée (" + comment + ") : " + lecon.id + " " + lecon.titre);
     envois.forEach(function (e) { compter(e[0], e[1]); });
+    // Dernière leçon d'un module : l'attestation de fin de module devient disponible.
+    var mod = moduleDeLecon(lecon);
+    if (moduleTermine(s, mod)) compter("evenement/module-termine/" + mod.num, "Module terminé : " + mod.num + " " + mod.titre);
     marquerLiens();
     return { etat: s };
   }
@@ -481,6 +500,7 @@
       html +=
         '<p class="lr-etat">Module ' + mod.num + " · " + esc(mod.titre) + " : " + n + " " + (n > 1 ? "leçons terminées" : "leçon terminée") + " sur " + total +
           ' · <a href="' + esc(RACINE + "progression.html") + '">Ma progression</a></p>';
+      if (faite && moduleTermine(etat, mod)) html += '<p class="lr-etat">' + lienAttestation(mod) + "</p>";
       if (faite && !etat.rendezVous)
         html += '<p class="lr-etat"><a href="' + esc(RACINE + "progression.html#lr-rendez-vous") + '">Fixer vos jours de leçon dans l\'agenda du téléphone</a></p>';
       html += '<p class="lr-etat">Une question ? <a href="' + esc(RACINE + "communaute.html#whatsapp") + '">Le groupe d\'entraide WhatsApp</a></p>';
@@ -543,7 +563,9 @@
         if (r.erreur) texte = esc(MESSAGE_BLOCAGE);
         else {
           var suite = lienSuite(lecon, "", false);
+          var mod = moduleDeLecon(lecon);
           texte = "<strong>✓ Leçon validée.</strong> " + (r.deja ? "" : esc(phraseRythme(rythme(r.etat).cette)) + " ") +
+            (!r.deja && moduleTermine(r.etat, mod) ? "<br>" + lienAttestation(mod) : "") +
             (suite ? "<br>Suite : " + suite : "");
           if (!r.deja) rendreFin("Leçon validée par l'exercice réussi. " + phraseRythme(rythme(r.etat).cette));
         }
@@ -643,12 +665,82 @@
   window.LearningRProgression.lienGoogleAgenda = lienGoogleAgenda;
   window.LearningRProgression.fichierICS = fichierICS;
 
+  /* ---------- Attestation de fin de module ---------- */
+  // Une image à partager sur WhatsApp ou LinkedIn, dessinée dans le navigateur
+  // à partir des leçons validées sur cet appareil. Elle n'est pas vérifiable :
+  // l'attestation vérifiable par lien ou QR code reste réservée aux parcours payants.
+  var MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"];
+  function dateLongue(d, sansAnnee) { return d.getDate() + (d.getDate() === 1 ? "er" : "") + " " + MOIS[d.getMonth()] + (sansAnnee ? "" : " " + d.getFullYear()); }
+  function lienAttestation(mod) {
+    return "<strong>Module " + mod.num + " terminé.</strong> " +
+      '<a class="lr-vers-attestation" href="' + esc(RACINE + "progression.html#lr-attestation-" + mod.num) + '">Obtenir mon attestation de fin de module</a>';
+  }
+  // Date de fin : la plus récente des leçons datées du module, sinon aujourd'hui
+  // (leçons reprises par un code, qui n'ont pas de date).
+  function finDuModule(etat, mod) {
+    var dates = leconsDuModule(mod).map(function (l) { return dateDe(etat.faites[l.id]); }).filter(Boolean);
+    return dates.length ? new Date(Math.max.apply(null, dates)) : new Date();
+  }
+  function nomPropre(nom) { return String(nom || "").replace(/\s+/g, " ").trim().slice(0, 60); }
+  function adresseSite() { return RACINE.replace(/^https?:\/\//, "").replace(/\/$/, ""); }
+  var POLICE = 'system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", Ubuntu, sans-serif';
+  // Apostrophes typographiques, comme dans les pages, et nombre collé au mot qui
+  // le suit, pour que « 4 » ne reste pas seul en fin de ligne.
+  function typo(t) { return String(t).replace(/'/g, "\u2019").replace(/(\d) /g, "$1\u00A0"); }
+  function lignes(ctx, texte, largeur) { // découpe un texte en lignes qui tiennent dans la largeur
+    var res = [], ligne = "";
+    typo(texte).split(" ").forEach(function (mot) {
+      var essai = ligne ? ligne + " " + mot : mot;
+      if (ligne && ctx.measureText(essai).width > largeur) { res.push(ligne); ligne = mot; } else ligne = essai;
+    });
+    if (ligne) res.push(ligne);
+    return res;
+  }
+  function dessinerAttestation(nom, mod, date) {
+    var L = 1200, H = 848, marge = 96, largeur = L - 2 * marge;
+    var c = document.createElement("canvas");
+    c.width = L; c.height = H;
+    var ctx = c.getContext("2d");
+    ctx.fillStyle = "#FFFFFF"; ctx.fillRect(0, 0, L, H);
+    ctx.strokeStyle = "#D9E0EB"; ctx.lineWidth = 2; ctx.strokeRect(32, 32, L - 64, H - 64);
+    // Le logo, dessiné comme dans assets/logo/logo.svg, puis le nom du site.
+    ctx.save(); ctx.translate(marge, 80);
+    ctx.fillStyle = "#276DC3"; ctx.fill(new Path2D("M14 0H50A14 14 0 0 1 64 14V50A14 14 0 0 1 50 64H14A14 14 0 0 1 0 50V14A14 14 0 0 1 14 0Z"));
+    ctx.fillStyle = "#FFFFFF"; ctx.fill(new Path2D("M12 14H29C36 14 41 19 41 25C41 30.5 37.5 34.5 32.6 35.6L42 50H32.6L24.2 36.2H20V50H12ZM20 21V29.4H28.6C31.3 29.4 33 27.6 33 25.2C33 22.8 31.3 21 28.6 21Z"), "evenodd");
+    ctx.fillStyle = "#F2994A"; ctx.fillRect(45, 45, 9, 5);
+    ctx.restore();
+    ctx.fillStyle = "#14233A"; ctx.font = "700 36px " + POLICE; ctx.fillText("Learning R", marge + 84, 125);
+    ctx.fillStyle = "#56647A"; ctx.font = "400 32px " + POLICE; ctx.fillText("Attestation de fin de module", marge, 250);
+    ctx.fillStyle = "#C2571A"; ctx.fillRect(marge, 272, 96, 6);
+    // Le nom : la plus grande taille qui tient sur une ligne, sinon deux lignes.
+    var taille = 68;
+    for (; taille > 44; taille -= 4) { ctx.font = "700 " + taille + "px " + POLICE; if (ctx.measureText(nom).width <= largeur) break; }
+    ctx.font = "700 " + taille + "px " + POLICE; ctx.fillStyle = "#14233A";
+    var y = 370;
+    lignes(ctx, nom, largeur).slice(0, 2).forEach(function (t, i) { if (i) y += taille + 8; ctx.fillText(t, marge, y); });
+    ctx.font = "400 36px " + POLICE;
+    lignes(ctx, "a terminé le module " + mod.num + " · " + mod.titre, largeur).forEach(function (t, i) { y += i ? 48 : 76; ctx.fillText(t, marge, y); });
+    ctx.fillStyle = "#56647A"; ctx.font = "400 28px " + POLICE;
+    var details = mod.contenu + ". " + accord(leconsDuModule(mod).length, "leçon") + ", avec du code lancé dans le navigateur et des exercices corrigés automatiquement.";
+    lignes(ctx, details, largeur).forEach(function (t, i) { y += i ? 40 : 56; ctx.fillText(t, marge, y); });
+    ctx.fillStyle = "#14233A"; ctx.font = "600 28px " + POLICE; ctx.fillText("Le " + dateLongue(date), marge, H - 150);
+    ctx.fillStyle = "#276DC3"; ctx.textAlign = "right"; ctx.fillText(adresseSite(), L - marge, H - 150); ctx.textAlign = "left";
+    ctx.fillStyle = "#56647A"; ctx.font = "400 22px " + POLICE;
+    ctx.fillText(typo("Établie par le site à partir des leçons validées sur l'appareil de l'apprenant."), marge, H - 96);
+    return c;
+  }
+  window.LearningRProgression.dessinerAttestation = function (nom, num, iso) {
+    return dessinerAttestation(nom, MODULES.filter(function (m) { return m.num === num; })[0], dateDe(iso) || new Date());
+  };
+
   /* ---------- Page « Ma progression » ---------- */
   function pageProgression(racineEl) {
     var message = "";
     var confirmerEffacement = false;
 
     var messageRdv = "";
+    var attestation = null; // dernière image créée : { num, url, fichier, partage }
+    var messageAttestation = "";
     var rdv = lire().rendezVous || {};
     var choixJours = Array.isArray(rdv.jours) && rdv.jours.length ? rdv.jours.slice() : [2, 4]; // mardi et jeudi
     var choixHeure = /^\d{2}:\d{2}$/.test(rdv.heure || "") ? rdv.heure : "20:00";
@@ -667,6 +759,44 @@
         (messageRdv ? '<p class="lr-message" role="status">' + esc(messageRdv) + "</p>"
           : etat.rendezVous ? '<p class="lr-etat">Dernier choix : ' + esc(joursLisibles(etat.rendezVous.jours)) + " à " + esc(heureLisible(etat.rendezVous.heure)) + ".</p>" : "") +
         "<p class=\"lr-etat\">Rien n'est envoyé à Learning R : le rendez-vous est créé dans votre propre agenda.</p></div>";
+    }
+
+    function blocAttestation(mod, etat) {
+      var html = '<div class="lr-attestation" id="lr-attestation-' + mod.num + '">';
+      if (attestation && attestation.num === mod.num) {
+        html += "<p><strong>Votre attestation est prête.</strong> Publiez-la dans le groupe WhatsApp, sur votre statut ou sur LinkedIn.</p>" +
+          '<img class="lr-apercu" src="' + attestation.url + '" alt="Attestation de fin du module ' + mod.num + ", au nom de " + esc(attestation.nom) + '">' +
+          '<p class="lr-ligne">' + (attestation.partage ? '<button type="button" class="btn btn-primary" data-partager="' + mod.num + '">Partager l\'image</button> ' : "") +
+          '<a class="btn btn-outline-primary" data-telecharger="' + mod.num + '" href="' + attestation.url + '" download="attestation-learning-r-module-' + mod.num + '.png">Télécharger l\'image</a> ' +
+          '<button type="button" class="lr-lien-bouton" data-changer="' + mod.num + '">Changer le nom</button></p>';
+      } else {
+        html += '<form class="lr-form-attestation" data-module="' + mod.num + '"><p style="margin:0 0 .35rem"><strong>Module ' + mod.num + ' terminé.</strong> ' +
+          '<label for="lr-nom-' + mod.num + '">Votre nom, tel qu\'il apparaîtra sur l\'attestation</label></p>' +
+          '<p class="lr-ligne"><input id="lr-nom-' + mod.num + '" class="form-control" style="max-width:20rem" maxlength="60" autocomplete="name" value="' + esc(etat.nom || "") + '"> ' +
+          '<button type="submit" class="btn btn-primary">Créer mon attestation</button></p></form>';
+      }
+      if (messageAttestation && attestation && attestation.num === mod.num) html += '<p class="lr-message" role="status">' + esc(messageAttestation) + "</p>";
+      return html + "</div>";
+    }
+    function creerAttestation(num, nom) {
+      var mod = MODULES.filter(function (m) { return m.num === num; })[0];
+      var s = lire();
+      if (s.nom !== nom) { s.nom = nom; ecrire(s); }
+      dessinerAttestation(nom, mod, finDuModule(s, mod)).toBlob(function (blob) {
+        if (!blob) return;
+        if (attestation) URL.revokeObjectURL(attestation.url);
+        var fichier = null, partage = false;
+        try {
+          fichier = new File([blob], "attestation-learning-r-module-" + num + ".png", { type: "image/png" });
+          partage = !!(navigator.canShare && navigator.canShare({ files: [fichier] }));
+        } catch (e) {}
+        attestation = { num: num, nom: nom, url: URL.createObjectURL(blob), fichier: fichier, partage: partage };
+        messageAttestation = "";
+        compter("evenement/attestation/creee/" + num, "Attestation créée : module " + num);
+        rendre();
+        var bloc = document.getElementById("lr-attestation-" + num);
+        if (bloc) bloc.scrollIntoView({ block: "nearest" });
+      }, "image/png");
     }
 
     function rendre() {
@@ -704,11 +834,13 @@
           liste.map(function (l) {
             return "<li>" + (etat.faites[l.id] ? '<span class="lr-coche" aria-label="terminée">✓</span> ' : "") + '<a href="' + esc(RACINE + l.chemin) + '">' + l.id + " " + esc(l.titre) + "</a>" +
               (l.pro && !etat.faites[l.id] ? '<span class="lr-pro" title="Leçon de l\'accès Pro">Pro</span>' : "") + "</li>";
-          }).join("") + "</ul></div>";
+          }).join("") + "</ul>" + (n === liste.length ? blocAttestation(mod, etat) : "") + "</div>";
       });
       html += '<div class="lr-carte"><h2 style="margin-top:0">Continuer sur un autre appareil</h2>' +
         "<p>Sans compte : copiez ce code ici, puis collez-le sur l'autre appareil, par exemple l'ordinateur de la fac.</p>" +
         '<p class="lr-ligne"><span class="lr-code" id="lr-code">' + encoder(etat.faites) + '</span> <button type="button" class="btn btn-outline-primary btn-sm" id="lr-copier">Copier le code</button></p>' +
+        '<p class="lr-etat" style="margin-bottom:1rem">Votre enseignant suit la classe ? <a id="lr-envoyer-code" target="_blank" rel="noopener" href="' +
+          esc("https://wa.me/?text=" + encodeURIComponent("Mon code de reprise Learning R : " + encoder(etat.faites))) + '">Envoyez-lui ce code sur WhatsApp</a>.</p>' +
         '<form id="lr-coller" class="lr-ligne"><label for="lr-champ" style="width:100%">Vous avez un code ? Collez-le ici :</label>' +
         '<input id="lr-champ" class="form-control" style="max-width:14rem" placeholder="LR-XXXX-XXXX" autocomplete="off" autocapitalize="characters"> <button type="submit" class="btn btn-primary btn-sm">Reprendre</button></form>' +
         (message ? '<p class="lr-message" role="status">' + esc(message) + "</p>" : "") + "</div>";
@@ -719,6 +851,44 @@
 
       var reprise = racineEl.querySelector("#lr-reprendre-prog");
       if (reprise) reprise.addEventListener("click", function () { compter("evenement/reprendre/progression", "Reprendre depuis Ma progression"); });
+
+      // Attestation : nom, création de l'image, partage ou téléchargement.
+      Array.prototype.forEach.call(racineEl.querySelectorAll(".lr-form-attestation"), function (f) {
+        f.addEventListener("submit", function (e) {
+          e.preventDefault();
+          var num = f.getAttribute("data-module"), nom = nomPropre(f.querySelector("input").value);
+          if (!nom) { f.querySelector("input").focus(); return; }
+          creerAttestation(num, nom);
+        });
+      });
+      Array.prototype.forEach.call(racineEl.querySelectorAll("[data-partager]"), function (b) {
+        b.addEventListener("click", function () {
+          var num = b.getAttribute("data-partager"), mod = MODULES.filter(function (m) { return m.num === num; })[0];
+          navigator.share({ files: [attestation.fichier], title: "Mon attestation Learning R",
+            text: "J'ai terminé le module " + num + " · " + mod.titre + " de Learning R, pour apprendre R en français : " + RACINE })
+            .then(function () { compter("evenement/attestation/partagee/" + num, "Attestation partagée : module " + num); }, function () {});
+        });
+      });
+      Array.prototype.forEach.call(racineEl.querySelectorAll("[data-telecharger]"), function (a) {
+        a.addEventListener("click", function () {
+          var num = a.getAttribute("data-telecharger");
+          compter("evenement/attestation/telechargee/" + num, "Attestation téléchargée : module " + num);
+          messageAttestation = "Image enregistrée dans vos téléchargements.";
+          setTimeout(rendre, 0); // après le début du téléchargement
+        });
+      });
+      Array.prototype.forEach.call(racineEl.querySelectorAll("[data-changer]"), function (b) {
+        b.addEventListener("click", function () {
+          var num = b.getAttribute("data-changer");
+          URL.revokeObjectURL(attestation.url);
+          attestation = null; messageAttestation = "";
+          rendre();
+          var champ = document.getElementById("lr-nom-" + num);
+          if (champ) champ.focus();
+        });
+      });
+      var envoi = racineEl.querySelector("#lr-envoyer-code");
+      if (envoi) envoi.addEventListener("click", function () { compter("evenement/code-enseignant", "Code de reprise envoyé à l'enseignant"); });
 
       // Rendez-vous : le lien Google Agenda suit les jours et l'heure choisis.
       var google = racineEl.querySelector("#lr-google"), ics = racineEl.querySelector("#lr-ics");
@@ -794,12 +964,212 @@
       });
     }
     rendre();
-    // Lien « Fixer vos jours de leçon » depuis une leçon : la carte n'existe
-    // qu'après le rendu, donc le navigateur ne peut pas y descendre seul.
-    if (location.hash === "#lr-rendez-vous") {
-      var cible = document.getElementById("lr-rendez-vous");
+    // Liens « Fixer vos jours de leçon » et « Obtenir mon attestation » depuis une
+    // leçon : la carte n'existe qu'après le rendu, donc le navigateur ne peut pas y
+    // descendre seul.
+    if (/^#lr-(rendez-vous|attestation-\d+)$/.test(location.hash)) {
+      var cible = document.getElementById(location.hash.slice(1));
       if (cible) cible.scrollIntoView();
     }
+  }
+
+  /* ---------- Page « Suivi de ma classe » (enseignants) ---------- */
+  // L'enseignant colle les codes de reprise de ses étudiants, un par ligne avec
+  // leur nom. Rien ne quitte son navigateur, qui garde la liste pour la
+  // prochaine visite. Les colonnes suivent les modules entièrement gratuits.
+  var CLE_CLASSE = "learningr-classe-v1";
+  // Balise écrite en deux morceaux : Quarto cherche les tableaux HTML dans les
+  // fichiers inclus et signalait ce script à chaque page.
+  var TABLE = "<" + "table";
+  var MOTIF_CODE = /LR-[0-9A-Z]{4,40}-[0-9A-Z]{4}/i;
+  function prochaineDe(faites) {
+    var der = -1;
+    ORDRE.forEach(function (l, i) { if (faites[l.id]) der = i; });
+    return aReprendre({ faites: faites, derniere: der >= 0 ? ORDRE[der].id : null });
+  }
+  function lireClasse(texte) {
+    var eleves = [], erreurs = [];
+    String(texte || "").split(/\r?\n/).forEach(function (ligne, i) {
+      if (!ligne.trim()) return;
+      var m = ligne.match(MOTIF_CODE), ids = m ? decoder(m[0]) : null;
+      if (!ids) { erreurs.push({ ligne: i + 1, texte: ligne.trim() }); return; }
+      // Messages copiés depuis WhatsApp : « [05/12/2026, 20:14] Nom: … » ou
+      // « 05/12/2026 20:14 - Nom: … ». La date part, le nom de l'expéditeur reste.
+      var nom = ligne.replace(/^\s*\[[^\]]*\]\s*/, "").replace(/^\s*\d{1,2}\/\d{1,2}(\/\d{2,4})?,?\s+\d{1,2}:\d{2}(\s?[AaPp]\.?[Mm]\.?)?\s+-\s+/, "")
+        .replace(m[0], " ").replace(/mon code de reprise learning r/i, " ")
+        .replace(/[\t:;,|]+/g, " ").replace(/(^|\s)[-–—]+(?=\s|$)/g, " ").replace(/\s+/g, " ").trim();
+      var faites = {};
+      ids.forEach(function (id) { faites[id] = true; });
+      eleves.push({ nom: nom || "Étudiant " + (eleves.length + 1), faites: faites,
+        total: LECONS.filter(function (l) { return gratuite(l) && faites[l.id]; }).length, suite: prochaineDe(faites) });
+    });
+    eleves.sort(function (a, b) { return (b.total - a.total) || a.nom.localeCompare(b.nom, "fr"); });
+    return { eleves: eleves, erreurs: erreurs };
+  }
+  function pageClasse(racineEl) {
+    var modules = MODULES.filter(function (m) { return leconsDuModule(m).every(gratuite); });
+    var nbGratuites = LECONS.filter(gratuite).length;
+    var texte = "", message = "", confirmer = false, classe = null;
+    try { texte = localStorage.getItem(CLE_CLASSE) || ""; } catch (e) {}
+    if (texte) classe = lireClasse(texte);
+    var exemple = function (n) { var f = {}; ORDRE.slice(0, n).forEach(function (l) { f[l.id] = true; }); return encoder(f); };
+
+    // La prochaine leçon vient juste après le total : sur téléphone, elle reste
+    // visible sans faire défiler le tableau vers la droite.
+    function lignesTableau() {
+      return classe.eleves.map(function (e) {
+        return [e.nom, e.total + "/" + nbGratuites, e.suite ? e.suite.id + " " + joli(e.suite.titre) : "Tout terminé"].concat(modules.map(function (m) {
+          var liste = leconsDuModule(m);
+          return liste.filter(function (l) { return e.faites[l.id]; }).length + "/" + liste.length;
+        }));
+      });
+    }
+    function rendre() {
+      var html = '<form id="lr-classe-form"><label for="lr-codes" style="display:block;margin-bottom:.35rem">Un étudiant par ligne : son nom, puis son code de reprise</label>' +
+        '<textarea id="lr-codes" class="form-control" rows="8" spellcheck="false" autocapitalize="off" placeholder="' +
+          esc("Afi Mensah " + exemple(6) + "\nKoffi Agbeko " + exemple(11)) + '">' + esc(texte) + "</textarea>" +
+        '<p class="lr-ligne" style="margin-top:.75rem"><button type="submit" class="btn btn-primary">Afficher la classe</button> ' +
+        '<button type="button" class="lr-lien-bouton" id="lr-classe-effacer">' + (confirmer ? "Confirmer : effacer la liste" : "Effacer la liste") + "</button></p></form>";
+      if (message) html += '<p class="lr-message" role="status">' + esc(message) + "</p>";
+      if (classe && classe.erreurs.length) {
+        html += '<p class="lr-message">' + (classe.erreurs.length > 1 ? classe.erreurs.length + " lignes n'ont pas de code valide" : "Une ligne n'a pas de code valide") + ", à vérifier caractère par caractère : " +
+          classe.erreurs.map(function (e) { return "ligne " + e.ligne + " (« " + esc(e.texte.slice(0, 40)) + " »)"; }).join(", ") + ".</p>";
+      }
+      if (classe && classe.eleves.length) {
+        var n = classe.eleves.length;
+        var totaux = classe.eleves.map(function (e) { return e.total; }).sort(function (a, b) { return a - b; });
+        var mediane = n % 2 ? totaux[(n - 1) / 2] : (totaux[n / 2 - 1] + totaux[n / 2]) / 2;
+        var finis = modules.map(function (m, i) {
+          var k = classe.eleves.filter(function (e) { return leconsDuModule(m).every(function (l) { return e.faites[l.id]; }); }).length;
+          return k + (i ? "" : k > 1 ? " ont terminé" : " a terminé") + " le module " + m.num;
+        });
+        html += "<h2>La classe</h2><p>" + accord(n, "étudiant") + ". " + finis.slice(0, -1).join(", ") + " et " + finis[finis.length - 1] +
+          ". La médiane est de " + String(mediane).replace(".", ",") + " " + (mediane > 1 ? "leçons gratuites terminées" : "leçon gratuite terminée") + " sur " + nbGratuites + ".</p>";
+        html += '<div class="table-responsive">' + TABLE + ' class="table table-sm lr-classe-table"><thead><tr><th scope="col">Étudiant</th><th scope="col">Leçons gratuites</th><th scope="col">Prochaine leçon</th>' +
+          modules.map(function (m) { return '<th scope="col" title="Module ' + m.num + " · " + esc(m.titre) + '">Module ' + m.num + "</th>"; }).join("") +
+          "</tr></thead><tbody>" +
+          lignesTableau().map(function (r) {
+            return "<tr>" + r.map(function (c, i) {
+              var complet = i > 2 && c.split("/")[0] === c.split("/")[1];
+              return (i ? "<td>" : '<th scope="row">') + esc(c) + (complet ? ' <span class="lr-coche" aria-label="module terminé">✓</span>' : "") + (i ? "</td>" : "</th>");
+            }).join("") + "</tr>";
+          }).join("") + "</tbody></table></div>" +
+          '<p class="lr-ligne"><button type="button" class="btn btn-outline-primary btn-sm" id="lr-classe-copier">Copier le tableau</button> ' +
+          '<span class="lr-etat">pour le coller dans Excel ou Google Sheets</span></p>';
+      }
+      racineEl.innerHTML = html;
+      insecables(racineEl);
+
+      racineEl.querySelector("#lr-classe-form").addEventListener("submit", function (e) {
+        e.preventDefault();
+        texte = racineEl.querySelector("#lr-codes").value;
+        try { localStorage.setItem(CLE_CLASSE, texte); } catch (err) {}
+        classe = lireClasse(texte);
+        confirmer = false;
+        message = classe.eleves.length || classe.erreurs.length ? "" : "Collez au moins une ligne avec un nom et un code.";
+        if (classe.eleves.length) compter("evenement/suivi-classe", "Suivi de classe affiché");
+        rendre();
+      });
+      racineEl.querySelector("#lr-classe-effacer").addEventListener("click", function () {
+        if (!confirmer) { confirmer = true; message = ""; rendre(); return; }
+        try { localStorage.removeItem(CLE_CLASSE); } catch (err) {}
+        texte = ""; classe = null; confirmer = false; message = "Liste effacée.";
+        rendre();
+      });
+      var copier = racineEl.querySelector("#lr-classe-copier");
+      if (copier) copier.addEventListener("click", function () {
+        var entete = ["Étudiant", "Leçons gratuites", "Prochaine leçon"].concat(modules.map(function (m) { return "Module " + m.num; }));
+        var tsv = [entete].concat(lignesTableau()).map(function (r) { return r.join("\t"); }).join("\n");
+        var fin = function (ok) { message = ok ? "Tableau copié." : "La copie n'est pas possible dans ce navigateur."; rendre(); };
+        try { navigator.clipboard.writeText(tsv).then(function () { fin(true); }, function () { fin(false); }); } catch (err) { fin(false); }
+      });
+    }
+    rendre();
+  }
+  window.LearningRProgression.lireClasse = lireClasse;
+
+  /* ---------- Promotion datée ---------- */
+  // Réglée dans _variables.yml : nom, premier jour et lien du groupe. Le module 1
+  // se suit en trois semaines, trois leçons par semaine au plus, après le module 0.
+  var SEMAINES_PROMO = [["1.1", "1.2", "1.3"], ["1.4", "1.5", "1.6"], ["1.7"]];
+  function nomJour(d) { return JOURS.filter(function (j) { return j.js === d.getDay(); })[0].nom; }
+  function plusJours(d, n) { return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n); }
+  function plage(a, b) {
+    return a.getMonth() === b.getMonth() ? "du " + a.getDate() + " au " + dateLongue(b, true) : "du " + dateLongue(a, true) + " au " + dateLongue(b, true);
+  }
+  function promotionDe(elt, ref) {
+    var debut = elt && dateDe(elt.getAttribute("data-debut"));
+    if (!debut) return null;
+    var fin = plusJours(debut, 7 * SEMAINES_PROMO.length - 1);
+    var jour = dateDe(jourISO(ref || new Date()));
+    if (jour > fin) return null; // promotion terminée : la suivante n'est pas encore annoncée
+    return { nom: (elt.getAttribute("data-nom") || "").trim() || "La prochaine promotion", debut: debut, fin: fin,
+      groupe: (elt.getAttribute("data-groupe") || "").trim(), semaine: jour < debut ? 0 : Math.floor(Math.round((jour - debut) / 86400000) / 7) + 1 };
+  }
+  function sectionPromotion(elt) {
+    var p = promotionDe(elt);
+    if (!p) return; // le texte d'attente de la page reste affiché
+    var etat = lire();
+    var lien = function (id) {
+      var l = LECONS.filter(function (x) { return x.id === id; })[0];
+      return '<a href="' + esc(RACINE + l.chemin) + '">' + nomLecon(l) + "</a>" + (etat.faites[id] ? coche : "");
+    };
+    var coche = ' <span class="lr-coche" aria-label="fait">✓</span>';
+    var module0 = '<a href="' + esc(RACINE + "modules/00-demarrer/index.html") + '">Module 0</a>' + (moduleTermine(etat, MODULES[0]) ? coche : "") + ", quatre leçons de 10 minutes";
+    var lignesPromo = [["Avant le " + nomJour(p.debut) + " " + dateLongue(p.debut, true), module0, "Présentez-vous", 0]];
+    SEMAINES_PROMO.forEach(function (ids, i) {
+      var a = plusJours(p.debut, 7 * i);
+      lignesPromo.push(["Semaine " + (i + 1) + ", " + plage(a, plusJours(a, 6)), ids.map(lien).join("<br>"),
+        i === SEMAINES_PROMO.length - 1 ? "Défi du lundi, mur des réussites du vendredi" : "Défi du lundi", i + 1]);
+    });
+    var statut = p.semaine === 0 ? "Rejoignez le groupe de la promotion, puis faites le module 0 avant le début."
+      : "La promotion en est à la semaine " + p.semaine + " sur " + SEMAINES_PROMO.length + ". Vous pouvez la rejoindre en cours de route.";
+    elt.innerHTML = "<p><strong>" + esc(p.nom) + ".</strong> Le module 1 en trois semaines, " + plage(p.debut, p.fin) + " " + p.fin.getFullYear() + ". " + statut + "</p>" +
+      '<div class="table-responsive">' + TABLE + ' class="table table-sm lr-promo-table"><thead><tr><th scope="col">Quand</th><th scope="col">Leçons</th><th scope="col">Dans le groupe</th></tr></thead><tbody>' +
+      lignesPromo.map(function (r) {
+        var active = r[3] === p.semaine && p.semaine > 0;
+        return "<tr" + (active ? ' class="lr-promo-active"' : "") + "><td>" + esc(r[0]) + (active ? "<br><strong>Cette semaine</strong>" : "") + "</td><td>" + r[1] + "</td><td>" + esc(r[2]) + "</td></tr>";
+      }).join("") + "</tbody></table></div>" +
+      '<p class="lr-ligne">' + (p.groupe ? '<a class="btn btn-success" id="lr-rejoindre-promo" target="_blank" rel="noopener" href="' + esc(p.groupe) + '">Rejoindre le groupe de la promotion</a> ' : "") +
+      '<a class="btn btn-outline-primary" href="' + esc(RACINE + "progression.html#lr-rendez-vous") + '">Fixer mes jours de leçon</a></p>';
+    insecables(elt);
+    var b = elt.querySelector("#lr-rejoindre-promo");
+    if (b) b.addEventListener("click", function () { compter("evenement/rejoindre-promotion", "Clic sur « Rejoindre le groupe de la promotion »"); });
+  }
+  // Sur l'accueil : une phrase, seulement quand une promotion est annoncée ou en cours.
+  function annoncePromotion(elt) {
+    var p = promotionDe(elt);
+    if (!p) return;
+    elt.innerHTML = '<p class="lr-annonce">' + (p.semaine === 0
+      ? esc(p.nom) + " : le module 1 en trois semaines avec un groupe WhatsApp, à partir du " + nomJour(p.debut) + " " + dateLongue(p.debut, true) + ". "
+      : esc(p.nom) + " en est à la semaine " + p.semaine + " sur " + SEMAINES_PROMO.length + ", et vous pouvez la rejoindre en cours de route. ") +
+      '<a href="' + esc(RACINE + "communaute.html#promotion") + '">Voir le calendrier</a></p>';
+    elt.classList.add("lr-plein");
+    insecables(elt);
+  }
+  window.LearningRProgression.promotionDe = promotionDe;
+
+  /* ---------- Liste « me prévenir » ---------- */
+  // Le lien du formulaire est réglé dans _variables.yml. Tant qu'il est vide, le
+  // bouton disparaît et le texte d'attente reste affiché.
+  // L'adresse du formulaire est dans data-url, car Quarto remplace un href vide
+  // par l'adresse de la page. Le bouton devient ensuite un lien neuf : Quarto
+  // remet l'adresse d'origine des liens qui portent data-original-href.
+  function listePrevenir(lien) {
+    var attente = document.getElementById(lien.id + "-attente");
+    var url = (lien.getAttribute("data-url") || "").trim();
+    if (!url) {
+      var p = lien.parentNode;
+      lien.remove();
+      if (p && p.tagName === "P" && !p.textContent.trim()) p.remove();
+      return;
+    }
+    var liste = lien.getAttribute("data-liste");
+    var neuf = el("a", { id: lien.id, "class": lien.className, href: url, target: "_blank", rel: "noopener" });
+    neuf.textContent = lien.textContent;
+    lien.parentNode.replaceChild(neuf, lien);
+    if (attente) attente.remove();
+    neuf.addEventListener("click", function () { compter("evenement/me-prevenir/" + liste, "Clic sur « Me prévenir » : " + liste); });
   }
 
   /* ---------- Erreurs expliquées : sorties statiques et sorties de webR ---------- */
@@ -917,6 +1287,13 @@
     if (p) pageProgression(p);
     var reprendre = document.getElementById("lr-reprendre");
     if (reprendre) carteReprendre(reprendre);
+    var classe = document.getElementById("lr-classe");
+    if (classe) pageClasse(classe);
+    var promotion = document.getElementById("lr-promotion");
+    if (promotion) sectionPromotion(promotion);
+    var annonce = document.getElementById("lr-promo-accueil");
+    if (annonce) annoncePromotion(annonce);
+    Array.prototype.forEach.call(document.querySelectorAll("a[data-liste][data-url]"), listePrevenir);
     marquerLiens();
     annoterErreurs();
     var attente = null;

@@ -1,0 +1,26 @@
+---
+title: "Suivi de ma classe"
+subtitle: "Pour les enseignants : où en est chaque étudiant, à partir de son code de reprise, sans compte ni inscription."
+format:
+  html:
+    theme: [cosmo, assets/theme.scss]
+    include-after-body: assets/progression.html
+---
+
+Chaque étudiant trouve son code de reprise en bas de la page
+[Ma progression](progression.qmd), et peut vous l'envoyer sur WhatsApp en un
+clic. Collez ensuite les codes ci-dessous, un étudiant par ligne. Les messages
+copiés depuis WhatsApp peuvent être collés tels quels, car WhatsApp y ajoute le
+nom de l'expéditeur. Sinon, écrivez le nom de l'étudiant avant son code. Le
+tableau indique les leçons gratuites terminées, les modules achevés et la
+prochaine leçon de chacun.
+
+::: {#lr-classe}
+Chargement du tableau… Si ce message reste affiché, votre navigateur bloque
+JavaScript : le tableau ne peut pas s'afficher.
+:::
+
+Les noms et les codes restent dans ce navigateur, sur cet appareil : rien
+n'est envoyé à Learning R. Un code donne la progression au moment où
+l'étudiant l'a copié. Pour mettre le tableau à jour, demandez-lui donc un
+nouveau code.

@@ -13,6 +13,9 @@ format:
 [Commencer la première leçon](modules/00-demarrer/0.1-pourquoi-r.qmd){.btn .btn-primary .btn-lg}
 [Voir le cursus](cursus.qmd){.btn .btn-outline-primary .btn-lg}
 
+::: {#lr-promo-accueil data-nom="{{< var promotion.nom >}}" data-debut="{{< var promotion.debut >}}"}
+:::
+
 ## Votre première ligne de R
 
 Cette ligne calcule le prix moyen du kilo de maïs relevé sur quatre marchés,

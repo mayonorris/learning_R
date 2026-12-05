@@ -20,7 +20,7 @@ format:
 | 8 · Reporting | Rapports reproductibles avec Quarto | Freemium | Bientôt |
 | 9 · Shiny | Applications web interactives | Freemium | Bientôt |
 | 10 · R avancé | Programmation fonctionnelle, packages, tests | Freemium | Bientôt |
-| Parcours métier · Suivi-évaluation | De l'export KoboToolbox au rapport automatique | Pro | Bientôt |
+| [Parcours métier · Suivi-évaluation](communaute.qmd#suivi-evaluation) | De l'export KoboToolbox au rapport automatique | Pro | Bientôt |
 
 En « Freemium », la première leçon de chaque module est gratuite. Les autres
 leçons font partie de l'accès Pro, qui ouvrira avec le paiement par mobile

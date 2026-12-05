@@ -3,3 +3,20 @@
 # WhatsApp) : modifiez la ligne ci-dessous sur GitHub (icône crayon), puis
 # « Commit changes ». Le site se met à jour tout seul en quelques minutes.
 whatsapp: "https://chat.whatsapp.com/IhZB013R8GpLaXdzkqCA8k"
+
+# Promotion datée : le module 1 en trois semaines, avec un groupe à elle.
+# Remplissez les trois lignes pour l'annoncer sur l'accueil et sur la page
+# Communauté ; laissez « debut » vide tant qu'aucune date n'est fixée. Le
+# calendrier disparaît seul à la fin des trois semaines.
+#   nom    : par exemple "Promotion de janvier 2027"
+#   debut  : premier jour, de préférence un lundi, au format AAAA-MM-JJ
+#   groupe : lien d'invitation du groupe WhatsApp de la promotion
+promotion:
+  nom: ""
+  debut: ""
+  groupe: ""
+
+# Formulaire « Me prévenir » du parcours Suivi-évaluation (Tally ou Google
+# Forms). Tant que la ligne est vide, la page Communauté indique que le
+# formulaire arrive bientôt.
+prevenir_suivi_evaluation: ""
