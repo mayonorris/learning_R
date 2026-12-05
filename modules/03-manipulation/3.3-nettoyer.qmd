@@ -1,0 +1,150 @@
+---
+title: "3.3 Nettoyer les données"
+subtitle: "Module 3 · Manipulation de données · 10 minutes"
+format:
+  live-html:
+    theme: [cosmo, ../../assets/theme.scss]
+    include-after-body: ../../assets/progression.html
+engine: knitr
+---
+
+{{< include ../../_extensions/r-wasm/live/_knitr.qmd >}}
+
+::: {.callout-note title="Objectif"}
+Corriger les problèmes les plus fréquents d'un fichier réel : nombres lus comme
+du texte, valeurs manquantes, dates, noms mal écrits et doublons.
+:::
+
+## Un relevé saisi à la main
+
+Voici quelques relevés saisis à la main, comme on en reçoit souvent
+(données d'exemple) :
+
+```{r}
+brut <- data.frame(
+  date   = c("15/01/2026", "15/01/2026", "15/02/2026", "15/02/2026", "15/02/2026"),
+  marche = c("Adawlato", "kara ", "Adawlato", "Kara", "Kara"),
+  prix   = c("255", "230", "n.d.", "1 250", "1 250")
+)
+str(brut)
+```
+
+Tout est du texte, « kara » est écrit de deux façons, un prix manque (« n.d. »)
+et la dernière ligne est un doublon.
+
+## Des nombres lus comme du texte
+
+`as.numeric()` ne comprend ni les espaces de milliers ni la virgule décimale.
+On les retire d'abord avec `gsub(motif, remplacement, texte)` :
+
+```{r}
+prix <- gsub(" ", "", brut$prix)    # "1 250" devient "1250"
+prix <- gsub(",", ".", prix)        # "250,5" deviendrait "250.5"
+brut$prix <- as.numeric(prix)
+brut$prix
+```
+
+« n.d. » ne peut pas devenir un nombre : R le remplace par `NA` et affiche un
+avertissement. C'est voulu, la valeur manquante est maintenant visible.
+
+::: {.callout-tip title="Espace insécable"}
+Les nombres exportés d'Excel contiennent parfois une espace insécable,
+invisible à l'écran. Si `gsub(" ", "", x)` ne suffit pas, essayez
+`gsub("[[:space:]]", "", x)`.
+:::
+
+## Les valeurs manquantes
+
+```{r}
+sum(is.na(brut$prix))          # combien ?
+brut[is.na(brut$prix), ]       # lesquelles ?
+mean(brut$prix, na.rm = TRUE)  # calculer sans elles
+```
+
+Avant de supprimer des lignes, demandez-vous pourquoi la valeur manque. Une
+case vide n'est pas un zéro.
+
+## Le texte : espaces et majuscules
+
+```{r}
+brut$marche <- trimws(brut$marche)   # retire les espaces au début et à la fin
+brut$marche <- tools::toTitleCase(brut$marche)
+table(brut$marche)
+```
+
+`trimws()` enlève les espaces en trop, puis `toTitleCase()` met une majuscule
+initiale. « kara » et « Kara » ne forment plus qu'une seule modalité.
+
+## Les dates
+
+Une date écrite « jour/mois/année » se convertit avec `as.Date()` et son
+format :
+
+```{r}
+brut$date <- as.Date(brut$date, format = "%d/%m/%Y")
+brut$date
+format(brut$date, "%m")        # le mois
+brut$date[3] - brut$date[1]    # un écart en jours
+```
+
+Dans le format, `%d` désigne le jour, `%m` le mois et `%Y` l'année sur quatre
+chiffres.
+
+## Les doublons
+
+```{r}
+duplicated(brut)        # TRUE pour une ligne déjà vue
+propre <- brut[!duplicated(brut), ]
+nrow(propre)
+```
+
+## Exercice
+
+Convertissez ces prix en nombres, puis calculez leur moyenne sans tenir compte
+de la valeur manquante.
+
+```{webr}
+#| exercise: ex_nettoyer
+prix_texte <- c("250,5", "1 250", "n.d.", "300")
+prix <- gsub(" ", "", prix_texte)
+prix <- gsub(______, ______, prix)
+prix <- as.numeric(prix)
+mean(prix, na.rm = TRUE)
+```
+
+```{webr}
+#| exercise: ex_nettoyer
+#| check: true
+if (isTRUE(all.equal(.result, 600.1666667, tolerance = 1e-6))) {
+  list(correct = TRUE, message = "Bravo : la moyenne des trois prix connus est d'environ 600,2 FCFA.")
+} else if (isTRUE(all.equal(.result, 775))) {
+  list(correct = FALSE, message = "« 250,5 » n'a pas été converti : remplacez la virgule par un point.")
+} else if (length(.result) == 1 && is.na(.result)) {
+  list(correct = FALSE, message = "Le résultat est NA : vérifiez na.rm = TRUE.")
+} else {
+  list(correct = FALSE, message = "Pas encore. La deuxième ligne doit remplacer la virgule par un point.")
+}
+```
+
+::: {.hint exercise="ex_nettoyer"}
+Le motif est `","` et le remplacement `"."`.
+:::
+
+::: {.solution exercise="ex_nettoyer"}
+```r
+prix_texte <- c("250,5", "1 250", "n.d.", "300")
+prix <- gsub(" ", "", prix_texte)
+prix <- gsub(",", ".", prix)
+prix <- as.numeric(prix)
+mean(prix, na.rm = TRUE)
+```
+:::
+
+## À retenir
+
+- `gsub()` puis `as.numeric()` convertissent un texte en nombre ; ce qui ne
+  peut pas l'être devient `NA`.
+- `trimws()` et `toTitleCase()` harmonisent le texte.
+- `as.Date(x, format = "%d/%m/%Y")` lit une date ; `format()` en extrait une
+  partie.
+- `duplicated()` repère les doublons.

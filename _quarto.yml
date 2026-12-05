@@ -10,8 +10,13 @@ project:
     - "modules/00-demarrer/*.qmd"
     - "modules/01-initiation/*.qmd"
     - "modules/02-structures/*.qmd"
+    - "modules/03-manipulation/*.qmd"
+  # Le code R des leçons s'exécute depuis la racine du projet : le chemin
+  # data/prix_marches.csv fonctionne ainsi à la publication et dans le navigateur.
+  execute-dir: project
   resources:
     - "assets/logo/*"
+    - "data/*.csv"
 
 lang: fr
 
@@ -70,3 +75,13 @@ website:
             - modules/02-structures/2.5-data-frames.qmd
             - modules/02-structures/2.6-selectionner.qmd
             - modules/02-structures/2.7-mini-projet.qmd
+        - section: "Module 3 · Manipulation de données"
+          href: modules/03-manipulation/index.qmd
+          contents:
+            - modules/03-manipulation/3.1-importer-csv.qmd
+            - modules/03-manipulation/3.2-autres-formats.qmd
+            - modules/03-manipulation/3.3-nettoyer.qmd
+            - modules/03-manipulation/3.4-dplyr-filtrer.qmd
+            - modules/03-manipulation/3.5-dplyr-resumer.qmd
+            - modules/03-manipulation/3.6-joindre.qmd
+            - modules/03-manipulation/3.7-mini-projet.qmd

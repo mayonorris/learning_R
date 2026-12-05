@@ -15,6 +15,8 @@ navigateur grâce à [webR](https://docs.r-wasm.org/webr/) et à l'extension
 - `modules/00-demarrer/` : module 0, 4 leçons
 - `modules/01-initiation/` : module 1, 7 leçons
 - `modules/02-structures/` : module 2, 7 leçons
+- `modules/03-manipulation/` : module 3, 7 leçons (dplyr)
+- `data/` : jeux de données des leçons, données d'exemple inventées
 - `_variables.yml` : lien du groupe WhatsApp, modifiable sans toucher aux pages
 - `assets/theme.scss` : couleurs et typographie
 - `assets/logo/` : logo (`logo.svg`, `logo-blanc.svg` pour la barre bleue), favicon

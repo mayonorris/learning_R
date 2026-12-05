@@ -1,0 +1,151 @@
+---
+title: "3.4 dplyr : filtrer, sélectionner, trier"
+subtitle: "Module 3 · Manipulation de données · 10 minutes"
+format:
+  live-html:
+    theme: [cosmo, ../../assets/theme.scss]
+    include-after-body: ../../assets/progression.html
+engine: knitr
+webr:
+  packages:
+    - dplyr
+  resources:
+    - ../../data/prix_marches.csv
+---
+
+{{< include ../../_extensions/r-wasm/live/_knitr.qmd >}}
+
+::: {.callout-note title="Objectif"}
+Garder les lignes et les colonnes utiles d'un tableau, puis le trier, avec
+dplyr et le pipe `|>`.
+:::
+
+::: {.callout-note title="Données mobiles" appearance="minimal"}
+Cette leçon charge le package dplyr, soit environ 5 Mo de plus la première
+fois. Votre navigateur le garde ensuite en mémoire pendant une semaine.
+:::
+
+## Le package dplyr
+
+dplyr fournit une fonction par action sur un tableau, avec des noms qui disent
+ce qu'elles font. Dans RStudio, on l'installe une fois avec
+`install.packages("dplyr")`.
+
+```{r}
+#| message: false
+library(dplyr)
+prix <- read.csv("data/prix_marches.csv")
+```
+
+## Filtrer des lignes avec `filter()`
+
+```{r}
+filter(prix, marche == "Kara", produit == "Gari")
+```
+
+Plusieurs conditions séparées par des virgules doivent toutes être vraies.
+On reprend les opérateurs du module 1 :
+
+```{r}
+filter(prix, prix_fcfa_kg > 700)
+filter(prix, is.na(prix_fcfa_kg))       # les relevés manquants
+```
+
+`marche %in% c("Kara", "Arzèkè")` garde les lignes de l'un ou l'autre marché.
+
+## Enchaîner avec le pipe `|>`
+
+Le pipe `|>` passe le résultat de gauche comme premier argument de la fonction
+de droite. On lit « puis » :
+
+```{r}
+prix |>
+  filter(produit == "Niébé") |>
+  select(date, marche, prix_fcfa_kg) |>
+  head(4)
+```
+
+« Prends `prix`, puis garde le niébé, puis garde trois colonnes, puis affiche
+les 4 premières lignes. » Dans des codes plus anciens, vous verrez `%>%` : il
+fait la même chose.
+
+## Choisir des colonnes avec `select()`
+
+```{r}
+prix |> select(marche, prix_fcfa_kg) |> head(3)
+prix |> select(-date) |> head(3)     # toutes sauf date
+```
+
+## Trier avec `arrange()`
+
+```{r}
+prix |>
+  filter(produit == "Riz local") |>
+  arrange(desc(prix_fcfa_kg)) |>
+  head(3)
+```
+
+`arrange()` trie du plus petit au plus grand ; `desc()` inverse l'ordre.
+
+## À vous de lancer
+
+```{webr}
+prix <- read.csv("data/prix_marches.csv")
+prix |>
+  filter(marche == "Dantokpa") |>
+  arrange(prix_fcfa_kg) |>
+  head(5)
+```
+
+## Exercice
+
+Trouvez le relevé de maïs le plus cher : gardez le maïs, triez du plus cher au
+moins cher, puis gardez la première ligne.
+
+```{webr}
+#| setup: true
+#| exercise: ex_filtrer
+prix <- read.csv("data/prix_marches.csv")
+```
+
+```{webr}
+#| exercise: ex_filtrer
+prix |>
+  filter(produit == ______) |>
+  arrange(desc(prix_fcfa_kg)) |>
+  head(1)
+```
+
+```{webr}
+#| exercise: ex_filtrer
+#| check: true
+p <- read.csv("data/prix_marches.csv")
+maxi <- max(p$prix_fcfa_kg[p$produit == "Maïs"], na.rm = TRUE)
+if (is.data.frame(.result) && nrow(.result) == 1 &&
+    isTRUE(all(.result$produit == "Maïs")) && isTRUE(.result$prix_fcfa_kg == maxi)) {
+  list(correct = TRUE, message = paste0("Bravo : le maïs le plus cher est à ", maxi, " FCFA le kilo, au marché ", .result$marche, "."))
+} else if (is.data.frame(.result) && nrow(.result) == 0) {
+  list(correct = FALSE, message = "Aucune ligne : vérifiez l'écriture exacte du produit, \"Maïs\", avec son tréma.")
+} else {
+  list(correct = FALSE, message = "Pas encore. Le produit s'écrit entre guillemets : \"Maïs\".")
+}
+```
+
+::: {.hint exercise="ex_filtrer"}
+Remplacez `______` par `"Maïs"`, avec le tréma et entre guillemets.
+:::
+
+::: {.solution exercise="ex_filtrer"}
+```r
+prix |>
+  filter(produit == "Maïs") |>
+  arrange(desc(prix_fcfa_kg)) |>
+  head(1)
+```
+:::
+
+## À retenir
+
+- `filter()` garde des lignes, `select()` des colonnes, `arrange()` trie.
+- Le pipe `|>` enchaîne les étapes : « puis ».
+- `desc()` trie dans l'ordre décroissant.

@@ -1,0 +1,137 @@
+---
+title: "3.1 Importer un fichier CSV"
+subtitle: "Module 3 · Manipulation de données · 10 minutes"
+format:
+  live-html:
+    theme: [cosmo, ../../assets/theme.scss]
+    include-after-body: ../../assets/progression.html
+engine: knitr
+webr:
+  resources:
+    - ../../data/prix_marches.csv
+---
+
+{{< include ../../_extensions/r-wasm/live/_knitr.qmd >}}
+
+::: {.callout-note title="Objectif"}
+Importer un fichier CSV dans un data frame et vérifier que l'import s'est bien
+passé.
+:::
+
+## Le format CSV
+
+Un fichier CSV est un tableau écrit en texte : une ligne par individu, et les
+colonnes séparées par une virgule. Presque tous les logiciels savent en
+produire, d'Excel à KoboToolbox. Voici le début du fichier de ce module :
+
+```text
+date,marche,produit,prix_fcfa_kg
+2026-01-15,Adawlato,Maïs,255
+2026-01-15,Adawlato,Riz local,580
+```
+
+## Lire le fichier
+
+`read.csv()` lit le fichier et renvoie un data frame :
+
+```{r}
+prix <- read.csv("data/prix_marches.csv")
+head(prix)
+```
+
+Le chemin `data/prix_marches.csv` part du dossier de travail. Dans RStudio,
+c'est le dossier de votre projet `.Rproj` : placez-y un sous-dossier `data`.
+
+::: {.callout-tip title="Accents sous Windows"}
+Si les accents s'affichent mal (« MaÃ¯s » au lieu de « Maïs »), ajoutez
+`fileEncoding = "UTF-8"` : `read.csv("data/prix_marches.csv", fileEncoding = "UTF-8")`.
+:::
+
+## Toujours vérifier l'import
+
+Trois fonctions suffisent pour vérifier qu'un import s'est bien passé :
+
+```{r}
+dim(prix)    # 96 lignes, 4 colonnes
+str(prix)    # le type de chaque colonne
+sum(is.na(prix$prix_fcfa_kg))   # nombre de prix manquants
+```
+
+On vérifie surtout que les nombres sont bien lus comme des nombres (`int` ou
+`num`) et non comme du texte (`chr`).
+
+## Les CSV « à la française »
+
+Un Excel réglé en français exporte souvent des CSV séparés par des
+**points-virgules**, avec une **virgule décimale**. `read.csv()` les lit mal :
+tout tient alors dans une seule colonne. On utilise `read.csv2()`, prévue pour
+ce format :
+
+```{r}
+texte <- "marche;prix
+Adawlato;250,5
+Kara;230,0"
+read.csv2(text = texte)
+```
+
+L'argument `text` permet de lire un CSV écrit directement dans le code, ce qui
+est pratique pour essayer. D'habitude, on donne un nom de fichier.
+
+## À vous de lancer
+
+Dans le navigateur, le fichier du module est déjà disponible. Lancez le code,
+puis essayez `tail(prix)` ou `nrow(prix)`.
+
+```{webr}
+prix <- read.csv("data/prix_marches.csv")
+str(prix)
+```
+
+## Exercice
+
+Ce CSV utilise le point-virgule et la virgule décimale. Importez-le avec la
+bonne fonction, puis calculez le prix moyen.
+
+```{webr}
+#| exercise: ex_csv2
+texte <- "marche;prix
+Adawlato;250,5
+Kara;230,0
+Dantokpa;262,5"
+releves <- ______(text = texte)
+mean(releves$prix)
+```
+
+```{webr}
+#| exercise: ex_csv2
+#| check: true
+if (isTRUE(all.equal(.result, 247.6666667, tolerance = 1e-6))) {
+  list(correct = TRUE, message = "Bravo : read.csv2() a bien lu les virgules décimales. Le prix moyen est d'environ 247,7 FCFA.")
+} else if (length(.result) == 1 && is.na(.result)) {
+  list(correct = FALSE, message = "Le résultat est NA : la colonne prix n'a pas été lue comme un nombre. Utilisez la fonction prévue pour le point-virgule.")
+} else {
+  list(correct = FALSE, message = "Pas encore. La fonction à utiliser est la variante de read.csv() pour les CSV à la française.")
+}
+```
+
+::: {.hint exercise="ex_csv2"}
+La fonction s'appelle comme `read.csv()`, avec un 2 à la fin.
+:::
+
+::: {.solution exercise="ex_csv2"}
+```r
+texte <- "marche;prix
+Adawlato;250,5
+Kara;230,0
+Dantokpa;262,5"
+releves <- read.csv2(text = texte)
+mean(releves$prix)
+```
+:::
+
+## À retenir
+
+- `read.csv()` lit un CSV à virgules ; `read.csv2()` un CSV à points-virgules
+  et virgule décimale.
+- Le chemin part du dossier de travail, celui du projet dans RStudio.
+- Après chaque import, vérifiez avec `dim()`, `str()` et le nombre de `NA`.

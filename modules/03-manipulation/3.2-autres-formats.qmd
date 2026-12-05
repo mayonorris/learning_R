@@ -1,0 +1,125 @@
+---
+title: "3.2 Excel, Stata, SPSS et export"
+subtitle: "Module 3 · Manipulation de données · 10 minutes"
+format:
+  live-html:
+    theme: [cosmo, ../../assets/theme.scss]
+    include-after-body: ../../assets/progression.html
+engine: knitr
+---
+
+{{< include ../../_extensions/r-wasm/live/_knitr.qmd >}}
+
+::: {.callout-note title="Objectif"}
+Importer des fichiers Excel, Stata et SPSS, puis exporter un data frame vers
+ces formats.
+:::
+
+Les exemples de cette leçon se lancent dans RStudio, sur votre ordinateur, avec
+vos propres fichiers. Les packages utilisés ne sont pas chargés dans le
+navigateur.
+
+## Importer
+
+Chaque format a son package. On l'installe une fois, puis on le charge à
+chaque session :
+
+| Format | Extension | Package | Fonction |
+| --- | --- | --- | --- |
+| Excel | `.xlsx`, `.xls` | readxl | `read_excel()` |
+| Stata | `.dta` | haven | `read_dta()` |
+| SPSS | `.sav` | haven | `read_sav()` |
+| Texte délimité | `.txt` | (aucun) | `read.table()` |
+
+```{r}
+#| eval: false
+install.packages(c("readxl", "haven"))   # une seule fois
+
+library(readxl)
+ventes <- read_excel("data/ventes.xlsx", sheet = "Janvier")
+
+library(haven)
+menages <- read_dta("data/enquete_menages.dta")
+eleves  <- read_sav("data/eleves.sav")
+
+notes <- read.table("data/notes.txt", header = TRUE, sep = "\t")
+```
+
+`sheet` choisit la feuille d'un classeur Excel, par son nom ou son numéro.
+Pour un fichier texte, `sep = "\t"` indique des colonnes séparées par des
+tabulations.
+
+::: {.callout-tip title="Les étiquettes de Stata et SPSS"}
+Les fichiers Stata et SPSS gardent souvent des codes (1, 2) avec leurs
+étiquettes (« Rural », « Urbain »). `haven::as_factor()` transforme une telle
+colonne en facteur lisible : `menages$milieu <- as_factor(menages$milieu)`.
+:::
+
+## Exporter
+
+```{r}
+#| eval: false
+write.csv(prix, "resultats/prix_propres.csv", row.names = FALSE)
+
+library(writexl)        # install.packages("writexl") la première fois
+write_xlsx(prix, "resultats/prix_propres.xlsx")
+
+write_dta(prix, "resultats/prix_propres.dta")   # package haven
+write_sav(prix, "resultats/prix_propres.sav")   # package haven
+```
+
+`row.names = FALSE` évite d'ajouter au fichier une colonne inutile de numéros
+de ligne.
+
+## L'export CSV dans le navigateur
+
+`write.csv()` fait partie de R de base : on peut l'essayer ici. Le fichier est
+écrit dans la mémoire du navigateur, puis relu.
+
+```{webr}
+prix <- data.frame(marche = c("Adawlato", "Kara"), prix = c(255, 230))
+write.csv(prix, "prix.csv", row.names = FALSE)
+readLines("prix.csv")
+```
+
+Essayez sans `row.names = FALSE` pour voir la colonne en trop.
+
+## Exercice
+
+Un collègue vous envoie `enquete_2025.dta`. Quelle fonction utilisez-vous pour
+l'importer ? Écrivez son nom entre guillemets.
+
+```{webr}
+#| exercise: ex_format
+"______"
+```
+
+```{webr}
+#| exercise: ex_format
+#| check: true
+if (identical(.result, "read_dta")) {
+  list(correct = TRUE, message = "Exact : read_dta(), du package haven, lit les fichiers Stata.")
+} else if (identical(.result, "read_sav")) {
+  list(correct = FALSE, message = "read_sav() lit les fichiers SPSS (.sav). L'extension .dta est celle de Stata.")
+} else if (identical(.result, "haven::read_dta")) {
+  list(correct = TRUE, message = "Exact, avec le nom du package en plus : haven::read_dta().")
+} else {
+  list(correct = FALSE, message = "Pas encore. Regardez la ligne Stata du tableau.")
+}
+```
+
+::: {.hint exercise="ex_format"}
+L'extension `.dta` est celle de Stata. Le tableau donne la fonction.
+:::
+
+::: {.solution exercise="ex_format"}
+```r
+"read_dta"
+```
+:::
+
+## À retenir
+
+- readxl lit Excel ; haven lit et écrit Stata et SPSS.
+- `write.csv(..., row.names = FALSE)` exporte en CSV, sans package.
+- Rangez vos données d'entrée dans `data` et vos résultats dans `resultats`.

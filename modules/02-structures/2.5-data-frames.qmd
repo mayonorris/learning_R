@@ -108,6 +108,11 @@ Une colonne s'extrait avec `$` : `enfants$poids`.
 
 ::: {.solution exercise="ex_poids"}
 ```r
+enfants <- data.frame(
+  sexe   = c("F", "F", "G", "F", "G", "G", "G", "G", "G", "G"),
+  poids  = c(16, 14, 13.5, 15.4, 16.5, 16, 17, 14.8, 17, 16.7),
+  taille = c(100, 97, 95.5, 101, 100, 98.5, 103, 98, 101.5, 100)
+)
 mean(enfants$poids)
 ```
 :::

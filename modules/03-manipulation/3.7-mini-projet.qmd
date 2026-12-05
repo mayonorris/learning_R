@@ -1,0 +1,212 @@
+---
+title: "3.7 Mini-projet : les prix sur quatre marchés"
+subtitle: "Module 3 · Manipulation de données · 20 minutes"
+format:
+  live-html:
+    theme: [cosmo, ../../assets/theme.scss]
+    include-after-body: ../../assets/progression.html
+engine: knitr
+webr:
+  packages:
+    - dplyr
+  resources:
+    - ../../data/prix_marches.csv
+    - ../../data/marches.csv
+---
+
+{{< include ../../_extensions/r-wasm/live/_knitr.qmd >}}
+
+::: {.callout-note title="Objectif"}
+Réunir tout le module : importer, vérifier, joindre, résumer et exporter, pour
+répondre à une question sur l'évolution des prix.
+:::
+
+::: {.callout-note title="Données mobiles" appearance="minimal"}
+Cette leçon charge le package dplyr, soit environ 5 Mo de plus la première
+fois. Votre navigateur le garde ensuite en mémoire pendant une semaine.
+:::
+
+## La question
+
+Une ONG prépare la période de soudure et vous demande : **comment le prix du
+maïs a-t-il évolué entre janvier et juin, au Togo et au Bénin ?**
+
+Vous disposez des deux fichiers du module. Rappel : ces prix sont des données
+d'exemple, inventées pour le cours.
+
+## Étape 1 : importer et vérifier
+
+```{r}
+#| message: false
+library(dplyr)
+prix    <- read.csv("data/prix_marches.csv")
+marches <- read.csv("data/marches.csv")
+
+dim(prix)
+prix |> filter(is.na(prix_fcfa_kg))
+```
+
+Trois relevés manquent, dont un relevé de maïs. Ils seront ignorés dans les
+moyennes grâce à `na.rm = TRUE`.
+
+## Étape 2 : le prix moyen du maïs, mois par mois
+
+Ajoutez une colonne `mois`, gardez le maïs, puis calculez le prix moyen de
+chaque mois, tous marchés confondus.
+
+```{webr}
+#| setup: true
+#| exercise: ex_mois
+prix <- read.csv("data/prix_marches.csv")
+```
+
+```{webr}
+#| exercise: ex_mois
+evolution <- prix |>
+  mutate(mois = substr(date, 6, 7)) |>
+  filter(produit == "Maïs") |>
+  group_by(______) |>
+  summarise(moyenne = mean(prix_fcfa_kg, na.rm = TRUE))
+evolution
+```
+
+```{webr}
+#| exercise: ex_mois
+#| check: true
+p <- read.csv("data/prix_marches.csv")
+m <- p[p$produit == "Maïs", ]
+attendu <- tapply(m$prix_fcfa_kg, substr(m$date, 6, 7), mean, na.rm = TRUE)
+r <- as.data.frame(.result)
+if (all(c("mois", "moyenne") %in% names(r)) && nrow(r) == 6 &&
+    isTRUE(all.equal(as.numeric(attendu[r$mois]), as.numeric(r$moyenne)))) {
+  list(correct = TRUE, message = "Bravo : six moyennes, une par mois. Regardez comment elles évoluent de janvier à juin.")
+} else {
+  list(correct = FALSE, message = "Pas encore. Groupez par la colonne créée avec mutate() : mois.")
+}
+```
+
+::: {.hint exercise="ex_mois"}
+La colonne à utiliser est celle que `mutate()` vient de créer : `mois`.
+:::
+
+::: {.solution exercise="ex_mois"}
+```r
+evolution <- prix |>
+  mutate(mois = substr(date, 6, 7)) |>
+  filter(produit == "Maïs") |>
+  group_by(mois) |>
+  summarise(moyenne = mean(prix_fcfa_kg, na.rm = TRUE))
+evolution
+```
+:::
+
+## Étape 3 : la hausse entre janvier et juin
+
+À partir du tableau `evolution`, calculez la hausse du prix moyen du maïs entre
+janvier (première ligne) et juin (sixième ligne), en pourcentage.
+
+```{webr}
+#| setup: true
+#| exercise: ex_hausse
+prix <- read.csv("data/prix_marches.csv")
+evolution <- prix |>
+  mutate(mois = substr(date, 6, 7)) |>
+  filter(produit == "Maïs") |>
+  group_by(mois) |>
+  summarise(moyenne = mean(prix_fcfa_kg, na.rm = TRUE))
+```
+
+```{webr}
+#| exercise: ex_hausse
+janvier <- evolution$moyenne[1]
+juin    <- evolution$moyenne[______]
+(juin - janvier) / janvier * 100
+```
+
+```{webr}
+#| exercise: ex_hausse
+#| check: true
+p <- read.csv("data/prix_marches.csv")
+m <- p[p$produit == "Maïs", ]
+moy <- tapply(m$prix_fcfa_kg, substr(m$date, 6, 7), mean, na.rm = TRUE)
+attendu <- (moy[["06"]] - moy[["01"]]) / moy[["01"]] * 100
+if (isTRUE(all.equal(.result, attendu))) {
+  list(correct = TRUE, message = paste0("Bravo : le prix moyen du maïs a augmenté d'environ ", round(attendu), "% entre janvier et juin."))
+} else {
+  list(correct = FALSE, message = "Pas encore. Juin est le sixième mois : evolution$moyenne[6].")
+}
+```
+
+::: {.hint exercise="ex_hausse"}
+Juin est la sixième ligne du tableau : `evolution$moyenne[6]`.
+:::
+
+::: {.solution exercise="ex_hausse"}
+```r
+janvier <- evolution$moyenne[1]
+juin    <- evolution$moyenne[6]
+(juin - janvier) / janvier * 100
+```
+:::
+
+## Étape 4 : comparer le Togo et le Bénin
+
+On joint les deux tables, puis on calcule le prix moyen du maïs par pays et
+par mois :
+
+```{r}
+par_pays <- prix |>
+  left_join(marches, by = "marche") |>
+  mutate(mois = substr(date, 6, 7)) |>
+  filter(produit == "Maïs") |>
+  group_by(pays, mois) |>
+  summarise(moyenne = round(mean(prix_fcfa_kg, na.rm = TRUE)),
+            releves = sum(!is.na(prix_fcfa_kg)),
+            .groups = "drop")
+par_pays
+```
+
+Il ressort du tableau que le prix du maïs augmente entre janvier et juin dans
+les deux pays, comme pendant une période de soudure. Toutefois, la moyenne du
+Bénin en mai paraît anormalement élevée. La colonne `releves` en donne la
+raison : en mai, un seul relevé est disponible au Bénin. En effet, le prix
+d'Arzèkè, à Parakou, manque ce mois-là, si bien que la moyenne ne repose que
+sur Dantokpa, un marché plus cher.
+
+::: {.callout-warning title="Un piège classique"}
+Une valeur manquante peut fausser une moyenne par groupe, même avec
+`na.rm = TRUE`. Affichez toujours le nombre de relevés à côté d'une moyenne.
+:::
+
+## Étape 5 : exporter le résultat
+
+```{r}
+#| eval: false
+write.csv(par_pays, "resultats/prix_mais_par_pays.csv", row.names = FALSE)
+```
+
+Le fichier s'ouvre ensuite dans Excel pour le rapport. Le module 4 montrera
+comment en faire un graphique.
+
+## Pour aller plus loin
+
+Avec les mêmes données, essayez ici :
+
+- la même évolution pour le gari ou le niébé ;
+- le marché le plus cher pour chaque produit ;
+- le nombre de relevés manquants par marché.
+
+```{webr}
+prix <- read.csv("data/prix_marches.csv")
+prix |>
+  filter(produit == "Gari") |>
+  group_by(marche) |>
+  summarise(moyenne = mean(prix_fcfa_kg, na.rm = TRUE)) |>
+  arrange(desc(moyenne))
+```
+
+## Bilan du module 3
+
+Vous savez maintenant importer un fichier, le nettoyer et le transformer avec
+dplyr, puis exporter vos résultats. Le module 4 apprend à les représenter en
+graphiques avec ggplot2.
