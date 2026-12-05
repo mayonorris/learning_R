@@ -12,7 +12,7 @@ format:
 | [0 · Démarrer](modules/00-demarrer/index.qmd) | À quoi sert R, premiers calculs, installation, aide | Gratuit | Disponible |
 | [1 · Initiation](modules/01-initiation/index.qmd) | Types, vecteurs, conditions, boucles, fonctions | Gratuit | Disponible |
 | [2 · Structures de données](modules/02-structures/index.qmd) | Matrices, facteurs, listes, data frames | Gratuit | Disponible |
-| 3 · Manipulation de données | Importer et exporter (CSV, Excel, Stata, SPSS), filtrer, résumer | Gratuit | Bientôt |
+| [3 · Manipulation de données](modules/03-manipulation/index.qmd) | Importer et exporter (CSV, Excel, Stata, SPSS), nettoyer, dplyr, jointures | Gratuit | Disponible |
 | 4 · Visualisation | `plot()` puis ggplot2 | Freemium | Bientôt |
 | 5 · Analyse de données | Statistique descriptive, tests du χ² et de Student | Freemium | Bientôt |
 | 6 · Reporting | Rapports reproductibles avec Quarto | Freemium | Bientôt |

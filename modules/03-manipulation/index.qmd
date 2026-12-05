@@ -1,0 +1,61 @@
+---
+title: "Module 3 · Manipulation de données"
+subtitle: "7 leçons · environ 80 minutes · Gratuit"
+format:
+  html:
+    theme: [cosmo, ../../assets/theme.scss]
+    include-after-body: ../../assets/progression.html
+---
+
+Vos données arrivent rarement prêtes à l'emploi. Ce module apprend à les
+importer, à les nettoyer, puis à les transformer avec le package **dplyr**,
+l'outil le plus utilisé aujourd'hui pour manipuler des tableaux en R.
+
+Le fil conducteur est un relevé des prix de quatre produits (maïs, riz local,
+niébé, gari) sur quatre marchés du Togo et du Bénin, de janvier à juin 2026.
+Ces prix sont des **données d'exemple, inventées** pour le cours.
+
+## Ce que vous saurez faire
+
+- Importer un fichier CSV, Excel, Stata ou SPSS, et exporter vos résultats
+- Corriger les types, les dates, les valeurs manquantes et les doublons
+- Filtrer, sélectionner, trier, créer des colonnes et résumer avec dplyr
+- Joindre deux tables qui partagent une colonne
+
+## Prérequis
+
+[Module 2 · Structures de données](../02-structures/index.qmd), en particulier
+les data frames.
+
+## Leçons
+
+| Leçon | Durée |
+| --- | --- |
+| [3.1 Importer un fichier CSV](3.1-importer-csv.qmd) | 10 min |
+| [3.2 Excel, Stata, SPSS et export](3.2-autres-formats.qmd) | 10 min |
+| [3.3 Nettoyer les données](3.3-nettoyer.qmd) | 10 min |
+| [3.4 dplyr : filtrer, sélectionner, trier](3.4-dplyr-filtrer.qmd) | 10 min |
+| [3.5 dplyr : créer et résumer](3.5-dplyr-resumer.qmd) | 10 min |
+| [3.6 Joindre deux tables](3.6-joindre.qmd) | 10 min |
+| [3.7 Mini-projet : les prix sur quatre marchés](3.7-mini-projet.qmd) | 20 min |
+
+## Les données du module
+
+Pour pratiquer dans RStudio, téléchargez les deux fichiers et placez-les dans
+un dossier `data` de votre projet :
+
+- [prix_marches.csv](../../data/prix_marches.csv) : 96 relevés de prix, en
+  FCFA par kilogramme
+- [marches.csv](../../data/marches.csv) : la ville, le pays et la région de
+  chaque marché
+
+::: {.callout-note title="Données mobiles"}
+Les leçons 3.4 à 3.7 utilisent le package dplyr. La première fois, votre
+navigateur le télécharge, soit environ 5 Mo de plus. Il le garde ensuite en
+mémoire pendant une semaine.
+:::
+
+::: {.callout-note appearance="minimal"}
+Ce module s'appuie sur le support de formation « R for Data Science »
+(IMSP-CEA, décembre 2023) de Mayo T. Norris Kadanga.
+:::

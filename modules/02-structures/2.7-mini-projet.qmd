@@ -78,6 +78,12 @@ La taille est en centimètres : `enfants$taille / 100` la donne en mètres.
 
 ::: {.solution exercise="ex_imc"}
 ```r
+enfants <- data.frame(
+  zone   = c("Rurale", "Rurale", "Rurale", "Rurale", "Urbaine",
+             "Rurale", "Urbaine", "Rurale", "Rurale", "Rurale"),
+  poids  = c(16, 14, 13.5, 15.4, 16.5, 16, 17, 14.8, 17, 16.7),
+  taille = c(100, 97, 95.5, 101, 100, 98.5, 103, 98, 101.5, 100)
+)
 enfants$imc <- enfants$poids / (enfants$taille / 100)^2
 mean(enfants$imc)
 ```
@@ -121,6 +127,13 @@ Le groupe est la colonne `zone` : `enfants$zone`.
 
 ::: {.solution exercise="ex_zone"}
 ```r
+enfants <- data.frame(
+  zone   = c("Rurale", "Rurale", "Rurale", "Rurale", "Urbaine",
+             "Rurale", "Urbaine", "Rurale", "Rurale", "Rurale"),
+  poids  = c(16, 14, 13.5, 15.4, 16.5, 16, 17, 14.8, 17, 16.7),
+  taille = c(100, 97, 95.5, 101, 100, 98.5, 103, 98, 101.5, 100)
+)
+enfants$imc <- enfants$poids / (enfants$taille / 100)^2
 tapply(enfants$imc, enfants$zone, mean)
 ```
 :::

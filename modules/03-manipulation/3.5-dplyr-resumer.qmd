@@ -1,0 +1,143 @@
+---
+title: "3.5 dplyr : créer et résumer"
+subtitle: "Module 3 · Manipulation de données · 10 minutes"
+format:
+  live-html:
+    theme: [cosmo, ../../assets/theme.scss]
+    include-after-body: ../../assets/progression.html
+engine: knitr
+webr:
+  packages:
+    - dplyr
+  resources:
+    - ../../data/prix_marches.csv
+---
+
+{{< include ../../_extensions/r-wasm/live/_knitr.qmd >}}
+
+::: {.callout-note title="Objectif"}
+Créer des colonnes avec `mutate()`, puis résumer un tableau par groupe avec
+`group_by()` et `summarise()`.
+:::
+
+::: {.callout-note title="Données mobiles" appearance="minimal"}
+Cette leçon charge le package dplyr, soit environ 5 Mo de plus la première
+fois. Votre navigateur le garde ensuite en mémoire pendant une semaine.
+:::
+
+```{r}
+#| message: false
+library(dplyr)
+prix <- read.csv("data/prix_marches.csv")
+```
+
+## Créer une colonne avec `mutate()`
+
+```{r}
+prix |>
+  mutate(prix_sac_50kg = prix_fcfa_kg * 50,
+         mois = substr(date, 6, 7)) |>
+  head(3)
+```
+
+`mutate()` ajoute des colonnes calculées à partir des autres. `substr(date, 6, 7)`
+extrait les caractères 6 et 7 de la date, soit le mois.
+
+## Résumer avec `summarise()`
+
+```{r}
+prix |>
+  summarise(moyenne = mean(prix_fcfa_kg, na.rm = TRUE),
+            mini    = min(prix_fcfa_kg, na.rm = TRUE),
+            maxi    = max(prix_fcfa_kg, na.rm = TRUE),
+            releves = n())
+```
+
+`summarise()` réduit tout le tableau à une ligne. `n()` compte les lignes.
+
+## Résumer par groupe avec `group_by()`
+
+C'est la combinaison la plus utile de dplyr : `group_by()` découpe le tableau
+en groupes, puis `summarise()` calcule un résumé par groupe.
+
+```{r}
+prix |>
+  group_by(produit) |>
+  summarise(moyenne = mean(prix_fcfa_kg, na.rm = TRUE),
+            manquants = sum(is.na(prix_fcfa_kg)))
+```
+
+On peut grouper par plusieurs colonnes :
+
+```{r}
+prix |>
+  group_by(marche, produit) |>
+  summarise(moyenne = mean(prix_fcfa_kg, na.rm = TRUE), .groups = "drop") |>
+  head(6)
+```
+
+`.groups = "drop"` retire le regroupement à la fin et évite un message
+d'information.
+
+## Compter avec `count()`
+
+```{r}
+prix |> count(marche)
+prix |> filter(is.na(prix_fcfa_kg)) |> count(produit)
+```
+
+## Exercice
+
+Calculez le prix moyen du riz local sur chaque marché.
+
+```{webr}
+#| setup: true
+#| exercise: ex_resumer
+prix <- read.csv("data/prix_marches.csv")
+```
+
+```{webr}
+#| exercise: ex_resumer
+prix |>
+  filter(produit == "Riz local") |>
+  group_by(______) |>
+  summarise(moyenne = mean(prix_fcfa_kg, na.rm = TRUE))
+```
+
+```{webr}
+#| exercise: ex_resumer
+#| check: true
+p <- read.csv("data/prix_marches.csv")
+riz <- p[p$produit == "Riz local", ]
+attendu <- tapply(riz$prix_fcfa_kg, riz$marche, mean, na.rm = TRUE)
+r <- as.data.frame(.result)
+if (all(c("marche", "moyenne") %in% names(r)) && nrow(r) == 4 &&
+    isTRUE(all.equal(as.numeric(attendu[r$marche]), as.numeric(r$moyenne)))) {
+  plus_cher <- r$marche[which.max(r$moyenne)]
+  list(correct = TRUE, message = paste0("Bravo : une moyenne par marché. Le riz local est le plus cher à ", plus_cher, "."))
+} else if (nrow(r) == 1) {
+  list(correct = FALSE, message = "Une seule ligne : il manque le regroupement. Groupez par la colonne marche.")
+} else {
+  list(correct = FALSE, message = "Pas encore. group_by() prend le nom de la colonne des marchés, sans guillemets.")
+}
+```
+
+::: {.hint exercise="ex_resumer"}
+Le nom de la colonne s'écrit sans guillemets : `group_by(marche)`.
+:::
+
+::: {.solution exercise="ex_resumer"}
+```r
+prix |>
+  filter(produit == "Riz local") |>
+  group_by(marche) |>
+  summarise(moyenne = mean(prix_fcfa_kg, na.rm = TRUE))
+```
+:::
+
+## À retenir
+
+- `mutate()` crée ou modifie des colonnes.
+- `group_by()` puis `summarise()` calculent un résumé par groupe.
+- `n()` compte les lignes d'un groupe ; `count()` est un raccourci.
+- Pensez à `na.rm = TRUE` dans les résumés.

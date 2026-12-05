@@ -27,8 +27,8 @@ jobs:
         with:
           use-public-rspm: true
 
-      - name: Installer knitr et rmarkdown
-        run: Rscript -e 'install.packages(c("knitr", "rmarkdown"))'
+      - name: Installer knitr, rmarkdown et dplyr
+        run: Rscript -e 'install.packages(c("knitr", "rmarkdown", "dplyr"))'
 
       # Installée hors du projet : dans le projet, `quarto add` lirait la leçon,
       # qui inclut un fichier de l'extension pas encore présent.

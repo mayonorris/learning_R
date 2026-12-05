@@ -1,0 +1,140 @@
+---
+title: "3.6 Joindre deux tables"
+subtitle: "Module 3 · Manipulation de données · 10 minutes"
+format:
+  live-html:
+    theme: [cosmo, ../../assets/theme.scss]
+    include-after-body: ../../assets/progression.html
+engine: knitr
+webr:
+  packages:
+    - dplyr
+  resources:
+    - ../../data/prix_marches.csv
+    - ../../data/marches.csv
+---
+
+{{< include ../../_extensions/r-wasm/live/_knitr.qmd >}}
+
+::: {.callout-note title="Objectif"}
+Ajouter à un tableau les informations d'un second tableau, grâce à une colonne
+commune.
+:::
+
+::: {.callout-note title="Données mobiles" appearance="minimal"}
+Cette leçon charge le package dplyr, soit environ 5 Mo de plus la première
+fois. Votre navigateur le garde ensuite en mémoire pendant une semaine.
+:::
+
+## Deux tables, une colonne commune
+
+Le relevé des prix ne dit pas dans quel pays se trouve chaque marché. Cette
+information est dans une seconde table :
+
+```{r}
+#| message: false
+library(dplyr)
+prix    <- read.csv("data/prix_marches.csv")
+marches <- read.csv("data/marches.csv")
+marches
+```
+
+Les deux tables partagent la colonne `marche`. C'est la **clé** de la
+jointure.
+
+## `left_join()` : garder toutes les lignes de gauche
+
+```{r}
+prix_complet <- prix |> left_join(marches, by = "marche")
+head(prix_complet, 3)
+nrow(prix_complet)
+```
+
+Chaque relevé reçoit la ville, le pays et la région de son marché. Le nombre
+de lignes ne change pas : 96 avant, 96 après. Vérifiez-le à chaque jointure.
+
+On peut alors résumer par pays :
+
+```{r}
+prix_complet |>
+  group_by(pays, produit) |>
+  summarise(moyenne = mean(prix_fcfa_kg, na.rm = TRUE), .groups = "drop")
+```
+
+## Les autres jointures
+
+| Fonction | Garde |
+| --- | --- |
+| `left_join(x, y)` | toutes les lignes de `x` |
+| `inner_join(x, y)` | seulement les lignes présentes dans les deux tables |
+| `anti_join(x, y)` | les lignes de `x` **sans** correspondance dans `y` |
+
+`anti_join()` sert à repérer les clés mal écrites avant de joindre :
+
+```{r}
+releves <- data.frame(marche = c("Kara", "kara", "Adawlato"),
+                      prix = c(230, 235, 255))
+releves |> anti_join(marches, by = "marche")
+```
+
+« kara » en minuscules ne correspond à aucun marché. Avec `left_join()`, ce
+relevé aurait reçu un pays `NA` sans prévenir. La leçon 3.3 montre comment
+corriger ces écarts.
+
+## Exercice
+
+Calculez le prix moyen du maïs dans chaque pays. Indiquez la colonne commune
+aux deux tables.
+
+```{webr}
+#| setup: true
+#| exercise: ex_joindre
+prix    <- read.csv("data/prix_marches.csv")
+marches <- read.csv("data/marches.csv")
+```
+
+```{webr}
+#| exercise: ex_joindre
+prix |>
+  left_join(marches, by = ______) |>
+  filter(produit == "Maïs") |>
+  group_by(pays) |>
+  summarise(moyenne = mean(prix_fcfa_kg, na.rm = TRUE))
+```
+
+```{webr}
+#| exercise: ex_joindre
+#| check: true
+p <- merge(read.csv("data/prix_marches.csv"), read.csv("data/marches.csv"), by = "marche")
+mais <- p[p$produit == "Maïs", ]
+attendu <- tapply(mais$prix_fcfa_kg, mais$pays, mean, na.rm = TRUE)
+r <- as.data.frame(.result)
+if (all(c("pays", "moyenne") %in% names(r)) && nrow(r) == 2 &&
+    isTRUE(all.equal(as.numeric(attendu[r$pays]), as.numeric(r$moyenne)))) {
+  list(correct = TRUE, message = "Bravo : la jointure a ajouté le pays, puis le résumé a calculé une moyenne par pays.")
+} else {
+  list(correct = FALSE, message = "Pas encore. La colonne commune s'écrit entre guillemets dans by : by = \"marche\".")
+}
+```
+
+::: {.hint exercise="ex_joindre"}
+Les deux tables ont la colonne `marche`. Dans `by`, son nom s'écrit entre
+guillemets.
+:::
+
+::: {.solution exercise="ex_joindre"}
+```r
+prix |>
+  left_join(marches, by = "marche") |>
+  filter(produit == "Maïs") |>
+  group_by(pays) |>
+  summarise(moyenne = mean(prix_fcfa_kg, na.rm = TRUE))
+```
+:::
+
+## À retenir
+
+- Une jointure relie deux tables par une colonne commune, la clé.
+- `left_join()` garde toutes les lignes de la première table : vérifiez que
+  leur nombre ne change pas.
+- `anti_join()` repère les clés sans correspondance avant de joindre.

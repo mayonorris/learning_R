@@ -106,6 +106,10 @@ Remplacez `______` par la modalité des filles, entre guillemets : `"F"`.
 
 ::: {.solution exercise="ex_filles"}
 ```r
+enfants <- data.frame(
+  sexe   = c("F", "F", "G", "F", "G", "G", "G", "G", "G", "G"),
+  taille = c(100, 97, 95.5, 101, 100, 98.5, 103, 98, 101.5, 100)
+)
 mean(enfants$taille[enfants$sexe == "F"])
 ```
 :::
