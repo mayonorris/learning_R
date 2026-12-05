@@ -1,0 +1,35 @@
+---
+title: "4.6 Créer des variables"
+subtitle: "Module 4 · Manipulation avancée · 10 minutes · Accès Pro"
+format:
+  html:
+    theme: [cosmo, ../../assets/theme.scss]
+    include-after-body: ../../assets/progression.html
+---
+
+::: {.callout-note title="Objectif"}
+Construire les indicateurs de l'analyse à partir des colonnes brutes : des
+ratios, des classes, des règles, le mois et la saison, des comptes sur
+plusieurs colonnes.
+:::
+
+## Au programme
+
+- calculer des ratios : dépense par personne, part du revenu consacrée à l'alimentation ;
+- créer des classes avec `cut()` et des règles avec `case_when()` ;
+- tirer le mois et la saison de la date d'enquête ;
+- compter les sources de revenu d'un ménage sur plusieurs colonnes.
+
+La leçon compte 2 exercices corrigés automatiquement, sur l'export Kobo
+du module.
+
+::::: {#lr-apercu-pro}
+::: {.callout-tip title="Leçon de l'accès Pro"}
+Cette leçon fait partie de l'accès Pro, qui ouvrira avec le paiement par
+mobile money. En attendant, la leçon
+[4.1 Penser en pipeline](4.1-penser-en-pipeline.qmd) est gratuite et présente
+tout le module.
+
+[Être prévenu de l'ouverture](../../communaute.qmd#whatsapp){.btn .btn-primary}
+:::
+:::::

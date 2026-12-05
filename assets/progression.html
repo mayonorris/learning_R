@@ -24,6 +24,7 @@
   .lr-liste { list-style: none; padding: 0; margin: .5rem 0 0; }
   .lr-liste li { padding: .15rem 0; }
   .lr-message { margin: .5rem 0 0; font-weight: 600; }
+  .lr-pro { display: inline-block; font-size: .7em; font-weight: 700; line-height: 1.4; color: #9C4313; background: #FBEADF; border-radius: 4px; padding: 0 .35em; margin-left: .4em; vertical-align: .1em; letter-spacing: .03em; }
 </style>
 <script>
 (function () {
@@ -54,13 +55,23 @@
     { id: "3.4", titre: "dplyr : filtrer, sélectionner, trier", chemin: "modules/03-manipulation/3.4-dplyr-filtrer.html" },
     { id: "3.5", titre: "dplyr : créer et résumer", chemin: "modules/03-manipulation/3.5-dplyr-resumer.html" },
     { id: "3.6", titre: "Joindre deux tables", chemin: "modules/03-manipulation/3.6-joindre.html" },
-    { id: "3.7", titre: "Mini-projet", chemin: "modules/03-manipulation/3.7-mini-projet.html" }
+    { id: "3.7", titre: "Mini-projet", chemin: "modules/03-manipulation/3.7-mini-projet.html" },
+    // Toujours ajouter les nouvelles leçons à la fin : leur position fixe le code de reprise.
+    { id: "4.1", titre: "Penser en pipeline", chemin: "modules/04-manipulation-avancee/4.1-penser-en-pipeline.html" },
+    { id: "4.2", titre: "Passer en revue un export brut", chemin: "modules/04-manipulation-avancee/4.2-passer-en-revue.html", pro: true },
+    { id: "4.3", titre: "Corriger les types", chemin: "modules/04-manipulation-avancee/4.3-corriger-les-types.html", pro: true },
+    { id: "4.4", titre: "Le rôle de chaque variable", chemin: "modules/04-manipulation-avancee/4.4-role-des-variables.html", pro: true },
+    { id: "4.5", titre: "Valeurs manquantes", chemin: "modules/04-manipulation-avancee/4.5-valeurs-manquantes.html", pro: true },
+    { id: "4.6", titre: "Créer des variables", chemin: "modules/04-manipulation-avancee/4.6-creer-des-variables.html", pro: true },
+    { id: "4.7", titre: "Format long, format large", chemin: "modules/04-manipulation-avancee/4.7-long-et-large.html", pro: true },
+    { id: "4.8", titre: "Mini-projet", chemin: "modules/04-manipulation-avancee/4.8-mini-projet.html", pro: true }
   ];
   var MODULES = [
     { num: "0", titre: "Démarrer", chemin: "modules/00-demarrer/" },
     { num: "1", titre: "Initiation", chemin: "modules/01-initiation/" },
     { num: "2", titre: "Structures de données", chemin: "modules/02-structures/" },
-    { num: "3", titre: "Manipulation de données", chemin: "modules/03-manipulation/" }
+    { num: "3", titre: "Manipulation de données", chemin: "modules/03-manipulation/" },
+    { num: "4", titre: "Manipulation avancée", chemin: "modules/04-manipulation-avancee/" }
   ];
   var CLE = "learningr-progression-v1";
   var JOURS_SEMAINE = ["D", "L", "M", "M", "J", "V", "S"];
@@ -97,21 +108,56 @@
   }
 
   /* ---------- Code de reprise ---------- */
-  function controle(bits) { return (bits * 7919 + 101) % 1679616; }
+  // Les leçons terminées forment un nombre (un bit par leçon), écrit en base 36
+  // et gardé chiffre par chiffre, pour ne jamais dépasser la précision des nombres
+  // JavaScript, quel que soit le nombre de leçons. Le code s'allonge au-delà de
+  // 4 caractères : avant cette règle, il était tronqué dès les leçons 3.3 et 3.4.
+  // Pour 4 caractères au plus, le contrôle reste celui d'origine, si bien que les
+  // anciens codes restent valables.
+  var BASE4 = 1679616; // 36 puissance 4
+  function chiffres(faites) { // chiffres en base 36, poids fort en tête
+    var d = [0];
+    for (var i = LECONS.length - 1; i >= 0; i--) {
+      var retenue = faites[LECONS[i].id] ? 1 : 0;
+      for (var k = d.length - 1; k >= 0; k--) {
+        var v = d[k] * 2 + retenue;
+        d[k] = v % 36; retenue = Math.floor(v / 36);
+      }
+      if (retenue) d.unshift(retenue);
+    }
+    return d;
+  }
+  function controle(d) {
+    var bas = 0, haut = 0, n = d.length;
+    for (var k = 0; k < n; k++) {
+      if (k < n - 4) haut = (haut * 36 + d[k]) % 1000003; // nombre premier
+      else bas = bas * 36 + d[k];
+    }
+    return (bas * 7919 + 101 + haut * 104729) % BASE4;
+  }
   function encoder(faites) {
-    var bits = 0;
-    LECONS.forEach(function (l, i) { if (faites[l.id]) bits += Math.pow(2, i); });
-    var a = ("0000" + bits.toString(36).toUpperCase()).slice(-4);
-    var c = ("0000" + controle(bits).toString(36).toUpperCase()).slice(-4);
+    var d = chiffres(faites);
+    while (d.length < 4) d.unshift(0);
+    var a = d.map(function (x) { return x.toString(36); }).join("").toUpperCase();
+    var c = ("0000" + controle(d).toString(36).toUpperCase()).slice(-4);
     return "LR-" + a + "-" + c;
   }
   function decoder(code) {
-    var m = String(code).trim().toUpperCase().match(/^LR-([0-9A-Z]{4})-([0-9A-Z]{4})$/);
+    var m = String(code).trim().toUpperCase().match(/^LR-([0-9A-Z]{4,40})-([0-9A-Z]{4})$/);
     if (!m) return null;
-    var bits = parseInt(m[1], 36);
-    if (!(bits >= 0) || bits >= Math.pow(2, LECONS.length)) return null;
-    if (parseInt(m[2], 36) !== controle(bits)) return null;
-    return LECONS.filter(function (l, i) { return Math.floor(bits / Math.pow(2, i)) % 2 === 1; }).map(function (l) { return l.id; });
+    var d = m[1].split("").map(function (c) { return parseInt(c, 36); });
+    if (parseInt(m[2], 36) !== controle(d)) return null;
+    var ids = [];
+    LECONS.forEach(function (l) { // divise le nombre par 2 : le reste est le bit de la leçon
+      var reste = 0;
+      for (var k = 0; k < d.length; k++) {
+        var v = reste * 36 + d[k];
+        d[k] = Math.floor(v / 2); reste = v % 2;
+      }
+      if (reste) ids.push(l.id);
+    });
+    if (d.some(function (x) { return x > 0; })) return null; // plus de leçons que le site n'en compte
+    return ids;
   }
 
   /* ---------- Erreurs R expliquées en français ---------- */
@@ -212,6 +258,10 @@
         cible.appendChild(el("span", { "class": "lr-coche lr-coche-auto", "aria-label": "leçon terminée", title: "Leçon terminée" }, "✓"));
         return;
       }
+      if (lecon && lecon.pro) {
+        cible.appendChild(el("span", { "class": "lr-pro lr-badge-auto", title: "Leçon de l'accès Pro" }, "Pro"));
+        return;
+      }
       var mod = moduleDuChemin(chemin);
       if (mod) {
         var n = nbFaites(etat, mod);
@@ -288,7 +338,7 @@
         var d = new Date(); d.setDate(d.getDate() - i);
         jours += '<div class="lr-jour' + (presents[jourISO(d)] ? " lr-actif" : "") + '"><b></b>' + (i === 0 ? "Auj." : JOURS_SEMAINE[d.getDay()]) + "</div>";
       }
-      var suivante = LECONS.filter(function (l) { return !etat.faites[l.id]; })[0];
+      var suivante = LECONS.filter(function (l) { return !etat.faites[l.id] && !l.pro; })[0];
       var html = "";
       if (!stockageDisponible()) {
         html += '<div class="lr-carte"><p>Votre navigateur bloque l\'enregistrement (navigation privée, ou données du site bloquées) : votre progression ne peut pas être gardée.</p></div>';
@@ -296,7 +346,9 @@
       html += '<div class="lr-carte"><p class="lr-grand">' + k + '</p><p class="lr-etat">' + (k > 1 ? "jours de suite" : "jour de suite") + " avec au moins une leçon terminée</p><div class=\"lr-jours\">" + jours + "</div></div>";
       html += '<div class="lr-carte">' + (suivante
         ? "<p><strong>Reprendre :</strong> <a href=\"" + esc(RACINE + suivante.chemin) + "\">" + suivante.id + " " + esc(suivante.titre) + "</a></p>"
-        : "<p><strong>Bravo :</strong> vous avez terminé toutes les leçons disponibles.</p>") + "</div>";
+        : LECONS.some(function (l) { return l.pro && !etat.faites[l.id]; })
+          ? "<p><strong>Bravo :</strong> vous avez terminé toutes les leçons gratuites. Les leçons Pro ouvriront avec le paiement par mobile money.</p>"
+          : "<p><strong>Bravo :</strong> vous avez terminé toutes les leçons disponibles.</p>") + "</div>";
       MODULES.forEach(function (mod) {
         var liste = leconsDuModule(mod);
         var n = nbFaites(etat, mod);
@@ -304,7 +356,8 @@
         html += '<div class="lr-carte"><p><a href="' + esc(RACINE + mod.chemin) + '"><strong>Module ' + mod.num + " · " + esc(mod.titre) + "</strong></a> : " + n + " / " + liste.length + "</p>" +
           '<div class="lr-barre' + (n === liste.length ? " lr-complet" : "") + '"><i style="width:' + pct + '%"></i></div><ul class="lr-liste">' +
           liste.map(function (l) {
-            return "<li>" + (etat.faites[l.id] ? '<span class="lr-coche" aria-label="terminée">✓</span> ' : "") + '<a href="' + esc(RACINE + l.chemin) + '">' + l.id + " " + esc(l.titre) + "</a></li>";
+            return "<li>" + (etat.faites[l.id] ? '<span class="lr-coche" aria-label="terminée">✓</span> ' : "") + '<a href="' + esc(RACINE + l.chemin) + '">' + l.id + " " + esc(l.titre) + "</a>" +
+              (l.pro && !etat.faites[l.id] ? '<span class="lr-pro" title="Leçon de l\'accès Pro">Pro</span>' : "") + "</li>";
           }).join("") + "</ul></div>";
       });
       html += '<div class="lr-carte"><h2 style="margin-top:0">Continuer sur un autre appareil</h2>' +
@@ -331,7 +384,7 @@
       racineEl.querySelector("#lr-coller").addEventListener("submit", function (e) {
         e.preventDefault();
         var ids = decoder(racineEl.querySelector("#lr-champ").value);
-        if (!ids) { message = "Ce code n'est pas valide. Il ressemble à LR-XXXX-XXXX : vérifiez chaque caractère."; rendre(); return; }
+        if (!ids) { message = "Ce code n'est pas valide. Il ressemble à LR-XXXX-XXXX, parfois avec quelques caractères de plus : vérifiez chaque caractère."; rendre(); return; }
         var s = lire();
         var ajout = 0;
         ids.forEach(function (id) { if (!s.faites[id]) { s.faites[id] = jourISO(new Date()); ajout += 1; } });
@@ -377,6 +430,8 @@
   function demarrer() {
     var m = location.pathname.match(/\/(\d\.\d)-[^\/]*\.html$/);
     var lecon = m ? leconDuChemin(cheminRelatif(location.href)) : null;
+    // Une page d'aperçu d'une leçon Pro ne se termine pas : pas de bloc de fin.
+    if (lecon && document.getElementById("lr-apercu-pro")) lecon = null;
     if (lecon) {
       blocFinDeLecon(lecon);
       // Premier « Run Code » de la page : mesure le passage de la lecture à la pratique.

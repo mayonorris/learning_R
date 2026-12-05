@@ -1,0 +1,33 @@
+---
+title: "4.4 Le rôle de chaque variable"
+subtitle: "Module 4 · Manipulation avancée · 10 minutes · Accès Pro"
+format:
+  html:
+    theme: [cosmo, ../../assets/theme.scss]
+    include-after-body: ../../assets/progression.html
+---
+
+::: {.callout-note title="Objectif"}
+Donner un rôle à chaque colonne, repérer avec de petites fonctions celles qui
+ne servent pas l'analyse, puis préparer une table d'analyse sans rien effacer.
+:::
+
+## Au programme
+
+- distinguer identifiants, colonnes techniques, variables de description et variables d'intérêt ;
+- repérer avec de petites fonctions les identifiants, les colonnes constantes, presque vides ou à trop de modalités ;
+- préparer une table d'analyse sans rien effacer.
+
+La leçon compte 2 exercices corrigés automatiquement, sur l'export Kobo
+du module.
+
+::::: {#lr-apercu-pro}
+::: {.callout-tip title="Leçon de l'accès Pro"}
+Cette leçon fait partie de l'accès Pro, qui ouvrira avec le paiement par
+mobile money. En attendant, la leçon
+[4.1 Penser en pipeline](4.1-penser-en-pipeline.qmd) est gratuite et présente
+tout le module.
+
+[Être prévenu de l'ouverture](../../communaute.qmd#whatsapp){.btn .btn-primary}
+:::
+:::::

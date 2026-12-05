@@ -1,0 +1,35 @@
+---
+title: "4.8 Mini-projet : de l'export Kobo au fichier propre"
+subtitle: "Module 4 · Manipulation avancée · 20 minutes · Accès Pro"
+format:
+  html:
+    theme: [cosmo, ../../assets/theme.scss]
+    include-after-body: ../../assets/progression.html
+---
+
+::: {.callout-note title="Objectif"}
+Terminer le script modèle : retirer les doublons, en faire une fonction
+réutilisable, produire le dictionnaire des variables et enregistrer le fichier
+propre.
+:::
+
+## Au programme
+
+- retirer les fiches envoyées deux fois ;
+- réunir tout le script dans une fonction `preparer_enquete()` ;
+- calculer un premier indicateur par pays, avec son effectif ;
+- produire le dictionnaire des variables et enregistrer le fichier propre.
+
+La leçon compte 4 exercices corrigés automatiquement, sur l'export Kobo
+du module.
+
+::::: {#lr-apercu-pro}
+::: {.callout-tip title="Leçon de l'accès Pro"}
+Cette leçon fait partie de l'accès Pro, qui ouvrira avec le paiement par
+mobile money. En attendant, la leçon
+[4.1 Penser en pipeline](4.1-penser-en-pipeline.qmd) est gratuite et présente
+tout le module.
+
+[Être prévenu de l'ouverture](../../communaute.qmd#whatsapp){.btn .btn-primary}
+:::
+:::::

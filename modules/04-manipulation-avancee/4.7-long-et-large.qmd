@@ -1,0 +1,34 @@
+---
+title: "4.7 Format long, format large"
+subtitle: "Module 4 · Manipulation avancée · 10 minutes · Accès Pro"
+format:
+  html:
+    theme: [cosmo, ../../assets/theme.scss]
+    include-after-body: ../../assets/progression.html
+---
+
+::: {.callout-note title="Objectif"}
+Reconnaître le format long et le format large, choisir le bon selon l'usage,
+et passer de l'un à l'autre, en particulier pour les questions à choix
+multiples de Kobo.
+:::
+
+## Au programme
+
+- choisir entre format long et format large, selon l'usage ;
+- transformer les questions à choix multiples de Kobo en parts de ménages ;
+- passer d'un format à l'autre avec tidyr, puis sans package avec `stack()`, `xtabs()` et `tapply()`.
+
+La leçon compte 2 exercices corrigés automatiquement, sur l'export Kobo
+du module.
+
+::::: {#lr-apercu-pro}
+::: {.callout-tip title="Leçon de l'accès Pro"}
+Cette leçon fait partie de l'accès Pro, qui ouvrira avec le paiement par
+mobile money. En attendant, la leçon
+[4.1 Penser en pipeline](4.1-penser-en-pipeline.qmd) est gratuite et présente
+tout le module.
+
+[Être prévenu de l'ouverture](../../communaute.qmd#whatsapp){.btn .btn-primary}
+:::
+:::::

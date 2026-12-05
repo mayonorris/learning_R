@@ -1,0 +1,74 @@
+---
+title: "Module 4 · Manipulation avancée"
+subtitle: "8 leçons · environ 90 minutes · Freemium : la leçon 4.1 est gratuite"
+format:
+  html:
+    theme: [cosmo, ../../assets/theme.scss]
+    include-after-body: ../../assets/progression.html
+---
+
+Une préparation de données suit presque toujours les mêmes étapes, quelle que
+soit l'enquête. Ce module les rassemble dans un **script modèle** : vous
+l'écrivez une fois, puis vous le réutilisez sur chaque nouvel export en
+changeant une ligne.
+
+Le fil conducteur est l'export brut d'une enquête auprès de 122 ménages du
+Togo et du Bénin, tel qu'il sort de KoboToolbox. Les données sont
+**inventées** pour le cours, mais leurs défauts sont ceux des vrais exports :
+noms à rallonge, colonnes techniques, montants saisis en texte, codes 999,
+modalités incohérentes, fiches envoyées deux fois.
+
+## Ce que vous saurez faire
+
+- Écrire une préparation de données en chaîne lisible, avec le pipe `|>`
+- Lire un export Kobo, le passer en revue et normaliser ses noms
+- Corriger les types : montants, codes, modalités, échelles, dates
+- Repérer les colonnes inutiles et comprendre les valeurs manquantes
+- Créer des indicateurs : ratios, classes, saisons
+- Passer du format large au format long
+- Réunir le tout dans une fonction, produire le dictionnaire des variables et
+  enregistrer le fichier propre
+
+## Prérequis
+
+[Module 3 · Manipulation de données](../03-manipulation/index.qmd), en
+particulier dplyr (leçons 3.4 et 3.5).
+
+## Leçons
+
+| Leçon | Durée | Accès |
+| --- | --- | --- |
+| [4.1 Penser en pipeline](4.1-penser-en-pipeline.qmd) | 10 min | Gratuit |
+| [4.2 Passer en revue un export brut](4.2-passer-en-revue.qmd) | 10 min | Pro |
+| [4.3 Corriger les types](4.3-corriger-les-types.qmd) | 10 min | Pro |
+| [4.4 Le rôle de chaque variable](4.4-role-des-variables.qmd) | 10 min | Pro |
+| [4.5 Valeurs manquantes](4.5-valeurs-manquantes.qmd) | 10 min | Pro |
+| [4.6 Créer des variables](4.6-creer-des-variables.qmd) | 10 min | Pro |
+| [4.7 Format long, format large](4.7-long-et-large.qmd) | 10 min | Pro |
+| [4.8 Mini-projet : de l'export Kobo au fichier propre](4.8-mini-projet.qmd) | 20 min | Pro |
+
+::: {.callout-tip title="L'accès Pro"}
+Les leçons 4.2 à 4.8 ouvriront avec le paiement par mobile money. Pour être
+prévenu, rejoignez le [groupe WhatsApp](../../communaute.qmd#whatsapp).
+:::
+
+## Les données du module
+
+[enquete_menages.csv](../../data/enquete_menages.csv) : 122 fiches et 32
+colonnes, exportées d'un questionnaire KoboToolbox fictif. La leçon 4.1
+utilise aussi les fichiers du module 3,
+[prix_marches.csv](../../data/prix_marches.csv) et
+[marches.csv](../../data/marches.csv).
+
+::: {.callout-note title="Données mobiles"}
+Le module utilise dplyr, que votre navigateur garde en mémoire une semaine
+après le module 3. Le package tidyr, présenté dans la leçon 4.7, n'est pas
+chargé dans le navigateur : il ajouterait environ 16 Mo.
+:::
+
+::: {.callout-note appearance="minimal"}
+La démarche du module s'inspire du chapitre « Data Wrangling » de Graham J.
+Williams, *The Essentials of Data Science: Knowledge Discovery Using R*
+(CRC Press, 2017), adaptée aux enquêtes de terrain. Les leçons sont écrites
+par Mayo T. Norris Kadanga.
+:::

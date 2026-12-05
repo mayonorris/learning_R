@@ -1,0 +1,35 @@
+---
+title: "4.5 Valeurs manquantes"
+subtitle: "Module 4 · Manipulation avancée · 10 minutes · Accès Pro"
+format:
+  html:
+    theme: [cosmo, ../../assets/theme.scss]
+    include-after-body: ../../assets/progression.html
+---
+
+::: {.callout-note title="Objectif"}
+Compter les valeurs manquantes, comprendre d'où elles viennent, puis choisir
+entre les garder, retirer des lignes ou les remplacer, en connaissance de
+cause.
+:::
+
+## Au programme
+
+- compter les valeurs manquantes de chaque colonne ;
+- distinguer « question non posée », « ne sait pas » et « oubli » ;
+- repérer un problème de collecte derrière les manquants ;
+- retirer des lignes ou imputer, avec prudence et en gardant une trace.
+
+La leçon compte 2 exercices corrigés automatiquement, sur l'export Kobo
+du module.
+
+::::: {#lr-apercu-pro}
+::: {.callout-tip title="Leçon de l'accès Pro"}
+Cette leçon fait partie de l'accès Pro, qui ouvrira avec le paiement par
+mobile money. En attendant, la leçon
+[4.1 Penser en pipeline](4.1-penser-en-pipeline.qmd) est gratuite et présente
+tout le module.
+
+[Être prévenu de l'ouverture](../../communaute.qmd#whatsapp){.btn .btn-primary}
+:::
+:::::

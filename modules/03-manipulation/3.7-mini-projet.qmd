@@ -185,7 +185,7 @@ Une valeur manquante peut fausser une moyenne par groupe, même avec
 write.csv(par_pays, "resultats/prix_mais_par_pays.csv", row.names = FALSE)
 ```
 
-Le fichier s'ouvre ensuite dans Excel pour le rapport. Le module 4 montrera
+Le fichier s'ouvre ensuite dans Excel pour le rapport. Le module 5 montrera
 comment en faire un graphique.
 
 ## Pour aller plus loin
@@ -208,5 +208,6 @@ prix |>
 ## Bilan du module 3
 
 Vous savez maintenant importer un fichier, le nettoyer et le transformer avec
-dplyr, puis exporter vos résultats. Le module 4 apprend à les représenter en
-graphiques avec ggplot2.
+dplyr, puis exporter vos résultats. Le
+[module 4](../04-manipulation-avancee/index.qmd) réunit ces étapes dans un
+script modèle, appliqué à l'export brut d'une enquête KoboToolbox.

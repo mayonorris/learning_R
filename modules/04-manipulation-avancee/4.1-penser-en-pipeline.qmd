@@ -1,0 +1,248 @@
+---
+title: "4.1 Penser en pipeline"
+subtitle: "Module 4 · Manipulation avancée · 10 minutes · Leçon gratuite"
+format:
+  live-html:
+    theme: [cosmo, ../../assets/theme.scss]
+    include-after-body: ../../assets/progression.html
+engine: knitr
+webr:
+  packages:
+    - dplyr
+  resources:
+    - ../../data/prix_marches.csv
+    - ../../data/marches.csv
+---
+
+{{< include ../../_extensions/r-wasm/live/_knitr.qmd >}}
+
+::: {.callout-note title="Objectif"}
+Écrire une préparation de données comme une suite d'étapes lisibles, puis
+découvrir l'idée du script modèle, qui guide tout le module.
+:::
+
+::: {.callout-note title="Données mobiles" appearance="minimal"}
+Cette leçon utilise dplyr. Si vous avez suivi le module 3 cette semaine, il est
+déjà en mémoire ; sinon, il ajoute environ 5 Mo la première fois.
+:::
+
+## Une phrase plutôt qu'un emboîtement
+
+Vous avez découvert le pipe `|>` dans la leçon 3.4. Voici deux écritures du
+même calcul, le prix moyen du niébé sur chaque marché :
+
+```{r}
+#| message: false
+library(dplyr)
+prix <- read.csv("data/prix_marches.csv")
+
+# Emboîté : on lit de l'intérieur vers l'extérieur
+arrange(summarise(group_by(filter(prix, produit == "Niébé"), marche),
+                  moyenne = mean(prix_fcfa_kg, na.rm = TRUE)), moyenne)
+```
+
+```{r}
+# En chaîne : on lit de haut en bas
+prix |>
+  filter(produit == "Niébé") |>
+  group_by(marche) |>
+  summarise(moyenne = mean(prix_fcfa_kg, na.rm = TRUE)) |>
+  arrange(moyenne)
+```
+
+Le résultat est identique. La seconde écriture se lit comme une phrase :
+« prends les prix, puis garde le niébé, puis regroupe par marché, puis calcule
+la moyenne, puis trie ». Chaque ligne fait une seule chose, si bien qu'une
+erreur se repère vite.
+
+## Ce que fait vraiment le pipe
+
+`x |> f(y)` est une autre façon d'écrire `f(x, y)` : le pipe place ce qui est
+à sa gauche comme premier argument de la fonction de droite. Il marche donc
+avec n'importe quelle fonction, et pas seulement avec dplyr.
+
+```{r}
+prix$prix_fcfa_kg |> mean(na.rm = TRUE) |> round(1)
+```
+
+Deux règles évitent la plupart des erreurs :
+
+- la fonction de droite garde ses parenthèses, `|> mean()` et non `|> mean` ;
+- on revient à la ligne après `|>`, jamais avant, sinon R croit que la phrase
+  est finie.
+
+## Construire une chaîne pas à pas
+
+Une chaîne ne s'écrit pas d'un seul coup. On ajoute une étape, on lance, on
+regarde le résultat, puis on ajoute la suivante. Lancez ce code, puis ajoutez
+une dernière étape `arrange(desc(moyenne))`, sans oublier le `|>` au bout de
+la ligne précédente.
+
+```{webr}
+prix <- read.csv("data/prix_marches.csv")
+prix |>
+  filter(produit == "Gari") |>
+  group_by(marche) |>
+  summarise(moyenne = mean(prix_fcfa_kg, na.rm = TRUE))
+```
+
+Pour garder le résultat, on l'affecte au début de la chaîne :
+`gari <- prix |> filter(...) |> ...`. Le nom à gauche annonce ce que la
+phrase produit.
+
+## Exercice 1
+
+Classez les marchés du plus cher au moins cher pour le niébé : complétez la
+dernière étape de la chaîne.
+
+```{webr}
+#| setup: true
+#| exercise: ex_chaine
+prix <- read.csv("data/prix_marches.csv")
+```
+
+```{webr}
+#| exercise: ex_chaine
+prix |>
+  filter(produit == "Niébé") |>
+  group_by(marche) |>
+  summarise(moyenne = mean(prix_fcfa_kg, na.rm = TRUE)) |>
+  ______
+```
+
+```{webr}
+#| exercise: ex_chaine
+#| check: true
+p <- read.csv("data/prix_marches.csv")
+p <- p[p$produit == "Niébé", ]
+attendu <- sort(tapply(p$prix_fcfa_kg, p$marche, mean, na.rm = TRUE), decreasing = TRUE)
+r <- as.data.frame(.result)
+if (is.data.frame(.result) && nrow(r) == 4 && all(c("marche", "moyenne") %in% names(r)) &&
+    all(r$marche == names(attendu)) && isTRUE(all.equal(as.numeric(r$moyenne), as.numeric(attendu)))) {
+  list(correct = TRUE, message = paste0("Bravo : ", r$marche[1], " est le marché le plus cher pour le niébé, ",
+                                        r$marche[4], " le moins cher."))
+} else if (is.data.frame(.result) && nrow(r) == 4 && "moyenne" %in% names(r) &&
+           isTRUE(all.equal(sort(as.numeric(r$moyenne)), as.numeric(r$moyenne)))) {
+  list(correct = FALSE, message = "Le tableau est trié du moins cher au plus cher. Entourez la colonne de desc() pour inverser l'ordre.")
+} else {
+  list(correct = FALSE, message = "Pas encore. La dernière étape trie le tableau : arrange(), avec desc() pour commencer par le plus cher.")
+}
+```
+
+::: {.hint exercise="ex_chaine"}
+Remplacez `______` par `arrange(desc(moyenne))`.
+:::
+
+::: {.solution exercise="ex_chaine"}
+```r
+prix |>
+  filter(produit == "Niébé") |>
+  group_by(marche) |>
+  summarise(moyenne = mean(prix_fcfa_kg, na.rm = TRUE)) |>
+  arrange(desc(moyenne))
+```
+:::
+
+## Le script modèle
+
+Une préparation de données suit presque toujours les mêmes étapes, quelle que
+soit l'enquête. D'où l'idée d'un **script modèle** : on l'écrit une fois, et
+pour un nouveau fichier, on ne change que la première ligne. Deux habitudes le
+rendent possible :
+
+- le chemin du fichier est rangé dans une variable, tout en haut du script ;
+- le tableau porte un nom générique, `ds` (pour *dataset*), et la suite du
+  script ne parle que de `ds`.
+
+```{r}
+# 1. Lire : la seule ligne à changer d'un projet à l'autre
+fichier <- "data/prix_marches.csv"
+ds <- read.csv(fichier)
+
+# 2. Passer en revue
+dim(ds)
+names(ds)
+```
+
+::: {.callout-warning title="Un nom générique, un risque"}
+Si vous préparez deux fichiers dans la même session, le second remplace le
+premier dans `ds`. Une fois la préparation finie, enregistrez le résultat sous
+un nom parlant : la leçon 4.8 montre comment.
+:::
+
+Le module 4 construit ce script étape par étape :
+
+| Étape | Leçon |
+| --- | --- |
+| Lire, passer en revue, normaliser les noms | 4.2 |
+| Corriger les types : texte, nombres, codes, facteurs | 4.3 |
+| Donner un rôle à chaque variable, écarter l'inutile | 4.4 |
+| Traiter les valeurs manquantes | 4.5 |
+| Créer de nouvelles variables | 4.6 |
+| Passer du format large au format long | 4.7 |
+| Enregistrer le fichier propre et son dictionnaire | 4.8 |
+
+## Exercice 2
+
+Réutilisez le modèle sur le fichier des marchés, `data/marches.csv` : changez
+seulement la première ligne, puis lancez.
+
+```{webr}
+#| exercise: ex_modele
+fichier <- ______
+ds <- read.csv(fichier)
+names(ds)
+```
+
+```{webr}
+#| exercise: ex_modele
+#| check: true
+if (is.character(.result) && identical(.result, c("marche", "ville", "pays", "region"))) {
+  list(correct = TRUE, message = "Bravo : une seule ligne changée, et le reste du script fonctionne sur le nouveau fichier.")
+} else if (is.character(.result) && "prix_fcfa_kg" %in% .result) {
+  list(correct = FALSE, message = "Ce sont les colonnes du fichier des prix. Indiquez le chemin \"data/marches.csv\".")
+} else {
+  list(correct = FALSE, message = "Pas encore. Le chemin s'écrit entre guillemets : \"data/marches.csv\".")
+}
+```
+
+::: {.hint exercise="ex_modele"}
+Remplacez `______` par `"data/marches.csv"`, entre guillemets.
+:::
+
+::: {.solution exercise="ex_modele"}
+```r
+fichier <- "data/marches.csv"
+ds <- read.csv(fichier)
+names(ds)
+```
+:::
+
+## Ce qui vous attend : un vrai export Kobo
+
+Le fil conducteur des leçons suivantes est l'export brut d'une enquête auprès
+de 122 ménages du Togo et du Bénin, tel qu'il sort de KoboToolbox. Les données
+sont **inventées** pour le cours, mais leurs défauts sont ceux des vrais
+exports.
+
+```{r}
+ds <- read.csv("data/enquete_menages.csv")
+dim(ds)
+names(ds)
+```
+
+Des noms à rallonge que R a modifiés, des colonnes techniques ajoutées par
+Kobo, et, à l'intérieur, des revenus saisis en texte, des codes 999, des
+modalités écrites de cinq façons et deux ménages envoyés deux fois. Les leçons
+4.2 à 4.8 transforment cet export en fichier propre, avec un script que vous
+réutiliserez sur vos propres enquêtes.
+
+[Télécharger enquete_menages.csv](../../data/enquete_menages.csv)
+
+## À retenir
+
+- `x |> f(y)` équivaut à `f(x, y)` : le pipe marche avec toutes les fonctions.
+- Une ligne, une étape. On construit la chaîne pas à pas, en lançant à chaque
+  ajout.
+- Un script modèle range le chemin du fichier en tête et travaille sur un
+  tableau générique, `ds`.
