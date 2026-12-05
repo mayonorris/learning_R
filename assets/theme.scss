@@ -17,3 +17,8 @@ $code-block-bg: #F4F1EC;
 .callout-tip .callout-title-container {
   color: #9C4313;
 }
+
+// Logo de la barre de navigation : 32 px au lieu de 24 par défaut.
+.navbar-brand-logo .navbar-logo {
+  max-height: 32px;
+}

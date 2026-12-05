@@ -194,7 +194,8 @@
     var etat = lire();
     Array.prototype.forEach.call(document.querySelectorAll(".lr-coche-auto, .lr-badge-auto"), function (n) { n.remove(); });
     Array.prototype.forEach.call(document.querySelectorAll("a[href]"), function (a) {
-      if (a.closest(".lr-fin, #lr-progression, .navbar")) return;
+      // Ni dans la barre de navigation, ni sur les boutons (« Commencer la première leçon »).
+      if (a.closest(".lr-fin, #lr-progression, .navbar") || a.classList.contains("btn")) return;
       var chemin = cheminRelatif(a.href);
       if (chemin === null) return;
       var cible = a.querySelector(".menu-text, .sidebar-item-text") || a;
