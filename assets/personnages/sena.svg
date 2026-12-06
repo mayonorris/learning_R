@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 440" role="img">
+  <title>Sena, responsable de l'Observatoire du Golfe, avatar illustré</title>
+  <defs>
+    <!-- Motif original : losanges et points, aux couleurs du site -->
+    <pattern id="pagne" width="36" height="36" patternUnits="userSpaceOnUse">
+      <rect width="36" height="36" fill="#C2571A"/>
+      <path d="M18 4L32 18L18 32L4 18Z" fill="none" stroke="#FBEADF" stroke-width="3"/>
+      <circle cx="18" cy="18" r="4" fill="#276DC3"/>
+      <circle cx="0" cy="0" r="3" fill="#FBEADF"/><circle cx="36" cy="0" r="3" fill="#FBEADF"/>
+      <circle cx="0" cy="36" r="3" fill="#FBEADF"/><circle cx="36" cy="36" r="3" fill="#FBEADF"/>
+    </pattern>
+  </defs>
+  <!-- Chignon de tresses -->
+  <circle cx="200" cy="66" r="38" fill="#1B1410"/>
+  <path d="M172 50Q200 36 228 50M168 68Q200 54 232 68M174 86Q200 74 226 86" stroke="#3A2A20" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <!-- Blouse à motif, encolure ronde -->
+  <path d="M40 440C44 352 96 316 156 304L244 304C304 316 356 352 360 440Z" fill="url(#pagne)"/>
+  <path d="M156 304Q200 344 244 304" fill="#7B4B2C"/>
+  <!-- Cou -->
+  <path d="M172 250L172 312Q200 330 228 312L228 250Z" fill="#69401F"/>
+  <!-- Cordon et badge de l'Observatoire -->
+  <path d="M168 310L188 380M232 310L212 380" stroke="#276DC3" stroke-width="5" stroke-linecap="round"/>
+  <rect x="176" y="374" width="48" height="40" rx="6" fill="#FFFFFF" stroke="#D9E0EB" stroke-width="2"/>
+  <rect x="176" y="374" width="48" height="12" rx="6" fill="#276DC3"/>
+  <text x="200" y="406" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#14233A">OG</text>
+  <!-- Oreilles, boucles d'oreilles et visage -->
+  <ellipse cx="133" cy="186" rx="10" ry="17" fill="#7B4B2C"/>
+  <ellipse cx="267" cy="186" rx="10" ry="17" fill="#7B4B2C"/>
+  <circle cx="133" cy="210" r="6" fill="#E8B04A"/>
+  <circle cx="267" cy="210" r="6" fill="#E8B04A"/>
+  <path d="M134 172C134 116 164 96 200 96C236 96 266 116 266 172C266 226 238 266 200 268C162 266 134 226 134 172Z" fill="#7B4B2C"/>
+  <!-- Tresses tirées vers le chignon -->
+  <path d="M134 160C130 108 162 90 200 90C238 90 270 108 266 160C258 132 236 116 200 116C164 116 142 132 134 160Z" fill="#1B1410"/>
+  <path d="M150 128Q168 104 188 96M170 118Q184 102 196 94M230 118Q216 102 204 94M250 128Q232 104 212 96" stroke="#3A2A20" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <!-- Sourcils et yeux en amande -->
+  <path d="M158 160Q172 150 188 156M212 156Q228 150 242 160" stroke="#1B1410" stroke-width="5" stroke-linecap="round" fill="none"/>
+  <g class="yeux">
+    <path d="M160 182Q173 172 186 182Q173 190 160 182Z" fill="#F4EEE8"/>
+    <path d="M214 182Q227 172 240 182Q227 190 214 182Z" fill="#F4EEE8"/>
+    <circle cx="173" cy="181" r="5" fill="#1B1410"/>
+    <circle cx="227" cy="181" r="5" fill="#1B1410"/>
+    <path d="M158 180Q173 169 188 180M212 180Q227 169 242 180" stroke="#1B1410" stroke-width="3" fill="none" stroke-linecap="round"/>
+  </g>
+  <!-- Nez et sourire -->
+  <path d="M196 194Q192 212 186 218Q200 226 214 218Q208 212 204 194Z" fill="#63391F"/>
+  <path class="bouche" d="M182 236Q200 252 218 236Q200 244 182 236Z" fill="#5C2A20"/>
+  <path d="M184 237Q200 248 216 237" stroke="#4A1F16" stroke-width="2" fill="none"/>
+</svg>

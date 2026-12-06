@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 440" role="img">
+  <title>Mayo, avatar illustré</title>
+  <!-- Veste bordeaux et chemise bleu clair -->
+  <path d="M34 440C38 350 92 312 154 300L246 300C308 312 362 350 366 440Z" fill="#5B2633"/>
+  <path d="M166 298L234 298L200 388Z" fill="#CFE0F5"/>
+  <path d="M154 300L200 396L184 440L146 440L124 370L148 350L136 324Z" fill="#4A1D29"/>
+  <path d="M246 300L200 396L216 440L254 440L276 370L252 350L264 324Z" fill="#4A1D29"/>
+  <path d="M166 296L200 336L183 358L156 314Z" fill="#E4EEFB"/>
+  <path d="M234 296L200 336L217 358L244 314Z" fill="#E4EEFB"/>
+  <circle cx="200" cy="414" r="5" fill="#E4EEFB"/>
+  <!-- Cou -->
+  <path d="M168 250L168 306Q200 326 232 306L232 250Z" fill="#5E3A22"/>
+  <!-- Oreilles et visage -->
+  <ellipse cx="129" cy="186" rx="11" ry="19" fill="#6E4428"/>
+  <ellipse cx="271" cy="186" rx="11" ry="19" fill="#6E4428"/>
+  <path d="M130 168C130 110 160 88 200 88C240 88 270 110 270 168C270 226 244 270 200 272C156 270 130 226 130 168Z" fill="#6E4428"/>
+  <!-- Cheveux courts -->
+  <path d="M131 152C128 100 160 80 200 80C240 80 272 100 269 152C262 128 244 110 200 108C156 110 138 128 131 152Z" fill="#1E1612"/>
+  <!-- Barbe courte et bouc -->
+  <path d="M138 204C143 244 168 266 200 268C232 266 257 244 262 204C256 232 236 254 200 257C164 254 144 232 138 204Z" fill="#1E1612" opacity=".45"/>
+  <path d="M188 252Q200 257 212 252Q211 266 200 269Q189 266 188 252Z" fill="#1E1612" opacity=".8"/>
+  <!-- Sourcils, yeux -->
+  <path d="M156 156Q171 149 187 155M213 155Q229 149 244 156" stroke="#1E1612" stroke-width="6" stroke-linecap="round" fill="none"/>
+  <g class="yeux">
+    <ellipse cx="172" cy="180" rx="11" ry="7" fill="#F4EEE8"/>
+    <ellipse cx="228" cy="180" rx="11" ry="7" fill="#F4EEE8"/>
+    <circle cx="173" cy="180" r="5.5" fill="#1E1612"/>
+    <circle cx="229" cy="180" r="5.5" fill="#1E1612"/>
+  </g>
+  <!-- Lunettes rectangulaires -->
+  <g stroke="#1B1715" stroke-width="4" fill="#FFFFFF" fill-opacity=".1">
+    <rect x="145" y="163" width="54" height="35" rx="8"/>
+    <rect x="201" y="163" width="54" height="35" rx="8"/>
+  </g>
+  <path d="M197 175Q200 170 203 175M145 174L131 177M255 174L269 177" stroke="#1B1715" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <!-- Nez, moustache, sourire -->
+  <path d="M195 196Q191 214 185 221Q200 229 215 221Q209 214 205 196Z" fill="#5A371F"/>
+  <path d="M180 233Q200 226 220 233Q212 237 200 235Q188 237 180 233Z" fill="#1E1612" opacity=".8"/>
+  <path class="bouche" d="M185 245Q200 255 215 245" stroke="#2E1A10" stroke-width="4" stroke-linecap="round" fill="none"/>
+</svg>
