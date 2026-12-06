@@ -1,0 +1,33 @@
+---
+title: "6.7 Graphiques interactifs"
+subtitle: "Module 6 · Visualisation · 10 minutes · Accès Pro"
+format:
+  html:
+    theme: [cosmo, ../../assets/theme.scss]
+    include-after-body: ../../assets/progression.html
+---
+
+::: {.callout-note title="Objectif"}
+Ajouter le survol, le zoom et le filtre à un graphique pour une page web, et
+savoir quand un graphique fixe suffit.
+:::
+
+## Au programme
+
+- `plotly::ggplotly()` pour rendre interactif un graphique ggplot2
+- ggiraph, une solution plus légère
+- les cas où un graphique fixe vaut mieux, comme un rapport imprimé ou un PDF
+
+Les graphiques interactifs de la leçon seront calculés à la publication du
+site, car plotly ajouterait plus de 45 Mo dans votre navigateur. Vous pourrez
+les manipuler dans la page, puis pratiquer le code dans RStudio.
+
+::::: {#lr-apercu-pro}
+::: {.callout-tip title="Leçon de l'accès Pro, en préparation"}
+Cette leçon de l'accès Pro est en cours de rédaction. En attendant, la leçon
+[6.1 Premier graphique avec ggplot2](6.1-premier-graphique.qmd) est gratuite
+et présente tout le module.
+
+[Être prévenu de l'ouverture](../../communaute.qmd#whatsapp){.btn .btn-primary}
+:::
+:::::

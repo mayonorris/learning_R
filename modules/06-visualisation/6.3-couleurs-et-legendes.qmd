@@ -1,0 +1,34 @@
+---
+title: "6.3 Couleurs, groupes et légendes"
+subtitle: "Module 6 · Visualisation · 10 minutes · Accès Pro"
+format:
+  html:
+    theme: [cosmo, ../../assets/theme.scss]
+    include-after-body: ../../assets/progression.html
+---
+
+::: {.callout-note title="Objectif"}
+Distinguer des groupes par la couleur, avec une palette lisible par tous, y
+compris par les personnes daltoniennes.
+:::
+
+## Au programme
+
+- `aes(colour = ...)` et `aes(fill = ...)` pour donner une couleur à chaque
+  groupe
+- les palettes viridis, et `scale_colour_manual()` pour les couleurs de votre
+  organisation
+- placer, renommer ou retirer la légende
+
+La leçon comptera des exercices corrigés automatiquement, sur les prix des
+quatre marchés.
+
+::::: {#lr-apercu-pro}
+::: {.callout-tip title="Leçon de l'accès Pro, en préparation"}
+Cette leçon de l'accès Pro est en cours de rédaction. En attendant, la leçon
+[6.1 Premier graphique avec ggplot2](6.1-premier-graphique.qmd) est gratuite
+et présente tout le module.
+
+[Être prévenu de l'ouverture](../../communaute.qmd#whatsapp){.btn .btn-primary}
+:::
+:::::

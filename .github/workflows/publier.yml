@@ -27,8 +27,9 @@ jobs:
         with:
           use-public-rspm: true
 
-      - name: Installer knitr, rmarkdown, dplyr et stringr
-        run: Rscript -e 'install.packages(c("knitr", "rmarkdown", "dplyr", "stringr"))'
+      # ggplot2 : la leçon 6.1 trace ses graphiques au rendu.
+      - name: Installer knitr, rmarkdown, dplyr, stringr et ggplot2
+        run: Rscript -e 'install.packages(c("knitr", "rmarkdown", "dplyr", "stringr", "ggplot2"))'
 
       # Installée hors du projet : dans le projet, `quarto add` lirait la leçon,
       # qui inclut un fichier de l'extension pas encore présent.

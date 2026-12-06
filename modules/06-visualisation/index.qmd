@@ -1,0 +1,70 @@
+---
+title: "Module 6 · Visualisation"
+subtitle: "8 leçons · environ 90 minutes · Freemium : la leçon 6.1 est gratuite"
+format:
+  html:
+    theme: [cosmo, ../../assets/theme.scss]
+    include-after-body: ../../assets/progression.html
+---
+
+Un graphique bien construit se lit en quelques secondes, et c'est souvent lui
+que l'on retient d'un rapport. Ce module apprend à les construire avec
+**ggplot2**, du premier graphique au graphique prêt pour un rapport ou pour
+une page web.
+
+Le fil conducteur reste le relevé des prix de quatre produits sur quatre
+marchés du Togo et du Bénin, de janvier à juin 2026, déjà utilisé au module 3.
+Ces prix sont des **données d'exemple, inventées** pour le cours.
+
+## Ce que vous saurez faire
+
+- Construire un graphique ggplot2 à partir d'un tableau, couche par couche
+- Choisir le graphique qui répond à votre question, et éviter les pièges
+  courants
+- Comparer des groupes avec des couleurs ou des petits multiples
+- Écrire les titres, les axes et les nombres à la française
+- Exporter un graphique pour Word ou PowerPoint
+- Rendre un graphique interactif pour une page web, avec plotly
+
+## Prérequis
+
+[Module 3 · Manipulation de données](../03-manipulation/index.qmd). La leçon
+6.1 ne demande que les data frames du
+[module 2](../02-structures/index.qmd).
+
+## Leçons
+
+| Leçon | Durée | Accès |
+| --- | --- | --- |
+| [6.1 Premier graphique avec ggplot2](6.1-premier-graphique.qmd) | 10 min | Gratuit |
+| [6.2 Choisir le bon graphique](6.2-choisir-le-graphique.qmd) | 10 min | Pro, en préparation |
+| [6.3 Couleurs, groupes et légendes](6.3-couleurs-et-legendes.qmd) | 10 min | Pro, en préparation |
+| [6.4 Petits multiples](6.4-petits-multiples.qmd) | 10 min | Pro, en préparation |
+| [6.5 Titres, axes et nombres à la française](6.5-titres-et-nombres.qmd) | 10 min | Pro, en préparation |
+| [6.6 Un graphique prêt pour le rapport](6.6-graphique-de-rapport.qmd) | 10 min | Pro, en préparation |
+| [6.7 Graphiques interactifs](6.7-graphiques-interactifs.qmd) | 10 min | Pro, en préparation |
+| [6.8 Mini-projet : le bulletin des prix](6.8-mini-projet.qmd) | 20 min | Pro, en préparation |
+
+::: {.callout-tip title="L'accès Pro"}
+Les leçons 6.2 à 6.8 sont en préparation. Elles feront partie de l'accès Pro,
+qui ouvrira avec le paiement par mobile money. Pour être prévenu, rejoignez le
+[groupe WhatsApp](../../communaute.qmd#whatsapp).
+:::
+
+## Les données du module
+
+- [prix_marches.csv](../../data/prix_marches.csv) : 96 relevés de prix, en
+  FCFA par kilogramme
+- [marches.csv](../../data/marches.csv) : la ville, le pays et la région de
+  chaque marché
+
+::: {.callout-note title="Données mobiles"}
+Le module utilise le package ggplot2. La première fois, votre navigateur le
+télécharge, soit environ 16 Mo de plus, puis il le garde en mémoire pendant
+une semaine. Les graphiques interactifs de la leçon 6.7 seront calculés à la
+publication du site, car plotly ajouterait plus de 45 Mo dans le navigateur.
+:::
+
+::: {.callout-note appearance="minimal"}
+Les leçons du module sont écrites par Mayo T. Norris Kadanga.
+:::

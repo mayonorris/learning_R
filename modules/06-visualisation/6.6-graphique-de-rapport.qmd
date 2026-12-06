@@ -1,0 +1,33 @@
+---
+title: "6.6 Un graphique prêt pour le rapport"
+subtitle: "Module 6 · Visualisation · 10 minutes · Accès Pro"
+format:
+  html:
+    theme: [cosmo, ../../assets/theme.scss]
+    include-after-body: ../../assets/progression.html
+---
+
+::: {.callout-note title="Objectif"}
+Produire un graphique sobre et annoté, puis l'exporter à la bonne taille pour
+Word ou PowerPoint.
+:::
+
+## Au programme
+
+- les thèmes, et les réglages fins avec `theme()`
+- `annotate()` pour signaler une valeur au lecteur
+- `ggsave()` : taille, résolution et format du fichier
+
+La leçon comptera des exercices corrigés automatiquement. L'export se
+pratiquera dans RStudio, car le navigateur ne peut pas enregistrer de fichier
+sur votre appareil.
+
+::::: {#lr-apercu-pro}
+::: {.callout-tip title="Leçon de l'accès Pro, en préparation"}
+Cette leçon de l'accès Pro est en cours de rédaction. En attendant, la leçon
+[6.1 Premier graphique avec ggplot2](6.1-premier-graphique.qmd) est gratuite
+et présente tout le module.
+
+[Être prévenu de l'ouverture](../../communaute.qmd#whatsapp){.btn .btn-primary}
+:::
+:::::

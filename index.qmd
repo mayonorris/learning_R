@@ -38,7 +38,8 @@ mean(c(250, 300, 200, 275))
 environ 18 Mo. Il le garde ensuite en mémoire pendant une semaine, si bien que
 les leçons suivantes ne coûtent presque plus rien. Les leçons qui utilisent le
 package dplyr (modules 3 à 5) ajoutent environ 5 Mo la première fois ; celles
-du module 5, qui utilisent aussi stringr, environ 14 Mo de plus. Si vous le
+du module 5, qui utilisent aussi stringr, environ 14 Mo de plus, et la leçon
+6.1, qui utilise ggplot2, environ 16 Mo. Si vous le
 pouvez, ouvrez la première leçon en Wi-Fi.
 :::
 
@@ -52,8 +53,9 @@ pouvez, ouvrez la première leçon en Wi-Fi.
 | [Module 3 · Manipulation de données](modules/03-manipulation/index.qmd) | Importer, nettoyer, dplyr, jointures, les prix sur quatre marchés | 7 |
 | [Module 4 · Manipulation avancée](modules/04-manipulation-avancee/index.qmd) | Un script modèle pour préparer un export KoboToolbox | 8, dont 1 gratuite |
 | [Module 5 · Textes et expressions régulières](modules/05-textes/index.qmd) | stringr et regex, deux listes de bénéficiaires à fusionner | 7, dont 1 gratuite |
+| [Module 6 · Visualisation](modules/06-visualisation/index.qmd) | ggplot2, du premier graphique au graphique de rapport | 1 gratuite, 7 en préparation |
 
-Les modules suivants (visualisation, analyse, reporting, Shiny) arrivent
+Les modules suivants (analyse, reporting, Shiny) arrivent
 progressivement. Voir le
 [cursus complet](cursus.qmd).
 
