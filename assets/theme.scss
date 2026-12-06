@@ -35,3 +35,61 @@ $code-block-bg: #F4F1EC;
 p > .btn-lg {
   margin: 0 .25rem .5rem 0;
 }
+
+// Missions de l'Observatoire du Golfe (prototype, module 3) : bannière et
+// brief en tête de module, encadré « Mission accomplie » à la fin du
+// mini-projet. Le repère d'étape et la carte de « Ma progression » sont
+// dessinés par progression.html.
+.lr-mission {
+  border: 1px solid #D9E0EB;
+  border-radius: 14px;
+  overflow: hidden;
+  margin: 0 0 2rem;
+  scroll-margin-top: 5rem;
+}
+
+.lr-mission-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #EEF4FB;
+}
+
+.lr-mission-texte {
+  padding: 1rem 1.25rem .9rem;
+}
+
+.lr-mission-texte p,
+.lr-mission-fin p {
+  margin-bottom: .6rem;
+}
+
+.lr-mission-etiquette {
+  font-size: .8rem;
+  font-weight: 700;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  color: #9C4313;
+}
+
+.lr-mission-signature {
+  font-style: italic;
+  color: #56647A;
+}
+
+.lr-mission-note {
+  font-size: .85rem;
+  color: #56647A;
+}
+
+.lr-mission-fin {
+  border-left: 4px solid #1E7B4F;
+  background: #EEF7F1;
+  border-radius: 0 12px 12px 0;
+  padding: 1rem 1.25rem .5rem;
+  margin: 1rem 0 1.5rem;
+}
+
+.lr-mission-fin .lr-mission-etiquette {
+  color: #1E7B4F;
+}

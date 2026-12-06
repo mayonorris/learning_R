@@ -20,6 +20,8 @@ project:
   execute-dir: project
   resources:
     - "assets/logo/*"
+    # Bannières des missions, aussi chargées par progression.html.
+    - "assets/missions/*"
     - "data/*.csv"
 
 lang: fr

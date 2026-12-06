@@ -73,6 +73,19 @@
     body .card.exercise-editor .card-header .btn-exercise-editor > .btn-label-exercise-editor,
     body .card.exercise-editor .card-header .btn-exercise-editor:hover > .btn-label-exercise-editor { max-width: none; margin-left: 0; transition: none; }
   }
+  /* Missions de l'Observatoire du Golfe : repère d'étape en tête de leçon,
+     état de la mission (page du module, Ma progression) et vignette. */
+  .lr-etape { display: inline-block; font-size: .85rem; font-weight: 600; line-height: 1.4; color: #9C4313; background: #FBEADF; border-radius: 99px; padding: .2rem .75rem; margin: 0 0 .6rem; text-decoration: none; }
+  .lr-etape:hover, .lr-etape:focus { color: #7A3410; text-decoration: underline; }
+  .lr-mission-etat { display: inline-block; font-size: .8rem; font-weight: 700; line-height: 1.4; border-radius: 99px; padding: .1rem .6rem; margin-left: .5rem; vertical-align: .05em; color: #56647A; background: #E9EEF5; }
+  .lr-mission-etat.lr-en-cours { color: #9C4313; background: #FBEADF; }
+  .lr-mission-etat.lr-accomplie { color: #fff; background: #1E7B4F; }
+  .lr-carte-mission { padding-top: 0; overflow: hidden; }
+  .lr-carte-mission .lr-vignette { display: block; margin: 0 -1.25rem .75rem; }
+  /* Sur grand écran, la vignette garde une hauteur raisonnable : le haut du ciel est rogné. */
+  .lr-carte-mission .lr-vignette img { display: block; width: 100%; height: auto; max-height: 14rem; object-fit: cover; object-position: 50% 70%; background: #EEF4FB; }
+  .lr-mission-titre { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .5rem; margin: 0 0 .35rem; font-weight: 700; color: #14233A; }
+  .lr-mission-titre .lr-mission-etat { margin-left: 0; }
   .lr-pro { display: inline-block; font-size: .7em; font-weight: 700; line-height: 1.4; color: #9C4313; background: #FBEADF; border-radius: 4px; padding: 0 .35em; margin-left: .4em; vertical-align: .1em; letter-spacing: .03em; }
 </style>
 <script>
@@ -131,6 +144,12 @@
     { num: "4", titre: "Manipulation avancée", chemin: "modules/04-manipulation-avancee/", contenu: "Un script modèle pour préparer un export KoboToolbox" },
     { num: "5", titre: "Textes et expressions régulières", chemin: "modules/05-textes/", contenu: "stringr et expressions régulières, pour fusionner deux listes de bénéficiaires" }
   ];
+  // Missions de l'Observatoire du Golfe, un fil narratif fictif (prototype sur
+  // le module 3). image : bannière, depuis la racine du site. statut : titre
+  // donné à l'apprenant quand la mission est accomplie.
+  var MISSIONS = {
+    "3": { nom: "Mission Marchés", image: "assets/missions/marches.svg", statut: "analyste" }
+  };
   // Durée des leçons en minutes, comme dans leur sous-titre : 10, sauf ici.
   var MINUTES = { "1.7": 15, "2.7": 15, "3.7": 20, "4.8": 20, "5.5": 15, "5.7": 20 };
   var CLE = "learningr-progression-v1";
@@ -355,6 +374,17 @@
   function moduleDeLecon(lecon) { return MODULES.filter(function (m) { return m.num === lecon.id.split(".")[0]; })[0]; }
   function moduleTermine(etat, mod) { return !!mod && nbFaites(etat, mod) === leconsDuModule(mod).length; }
   function accord(n, mot) { return n + " " + mot + (n > 1 ? "s" : ""); }
+  // État d'une mission : à venir, en cours ou accomplie, selon les leçons du module.
+  function etatMission(etat, mod) {
+    var n = nbFaites(etat, mod), total = leconsDuModule(mod).length;
+    if (n === total) return { classe: "lr-accomplie", texte: "Accomplie" };
+    if (n > 0) return { classe: "lr-en-cours", texte: "En cours · " + n + " étape" + (n > 1 ? "s" : "") + " sur " + total };
+    return { classe: "", texte: "À venir" };
+  }
+  function badgeMission(etat, mod) {
+    var e = etatMission(etat, mod);
+    return '<span class="lr-mission-etat' + (e.classe ? " " + e.classe : "") + '">' + e.texte + "</span>";
+  }
 
   /* ---------- Ordre du cursus, leçon suivante et leçon à reprendre ---------- */
   // LECONS garde l'ordre du code de reprise ; le cursus suit l'ordre des numéros.
@@ -410,7 +440,7 @@
     Array.prototype.forEach.call(document.querySelectorAll("a[href]"), function (a) {
       // Ni dans la barre de navigation, ni sur les boutons (« Commencer la première leçon »),
       // ni dans le calendrier de la promotion, qui a ses propres coches.
-      if (a.closest(".lr-fin, .lr-valide, #lr-progression, #lr-reprendre, #lr-promotion, .navbar") || a.classList.contains("btn")) return;
+      if (a.closest(".lr-fin, .lr-valide, .lr-etape, #lr-progression, #lr-reprendre, #lr-promotion, .navbar") || a.classList.contains("btn")) return;
       var chemin = cheminRelatif(a.href);
       if (chemin === null) return;
       var cible = a.querySelector(".menu-text, .sidebar-item-text") || a;
@@ -872,7 +902,12 @@
         var liste = leconsDuModule(mod);
         var n = nbFaites(etat, mod);
         var pct = Math.round(n / liste.length * 100);
-        html += '<div class="lr-carte"><p><a href="' + esc(RACINE + mod.chemin) + '"><strong>Module ' + mod.num + " · " + esc(mod.titre) + "</strong></a> : " + n + " / " + liste.length + "</p>" +
+        var mission = MISSIONS[mod.num];
+        html += (mission
+          ? '<div class="lr-carte lr-carte-mission"><a class="lr-vignette" href="' + esc(RACINE + mod.chemin + "#mission") + '" tabindex="-1" aria-hidden="true"><img src="' + esc(RACINE + mission.image) + '" alt="" width="960" height="280" loading="lazy"></a>' +
+            '<p class="lr-mission-titre">' + esc(mission.nom) + badgeMission(etat, mod) + "</p>"
+          : '<div class="lr-carte">') +
+          '<p><a href="' + esc(RACINE + mod.chemin) + '"><strong>Module ' + mod.num + " · " + esc(mod.titre) + "</strong></a> : " + n + " / " + liste.length + "</p>" +
           '<div class="lr-barre' + (n === liste.length ? " lr-complet" : "") + '"><i style="width:' + pct + '%"></i></div><ul class="lr-liste">' +
           liste.map(function (l) {
             return "<li>" + (etat.faites[l.id] ? '<span class="lr-coche" aria-label="terminée">✓</span> ' : "") + '<a href="' + esc(RACINE + l.chemin) + '">' + l.id + " " + esc(l.titre) + "</a>" +
@@ -1300,6 +1335,27 @@
     }).observe(document.body, { childList: true, subtree: true, characterData: true });
   }
 
+  /* ---------- Missions de l'Observatoire du Golfe ---------- */
+  // En tête de leçon : « Mission Marchés · étape 3 sur 7 », lien vers le brief.
+  function repereMission(lecon) {
+    var mod = moduleDeLecon(lecon);
+    var mission = mod && MISSIONS[mod.num];
+    var titre = document.querySelector("#title-block-header h1.title") || document.querySelector("main h1");
+    if (!mission || !titre) return;
+    var liste = leconsDuModule(mod);
+    var rang = liste.indexOf(lecon) + 1;
+    var a = el("a", { "class": "lr-etape", href: RACINE + mod.chemin + "#mission", title: "Relire le brief de la mission" },
+      esc(mission.nom) + " · étape " + rang + " sur " + liste.length);
+    titre.parentNode.insertBefore(a, titre);
+  }
+  // Page du module : l'état de la mission à côté de son nom, dans le brief.
+  function etatMissionModule() {
+    var bloc = document.querySelector("#mission .lr-mission-etiquette");
+    var mod = moduleDuChemin(cheminRelatif(location.href) || "");
+    if (!bloc || !mod || !MISSIONS[mod.num]) return;
+    bloc.insertAdjacentHTML("afterend", badgeMission(lire(), mod));
+  }
+
   function demarrer() {
     traduireExercices();
     var m = location.pathname.match(/\/(\d\.\d)-[^\/]*\.html$/);
@@ -1314,6 +1370,7 @@
       var rendreFin = blocFinDeLecon(lecon, attendus.length > 0);
       if (attendus.length) suivreExercices(lecon, attendus, rendreFin);
       suivreClicsSuite(lecon);
+      repereMission(lecon);
       // Premier « Run Code » de la page : mesure le passage de la lecture à la pratique.
       var lance = false;
       document.addEventListener("click", function (e) {
@@ -1329,6 +1386,7 @@
     // Leçon d'essai d'un parcours métier, par exemple suivi-evaluation/essai.html.
     var essai = location.pathname.match(/\/([a-z-]+)\/essai\.html$/);
     if (essai) suivreEssai(essai[1]);
+    etatMissionModule();
     var p = document.getElementById("lr-progression");
     if (p) pageProgression(p);
     var reprendre = document.getElementById("lr-reprendre");
