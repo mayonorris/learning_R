@@ -28,8 +28,9 @@ fois. Votre navigateur le garde ensuite en mémoire pendant une semaine.
 
 ## La question
 
-Une ONG prépare la période de soudure et vous demande : **comment le prix du
-maïs a-t-il évolué entre janvier et juin, au Togo et au Bénin ?**
+Sena, la responsable de l'Observatoire, vous transmet la demande de l'ONG qui
+prépare la période de soudure : **comment le prix du maïs a-t-il évolué entre
+janvier et juin, au Togo et au Bénin ?**
 
 Vous disposez des deux fichiers du module. Rappel : ces prix sont des données
 d'exemple, inventées pour le cours.
@@ -211,3 +212,14 @@ Vous savez maintenant importer un fichier, le nettoyer et le transformer avec
 dplyr, puis exporter vos résultats. Le
 [module 4](../04-manipulation-avancee/index.qmd) réunit ces étapes dans un
 script modèle, appliqué à l'export brut d'une enquête KoboToolbox.
+
+::: {.lr-mission-fin}
+[Mission accomplie]{.lr-mission-etiquette}
+
+Merci pour ce tableau, que je transmets à l'ONG dès aujourd'hui. Vous avez
+importé, vérifié et résumé des relevés bruts du début à la fin, et vous
+rejoignez ainsi l'équipe des analystes de l'Observatoire. Une équipe de
+suivi-évaluation attend déjà votre aide pour son export KoboToolbox.
+
+[Sena, responsable de l'Observatoire]{.lr-mission-signature}
+:::

@@ -7,6 +7,26 @@ format:
     include-after-body: ../../assets/progression.html
 ---
 
+::: {#mission .lr-mission}
+```{=html}
+<img class="lr-mission-image" src="../../assets/missions/marches.svg" width="960" height="280" alt="Deux étals de céréales sur un marché, à côté d'une courbe du prix du maïs qui monte de janvier à juin.">
+```
+
+::: {.lr-mission-texte}
+[Mission Marchés · Observatoire du Golfe]{.lr-mission-etiquette}
+
+Une ONG de sécurité alimentaire prépare la période de soudure. Elle voudrait
+savoir comment le prix du maïs a évolué de janvier à juin sur quatre marchés
+du Togo et du Bénin. Les relevés bruts viennent d'arriver, et il faudra les
+importer, les nettoyer, puis les résumer en un tableau que vous remettrez à
+l'ONG au mini-projet 3.7.
+
+[Sena, responsable de l'Observatoire]{.lr-mission-signature}
+
+[L'Observatoire du Golfe, Sena et l'ONG sont fictifs, comme les prix du module.]{.lr-mission-note}
+:::
+:::
+
 Vos données arrivent rarement prêtes à l'emploi. Ce module apprend à les
 importer, à les nettoyer, puis à les transformer avec le package **dplyr**,
 l'outil le plus utilisé aujourd'hui pour manipuler des tableaux en R.

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 280" role="img" aria-labelledby="t">
+<title id="t">Mission Marchés : étals de céréales sur un marché et courbe du prix du maïs</title>
+<defs>
+<pattern id="o" width="50" height="26" patternUnits="userSpaceOnUse"><rect width="25" height="26" fill="#C2571A"/><rect x="25" width="25" height="26" fill="#FBEADF"/></pattern>
+<pattern id="os" width="50" height="13" patternUnits="userSpaceOnUse"><circle cx="12.5" r="12.5" fill="#C2571A"/><circle cx="37.5" r="12.5" fill="#FBEADF"/></pattern>
+<pattern id="b" width="50" height="26" patternUnits="userSpaceOnUse"><rect width="25" height="26" fill="#276DC3"/><rect x="25" width="25" height="26" fill="#DCE8F7"/></pattern>
+<pattern id="bs" width="50" height="13" patternUnits="userSpaceOnUse"><circle cx="12.5" r="12.5" fill="#276DC3"/><circle cx="37.5" r="12.5" fill="#DCE8F7"/></pattern>
+</defs>
+<rect width="960" height="280" fill="#EEF4FB"/>
+<circle cx="520" cy="62" r="30" fill="#F6D3BD"/>
+<path d="M0 168h960v34H0z" fill="#D6E6F7"/>
+<path d="M0 176q20-6 40 0t40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0" fill="none" stroke="#fff" stroke-width="2" opacity=".7"/>
+<rect y="200" width="960" height="80" fill="#F4F1EC"/>
+<g fill="#56647A"><rect x="58" y="117" width="6" height="108"/><rect x="236" y="117" width="6" height="108"/><rect x="308" y="117" width="6" height="108"/><rect x="486" y="117" width="6" height="108"/></g>
+<rect x="50" y="91" width="200" height="26" fill="url(#o)"/><rect x="50" y="117" width="200" height="13" fill="url(#os)"/>
+<rect x="300" y="91" width="200" height="26" fill="url(#b)"/><rect x="300" y="117" width="200" height="13" fill="url(#bs)"/>
+<g fill="#9C6B47"><rect x="56" y="186" width="188" height="10" rx="2"/><rect x="306" y="186" width="188" height="10" rx="2"/></g>
+<g fill="#E8D9C0" stroke="#C9B48F" stroke-width="2"><path d="M78 186c-6-26 2-38 10-42h36c8 4 16 16 10 42z"/><path d="M150 186c-6-26 2-38 10-42h36c8 4 16 16 10 42z"/></g>
+<g fill="none" stroke="#C9B48F" stroke-width="2"><path d="M96 160q-4 12 0 24M118 160q4 12 0 24M168 160q-4 12 0 24M190 160q4 12 0 24"/></g><g fill="#F2C14E"><ellipse cx="106" cy="146" rx="18" ry="6"/><ellipse cx="178" cy="146" rx="18" ry="6"/></g>
+<g fill="#F2994A"><path d="M322 186a34 16 0 0 0 68 0z"/><path d="M406 186a34 16 0 0 0 68 0z"/></g>
+<path d="M326 186c6-24 54-24 60 0z" fill="#EFE3C8"/><path d="M410 186c6-24 54-24 60 0z" fill="#C9A26B"/>
+<g font-family="system-ui,sans-serif" font-size="15" font-weight="700" fill="#14233A" text-anchor="middle"><rect x="84" y="200" width="44" height="22" rx="4" fill="#fff" stroke="#D9E0EB"/><text x="106" y="216">280</text><rect x="156" y="200" width="44" height="22" rx="4" fill="#fff" stroke="#D9E0EB"/><text x="178" y="216">450</text><rect x="334" y="200" width="44" height="22" rx="4" fill="#fff" stroke="#D9E0EB"/><text x="356" y="216">600</text><rect x="418" y="200" width="44" height="22" rx="4" fill="#fff" stroke="#D9E0EB"/><text x="440" y="216">520</text></g>
+<rect x="600" y="52" width="310" height="186" rx="14" fill="#fff" stroke="#D9E0EB" stroke-width="2"/>
+<g fill="#D9E0EB"><circle cx="624" cy="74" r="5"/><circle cx="640" cy="74" r="5"/><circle cx="656" cy="74" r="5"/></g>
+<path d="M632 206h250M632 98v108" stroke="#C9D3E0" stroke-width="2"/>
+<path d="M640 186l44-8 44-14 44-6 44-22 44-30" fill="none" stroke="#C2571A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<g fill="#fff" stroke="#C2571A" stroke-width="3"><circle cx="640" cy="186" r="6"/><circle cx="684" cy="178" r="6"/><circle cx="728" cy="164" r="6"/><circle cx="772" cy="158" r="6"/><circle cx="816" cy="136" r="6"/><circle cx="860" cy="106" r="6"/></g>
+<g font-family="system-ui,sans-serif" font-size="13" fill="#56647A"><text x="628" y="226">janv.</text><text x="846" y="226">juin</text></g>
+<circle cx="860" cy="106" r="24" fill="#FBEADF" fill-opacity=".45" stroke="#14233A" stroke-width="6"/><path d="M877 123l20 20" stroke="#14233A" stroke-width="9" stroke-linecap="round"/>
+</svg>
