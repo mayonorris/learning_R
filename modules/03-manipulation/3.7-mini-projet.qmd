@@ -186,8 +186,65 @@ Une valeur manquante peut fausser une moyenne par groupe, même avec
 write.csv(par_pays, "resultats/prix_mais_par_pays.csv", row.names = FALSE)
 ```
 
-Le fichier s'ouvre ensuite dans Excel pour le rapport. Le module 6 montrera
-comment en faire un graphique.
+Le fichier s'ouvre ensuite dans Excel pour le rapport.
+
+## Étape 6 : la courbe pour l'ONG
+
+Six moyennes se lisent mieux en courbe. Tracez `evolution$moyenne` avec
+`plot()`, comme dans la leçon
+[1.8 Vos premiers graphiques](../01-initiation/1.8-premiers-graphiques.qmd),
+puis remplacez les numéros de l'axe horizontal par le nom des mois.
+
+```{webr}
+#| setup: true
+#| exercise: ex_courbe
+prix <- read.csv("data/prix_marches.csv")
+evolution <- prix |>
+  mutate(mois = substr(date, 6, 7)) |>
+  filter(produit == "Maïs") |>
+  group_by(mois) |>
+  summarise(moyenne = mean(prix_fcfa_kg, na.rm = TRUE))
+```
+
+```{webr}
+#| exercise: ex_courbe
+#| fig-width: 5
+#| fig-height: 3.6
+mois <- c("janv.", "févr.", "mars", "avr.", "mai", "juin")
+plot(evolution$moyenne, type = "b", pch = 19, col = "#276DC3", xaxt = "n",
+     main = "Prix moyen du maïs, 2026", xlab = "", ylab = "FCFA par kg")
+axis(1, at = 1:6, labels = ______)
+```
+
+```{webr}
+#| exercise: ex_courbe
+#| check: true
+code <- gsub("[[:space:]]", "", paste(.user_code, collapse = ""))
+if (!grepl("plot(evolution$moyenne", code, fixed = TRUE)) {
+  list(correct = FALSE, message = "Pas encore. Tracez la colonne moyenne du tableau : plot(evolution$moyenne, ...).")
+} else if (!grepl("labels=mois", code, fixed = TRUE)) {
+  list(correct = FALSE, message = "Pas encore. Les noms des mois sont rangés dans le vecteur mois : labels = mois.")
+} else {
+  list(correct = TRUE, message = "Bravo. La courbe monte de 246 à 308 FCFA, soit une hausse d'environ 25%, et elle rejoint le tableau remis à l'ONG.")
+}
+```
+
+::: {.hint exercise="ex_courbe"}
+Les noms des mois sont rangés dans le vecteur `mois`, créé à la première ligne.
+:::
+
+::: {.solution exercise="ex_courbe"}
+```r
+mois <- c("janv.", "févr.", "mars", "avr.", "mai", "juin")
+plot(evolution$moyenne, type = "b", pch = 19, col = "#276DC3", xaxt = "n",
+     main = "Prix moyen du maïs, 2026", xlab = "", ylab = "FCFA par kg")
+axis(1, at = 1:6, labels = mois)
+```
+:::
+
+`xaxt = "n"` retire les numéros de l'axe horizontal, puis `axis(1, ...)` le
+redessine avec un repère par mois et son nom. Le chiffre 1 désigne l'axe du
+bas, et le chiffre 2 celui de gauche.
 
 ## Pour aller plus loin
 
@@ -216,10 +273,38 @@ script modèle, appliqué à l'export brut d'une enquête KoboToolbox.
 ::: {.lr-mission-fin}
 [Mission accomplie]{.lr-mission-etiquette}
 
-Merci pour ce tableau, que je transmets à l'ONG dès aujourd'hui. Vous avez
+Merci pour ce tableau et cette courbe, que je transmets à l'ONG dès
+aujourd'hui. Vous avez
 importé, vérifié et résumé des relevés bruts du début à la fin, et vous
 rejoignez ainsi l'équipe des analystes de l'Observatoire. Une équipe de
 suivi-évaluation attend déjà votre aide pour son export KoboToolbox.
 
 [Sena, responsable de l'Observatoire]{.lr-mission-signature}
+:::
+
+::: {.lr-pont-pro}
+```{=html}
+<div class="lr-pont-images">
+  <figure>
+    <img src="../../assets/visualisation/pont-base.png" width="800" height="640" loading="lazy" alt="Courbe du prix moyen du maïs de janvier à juin 2026, tracée avec plot() : des points bleus reliés, de 246 à 308 FCFA par kilo.">
+    <figcaption>Avec <code>plot()</code>, votre courbe de l'étape 6</figcaption>
+  </figure>
+  <figure>
+    <img src="../../assets/visualisation/pont-ggplot2.png" width="800" height="736" loading="lazy" alt="Le même prix tracé avec ggplot2 : un panneau par marché, en bleu pour le Togo et en orange pour le Bénin, avec la hausse de janvier à juin écrite dans chaque panneau, de 22% à 29%.">
+    <figcaption>Avec ggplot2, au module 6</figcaption>
+  </figure>
+</div>
+```
+
+[Module 6 · Visualisation]{.lr-pont-etiquette}
+
+**Et pour le bulletin de l'ONG ?** Sena aimerait la même courbe pour chacun
+des quatre marchés, comme dans la seconde version. Ce graphique est tracé avec ggplot2, avec
+un panneau par marché, une couleur par pays et la hausse écrite dans chaque
+panneau. C'est l'objet du module 6, en préparation. Sa première leçon sera
+gratuite, et la suite, jusqu'aux graphiques interactifs avec plotly, fera
+partie de l'accès Pro.
+
+[Être prévenu de l'ouverture](../../communaute.qmd#whatsapp){.btn .btn-primary}
+[Voir le cursus](../../cursus.qmd){.btn .btn-outline-primary}
 :::

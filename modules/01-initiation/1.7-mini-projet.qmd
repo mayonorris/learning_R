@@ -159,8 +159,7 @@ mes_valeurs <- c(12, 15, NA, 9, 14)
 mean(mes_valeurs, na.rm = TRUE)
 ```
 
-## Bilan du module 1
+## La suite
 
-Vous savez maintenant ranger des valeurs, manipuler des vecteurs, écrire des
-conditions, des boucles et vos propres fonctions. Le module 2 passe aux
-tableaux : matrices, listes et data frames.
+Une dernière leçon termine le module 1. Elle reprend ces prix du maïs pour
+tracer [vos premiers graphiques](1.8-premiers-graphiques.qmd).

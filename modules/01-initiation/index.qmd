@@ -1,6 +1,6 @@
 ---
 title: "Module 1 · Initiation"
-subtitle: "7 leçons · environ 70 minutes · Gratuit"
+subtitle: "8 leçons · environ 82 minutes · Gratuit"
 format:
   html:
     theme: [cosmo, ../../assets/theme.scss]
@@ -8,7 +8,8 @@ format:
 ---
 
 Les bases du langage : types, vecteurs, conditions, boucles et vos premières
-fonctions. Vous finissez par recoder vous-même `mean()` et `min()`.
+fonctions. Vous recodez vous-même `mean()` et `min()`, puis vous tracez vos
+premiers graphiques.
 
 ## Ce que vous saurez faire
 
@@ -16,6 +17,7 @@ fonctions. Vous finissez par recoder vous-même `mean()` et `min()`.
 - Créer, parcourir et filtrer des vecteurs
 - Écrire des conditions et des boucles
 - Écrire vos propres fonctions, avec des arguments
+- Tracer une courbe, des barres, un histogramme et une boîte à moustaches
 
 ## Prérequis
 
@@ -32,6 +34,7 @@ fonctions. Vous finissez par recoder vous-même `mean()` et `min()`.
 | [1.5 Boucles](1.5-boucles.qmd) | 10 min |
 | [1.6 Écrire ses fonctions](1.6-ecrire-ses-fonctions.qmd) | 10 min |
 | [1.7 Mini-projet](1.7-mini-projet.qmd) | 15 min |
+| [1.8 Vos premiers graphiques](1.8-premiers-graphiques.qmd) | 12 min |
 
 ## Pour les enseignants
 

@@ -61,10 +61,10 @@ entreprise.
 
 | Étape du cursus | Vous saurez… |
 | --- | --- |
-| Modules 0 et 1 | écrire du code R, vos propres fonctions |
+| Modules 0 et 1 | écrire du code R, vos propres fonctions, vos premiers graphiques |
 | Modules 2 et 3 | importer et préparer un tableau de données |
 | Modules 4 et 5 | nettoyer des données de terrain, du texte aux codes |
-| Modules 6 et 7 | faire des graphiques et des analyses statistiques |
+| Modules 6 et 7 | faire des graphiques de rapport et des analyses statistiques |
 | Modules 8 à 10 | produire des rapports et des applications web, approfondir R |
 
 ## À vous {#a-vous}
