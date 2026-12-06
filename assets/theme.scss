@@ -93,3 +93,27 @@ p > .btn-lg {
 .lr-mission-fin .lr-mission-etiquette {
   color: #1E7B4F;
 }
+
+// Vidéo de la mission, sous le brief : l'image d'aperçu seule est chargée
+// avec la page, la vidéo ne l'est qu'au lancement (preload="none").
+.lr-mission-video {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.5rem;
+  margin: -0.75rem 0 2rem;
+}
+
+.lr-mission-video video {
+  width: 220px;
+  max-width: 100%;
+  height: auto;
+  border: 1px solid #D9E0EB;
+  border-radius: 14px;
+  background: #EEF4FB;
+}
+
+.lr-mission-video p {
+  flex: 1 1 16rem;
+  margin: 0;
+}

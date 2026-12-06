@@ -27,6 +27,18 @@ l'ONG au mini-projet 3.7.
 :::
 :::
 
+::: {.lr-mission-video}
+```{=html}
+<video controls preload="none" width="720" height="1280" poster="../../assets/videos/observatoire.jpg" aria-label="Présentation de la mission Marchés en 45 secondes, sans son : Mayo présente l'Observatoire du Golfe, Sena confie la mission, puis le code du mini-projet donne le tableau et la courbe du prix du maïs.">
+  <source src="../../assets/videos/observatoire.mp4" type="video/mp4">
+</video>
+```
+
+**La mission en vidéo**\
+Mayo, Sena et l'Observatoire en 45 secondes, sans son. La vidéo pèse
+1,2 Mo et ne se charge que si vous la lancez.
+:::
+
 Vos données arrivent rarement prêtes à l'emploi. Ce module apprend à les
 importer, à les nettoyer, puis à les transformer avec le package **dplyr**,
 l'outil le plus utilisé aujourd'hui pour manipuler des tableaux en R.
