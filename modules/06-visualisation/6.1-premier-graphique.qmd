@@ -1,0 +1,203 @@
+---
+title: "6.1 Premier graphique avec ggplot2"
+subtitle: "Module 6 · Visualisation · 10 minutes"
+format:
+  live-html:
+    theme: [cosmo, ../../assets/theme.scss]
+    include-after-body: ../../assets/progression.html
+    # Figures plus étroites que par défaut : le texte reste lisible sur téléphone.
+    fig-width: 5
+    fig-height: 3.6
+engine: knitr
+webr:
+  packages:
+    - ggplot2
+  resources:
+    - ../../data/prix_marches.csv
+---
+
+{{< include ../../_extensions/r-wasm/live/_knitr.qmd >}}
+
+::: {.callout-note title="Objectif"}
+Construire un graphique avec ggplot2 à partir de trois briques, les données,
+les esthétiques et la géométrie, puis l'enrichir couche par couche.
+:::
+
+::: {.callout-note title="Données mobiles" appearance="minimal"}
+Cette leçon charge le package ggplot2, soit environ 16 Mo de plus la première
+fois. Votre navigateur le garde ensuite en mémoire pendant une semaine. Les
+graphiques de la page sont déjà affichés, si bien que vous pouvez lire la
+leçon pendant le chargement.
+:::
+
+## Pourquoi ggplot2 ?
+
+`plot()`, vu dans la leçon
+[1.8 Vos premiers graphiques](../01-initiation/1.8-premiers-graphiques.qmd),
+suffit pour un coup d'œil. ggplot2 construit en revanche le graphique par
+couches, à partir d'un tableau, si bien qu'une couleur par marché ne demande
+qu'un mot de plus. C'est le package de graphiques le plus répandu en R.
+
+## Les données
+
+On reprend les relevés de prix du module 3 et on garde le maïs. La colonne
+`mois` donne le numéro du mois, de 1 pour janvier à 6 pour juin.
+
+```{r}
+#| message: false
+library(ggplot2)
+prix <- read.csv("data/prix_marches.csv")
+mais <- prix[prix$produit == "Maïs", ]
+mais$mois <- as.integer(substr(mais$date, 6, 7))
+head(mais)
+```
+
+## Trois briques
+
+Un graphique ggplot2 s'écrit avec trois briques. `ggplot()` reçoit d'abord le
+tableau, `aes()` associe ensuite ses colonnes aux axes, puis une géométrie,
+ici `geom_point()`, dessine les valeurs.
+
+```{r}
+ggplot(mais, aes(x = mois, y = prix_fcfa_kg)) +
+  geom_point()
+```
+
+Le `+` ajoute une couche au graphique. Il se place en fin de ligne, et jamais
+au début de la suivante. R signale au passage qu'une ligne a été retirée. Il
+s'agit du relevé manquant d'Arzèkè, en mai.
+
+## Une couleur par marché
+
+Placée dans `aes()`, la couleur devient une variable du graphique. ggplot2
+trace alors une série par marché et ajoute la légende de lui-même.
+
+```{r}
+#| warning: false
+ggplot(mais, aes(x = mois, y = prix_fcfa_kg, colour = marche)) +
+  geom_line() +
+  geom_point()
+```
+
+Avec `plot()`, le même graphique aurait demandé quatre appels à `lines()` et
+une légende écrite à la main. La ligne d'Arzèkè s'interrompt en mai, puisque
+le relevé manque.
+
+## Titres et thème
+
+`labs()` donne un titre et nomme les axes et la légende. Un thème change
+ensuite l'habillage du graphique, sans toucher aux données.
+
+```{r}
+#| warning: false
+ggplot(mais, aes(x = mois, y = prix_fcfa_kg, colour = marche)) +
+  geom_line() +
+  geom_point() +
+  labs(title = "Le prix du maïs monte sur les quatre marchés",
+       x = "Mois de 2026 (1 = janvier)", y = "Prix (FCFA par kg)",
+       colour = "Marché") +
+  theme_minimal()
+```
+
+Le titre dit le résultat plutôt que le sujet. Le lecteur sait ainsi d'emblée
+ce qu'il doit voir.
+
+## À vous de lancer
+
+Essayez `theme_classic()` ou `theme_bw()` à la place de `theme_minimal()`, ou
+retirez `geom_point()` pour ne garder que les lignes.
+
+```{webr}
+#| fig-width: 5
+#| fig-height: 3.6
+prix <- read.csv("data/prix_marches.csv")
+mais <- prix[prix$produit == "Maïs", ]
+mais$mois <- as.integer(substr(mais$date, 6, 7))
+ggplot(mais, aes(x = mois, y = prix_fcfa_kg, colour = marche)) +
+  geom_line() +
+  geom_point() +
+  labs(title = "Le prix du maïs monte sur les quatre marchés",
+       x = "Mois de 2026 (1 = janvier)", y = "Prix (FCFA par kg)",
+       colour = "Marché") +
+  theme_minimal()
+```
+
+## Exercice
+
+Tracez l'évolution du prix du riz local, avec une ligne par marché.
+
+```{webr}
+#| setup: true
+#| exercise: ex_riz_gg
+prix <- read.csv("data/prix_marches.csv")
+```
+
+```{webr}
+#| exercise: ex_riz_gg
+#| fig-width: 5
+#| fig-height: 3.6
+riz <- prix[prix$produit == "Riz local", ]
+riz$mois <- as.integer(substr(riz$date, 6, 7))
+ggplot(riz, aes(x = mois, y = prix_fcfa_kg, colour = ______)) +
+  ______()
+```
+
+```{webr}
+#| exercise: ex_riz_gg
+#| check: true
+p <- .result
+est_gg <- inherits(p, "ggplot") || inherits(p, "ggplot2::ggplot")
+couches <- if (est_gg) vapply(p$layers, function(l) class(l$geom)[1], "") else character(0)
+couleur <- if (est_gg && !is.null(p$mapping$colour)) rlang::as_label(p$mapping$colour) else ""
+if (!est_gg) {
+  list(correct = FALSE, message = "Pas encore. Le code doit se terminer par un graphique ggplot().")
+} else if (!identical(couleur, "marche")) {
+  list(correct = FALSE, message = "Pas encore. Une ligne par marché s'obtient avec colour = marche, dans aes().")
+} else if (!"GeomLine" %in% couches) {
+  list(correct = FALSE, message = "Pas encore. Les lignes se tracent avec geom_line().")
+} else {
+  list(correct = TRUE, message = "Bravo. Contrairement au maïs, le riz local reste stable, entre 480 et 615 FCFA selon le marché.")
+}
+```
+
+::: {.hint exercise="ex_riz_gg"}
+La couleur se règle dans `aes()` avec `colour = marche`, et les lignes se
+tracent avec `geom_line()`.
+:::
+
+::: {.solution exercise="ex_riz_gg"}
+```r
+riz <- prix[prix$produit == "Riz local", ]
+riz$mois <- as.integer(substr(riz$date, 6, 7))
+ggplot(riz, aes(x = mois, y = prix_fcfa_kg, colour = marche)) +
+  geom_line()
+```
+:::
+
+## À retenir
+
+- `ggplot(tableau, aes(x = ..., y = ...))` prépare le graphique, et une
+  géométrie comme `geom_point()` ou `geom_line()` le dessine.
+- Chaque `+` ajoute une couche, et il se place en fin de ligne.
+- Une esthétique placée dans `aes()`, comme `colour = marche`, devient une
+  variable du graphique, avec sa légende.
+- `labs()` nomme le titre, les axes et la légende, et `theme_minimal()` allège
+  l'habillage.
+
+## La suite du module
+
+Les leçons suivantes feront de ce premier graphique un graphique de rapport.
+
+- [6.2 Choisir le bon graphique](6.2-choisir-le-graphique.qmd)
+- [6.3 Couleurs, groupes et légendes](6.3-couleurs-et-legendes.qmd)
+- [6.4 Petits multiples](6.4-petits-multiples.qmd)
+- [6.5 Titres, axes et nombres à la française](6.5-titres-et-nombres.qmd)
+- [6.6 Un graphique prêt pour le rapport](6.6-graphique-de-rapport.qmd)
+- [6.7 Graphiques interactifs](6.7-graphiques-interactifs.qmd)
+- [6.8 Mini-projet : le bulletin des prix](6.8-mini-projet.qmd)
+
+Elles se termineront par une mission de l'Observatoire du Golfe, où vous
+préparerez les graphiques du bulletin mensuel de l'ONG. Ces leçons sont en
+préparation et feront partie de l'accès Pro.
+
+[Être prévenu de l'ouverture](../../communaute.qmd#whatsapp){.btn .btn-primary}

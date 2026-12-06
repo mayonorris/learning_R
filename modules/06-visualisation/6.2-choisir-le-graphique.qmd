@@ -1,0 +1,34 @@
+---
+title: "6.2 Choisir le bon graphique"
+subtitle: "Module 6 · Visualisation · 10 minutes · Accès Pro"
+format:
+  html:
+    theme: [cosmo, ../../assets/theme.scss]
+    include-after-body: ../../assets/progression.html
+---
+
+::: {.callout-note title="Objectif"}
+Partir de la question posée pour choisir le graphique, puis repérer les
+graphiques qui trompent le lecteur.
+:::
+
+## Au programme
+
+- une question, un graphique : évolution, comparaison, répartition, relation
+- `geom_col()`, `geom_histogram()`, `geom_boxplot()` et `geom_point()` sur les
+  prix des quatre marchés
+- les pièges courants, comme l'axe vertical tronqué, le camembert à dix parts
+  ou le double axe
+
+La leçon comptera des exercices corrigés automatiquement, sur les prix des
+quatre marchés.
+
+::::: {#lr-apercu-pro}
+::: {.callout-tip title="Leçon de l'accès Pro, en préparation"}
+Cette leçon de l'accès Pro est en cours de rédaction. En attendant, la leçon
+[6.1 Premier graphique avec ggplot2](6.1-premier-graphique.qmd) est gratuite
+et présente tout le module.
+
+[Être prévenu de l'ouverture](../../communaute.qmd#whatsapp){.btn .btn-primary}
+:::
+:::::

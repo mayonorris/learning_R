@@ -14,6 +14,7 @@ project:
     - "modules/03-manipulation/*.qmd"
     - "modules/04-manipulation-avancee/*.qmd"
     - "modules/05-textes/*.qmd"
+    - "modules/06-visualisation/*.qmd"
     - "suivi-evaluation/*.qmd"
   # Le code R des leçons s'exécute depuis la racine du projet : le chemin
   # data/prix_marches.csv fonctionne ainsi à la publication et dans le navigateur.
@@ -125,6 +126,17 @@ website:
             - modules/05-textes/5.5-un-peu-de-regex.qmd
             - modules/05-textes/5.6-harmoniser-noms-et-lieux.qmd
             - modules/05-textes/5.7-mini-projet.qmd
+        - section: "Module 6 · Visualisation"
+          href: modules/06-visualisation/index.qmd
+          contents:
+            - modules/06-visualisation/6.1-premier-graphique.qmd
+            - modules/06-visualisation/6.2-choisir-le-graphique.qmd
+            - modules/06-visualisation/6.3-couleurs-et-legendes.qmd
+            - modules/06-visualisation/6.4-petits-multiples.qmd
+            - modules/06-visualisation/6.5-titres-et-nombres.qmd
+            - modules/06-visualisation/6.6-graphique-de-rapport.qmd
+            - modules/06-visualisation/6.7-graphiques-interactifs.qmd
+            - modules/06-visualisation/6.8-mini-projet.qmd
         - section: "Parcours · Suivi-évaluation"
           href: suivi-evaluation/index.qmd
           contents:

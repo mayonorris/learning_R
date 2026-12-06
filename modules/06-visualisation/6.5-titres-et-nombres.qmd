@@ -1,0 +1,33 @@
+---
+title: "6.5 Titres, axes et nombres à la française"
+subtitle: "Module 6 · Visualisation · 10 minutes · Accès Pro"
+format:
+  html:
+    theme: [cosmo, ../../assets/theme.scss]
+    include-after-body: ../../assets/progression.html
+---
+
+::: {.callout-note title="Objectif"}
+Écrire un titre qui dit le résultat, citer la source, et afficher les nombres
+et les mois comme en français.
+:::
+
+## Au programme
+
+- `labs()` pour le titre, le sous-titre et la source
+- `scales::label_number()` pour l'espace des milliers et la virgule décimale,
+  et `scales::label_percent()` pour les pourcentages
+- les mois en français sur l'axe du temps
+
+La leçon comptera des exercices corrigés automatiquement, sur les prix des
+quatre marchés.
+
+::::: {#lr-apercu-pro}
+::: {.callout-tip title="Leçon de l'accès Pro, en préparation"}
+Cette leçon de l'accès Pro est en cours de rédaction. En attendant, la leçon
+[6.1 Premier graphique avec ggplot2](6.1-premier-graphique.qmd) est gratuite
+et présente tout le module.
+
+[Être prévenu de l'ouverture](../../communaute.qmd#whatsapp){.btn .btn-primary}
+:::
+:::::

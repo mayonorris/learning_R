@@ -1,0 +1,32 @@
+---
+title: "6.8 Mini-projet : le bulletin des prix"
+subtitle: "Module 6 · Visualisation · 20 minutes · Accès Pro"
+format:
+  html:
+    theme: [cosmo, ../../assets/theme.scss]
+    include-after-body: ../../assets/progression.html
+---
+
+::: {.callout-note title="Objectif"}
+Réunir tout le module pour produire les trois graphiques du bulletin mensuel
+de l'ONG, dans une mission de l'Observatoire du Golfe.
+:::
+
+## Au programme
+
+- l'évolution du prix du maïs sur chacun des quatre marchés
+- la comparaison des quatre produits en juin
+- l'écart entre le Togo et le Bénin, puis l'assemblage des trois graphiques
+
+Le mini-projet sera corrigé étape par étape, sur les prix des quatre marchés
+et la table des marchés du module 3.
+
+::::: {#lr-apercu-pro}
+::: {.callout-tip title="Leçon de l'accès Pro, en préparation"}
+Cette leçon de l'accès Pro est en cours de rédaction. En attendant, la leçon
+[6.1 Premier graphique avec ggplot2](6.1-premier-graphique.qmd) est gratuite
+et présente tout le module.
+
+[Être prévenu de l'ouverture](../../communaute.qmd#whatsapp){.btn .btn-primary}
+:::
+:::::

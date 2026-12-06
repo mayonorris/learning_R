@@ -134,7 +134,15 @@
     { id: "5.5", titre: "Un peu de regex", chemin: "modules/05-textes/5.5-un-peu-de-regex.html", pro: true },
     { id: "5.6", titre: "Harmoniser noms et lieux", chemin: "modules/05-textes/5.6-harmoniser-noms-et-lieux.html", pro: true },
     { id: "5.7", titre: "Mini-projet", chemin: "modules/05-textes/5.7-mini-projet.html", pro: true },
-    { id: "1.8", titre: "Vos premiers graphiques", chemin: "modules/01-initiation/1.8-premiers-graphiques.html" }
+    { id: "1.8", titre: "Vos premiers graphiques", chemin: "modules/01-initiation/1.8-premiers-graphiques.html" },
+    { id: "6.1", titre: "Premier graphique avec ggplot2", chemin: "modules/06-visualisation/6.1-premier-graphique.html" },
+    { id: "6.2", titre: "Choisir le bon graphique", chemin: "modules/06-visualisation/6.2-choisir-le-graphique.html", pro: true },
+    { id: "6.3", titre: "Couleurs, groupes et légendes", chemin: "modules/06-visualisation/6.3-couleurs-et-legendes.html", pro: true },
+    { id: "6.4", titre: "Petits multiples", chemin: "modules/06-visualisation/6.4-petits-multiples.html", pro: true },
+    { id: "6.5", titre: "Titres, axes et nombres à la française", chemin: "modules/06-visualisation/6.5-titres-et-nombres.html", pro: true },
+    { id: "6.6", titre: "Un graphique prêt pour le rapport", chemin: "modules/06-visualisation/6.6-graphique-de-rapport.html", pro: true },
+    { id: "6.7", titre: "Graphiques interactifs", chemin: "modules/06-visualisation/6.7-graphiques-interactifs.html", pro: true },
+    { id: "6.8", titre: "Mini-projet", chemin: "modules/06-visualisation/6.8-mini-projet.html", pro: true }
   ];
   // contenu : une ligne pour l'attestation de fin de module, comme sur l'accueil.
   var MODULES = [
@@ -143,7 +151,8 @@
     { num: "2", titre: "Structures de données", chemin: "modules/02-structures/", contenu: "Matrices, facteurs, listes et data frames, appliqués à une enquête nutritionnelle" },
     { num: "3", titre: "Manipulation de données", chemin: "modules/03-manipulation/", contenu: "Importer, nettoyer, transformer avec dplyr et joindre des tables, sur les prix de quatre marchés" },
     { num: "4", titre: "Manipulation avancée", chemin: "modules/04-manipulation-avancee/", contenu: "Un script modèle pour préparer un export KoboToolbox" },
-    { num: "5", titre: "Textes et expressions régulières", chemin: "modules/05-textes/", contenu: "stringr et expressions régulières, pour fusionner deux listes de bénéficiaires" }
+    { num: "5", titre: "Textes et expressions régulières", chemin: "modules/05-textes/", contenu: "stringr et expressions régulières, pour fusionner deux listes de bénéficiaires" },
+    { num: "6", titre: "Visualisation", chemin: "modules/06-visualisation/", contenu: "ggplot2, du premier graphique au graphique de rapport, sur les prix de quatre marchés" }
   ];
   // Missions de l'Observatoire du Golfe, un fil narratif fictif (prototype sur
   // le module 3). image : bannière, depuis la racine du site. statut : titre
@@ -152,7 +161,7 @@
     "3": { nom: "Mission Marchés", image: "assets/missions/marches.svg", statut: "analyste" }
   };
   // Durée des leçons en minutes, comme dans leur sous-titre : 10, sauf ici.
-  var MINUTES = { "1.7": 15, "1.8": 12, "2.7": 15, "3.7": 20, "4.8": 20, "5.5": 15, "5.7": 20 };
+  var MINUTES = { "1.7": 15, "1.8": 12, "2.7": 15, "3.7": 20, "4.8": 20, "5.5": 15, "5.7": 20, "6.8": 20 };
   var CLE = "learningr-progression-v1";
   var OBJECTIF = 3; // leçons par semaine (US-17)
   // Jours proposés pour le rendez-vous : numéro JavaScript (0 = dimanche) et code iCalendar.
