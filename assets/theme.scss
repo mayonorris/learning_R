@@ -117,3 +117,57 @@ p > .btn-lg {
   flex: 1 1 16rem;
   margin: 0;
 }
+
+// Encadré « Module 6 · Visualisation » à la fin des leçons 1.8 et 3.7 : la même
+// évolution avec plot() puis avec ggplot2, et le lien vers la suite. Masqué
+// sur le site Pro par progression.html.
+.lr-pont-pro {
+  border: 1px solid #D9E0EB;
+  border-radius: 14px;
+  background: #F7FAFE;
+  padding: 1rem 1.25rem .6rem;
+  margin: 1rem 0 1.5rem;
+}
+
+.lr-pont-pro p {
+  margin-bottom: .6rem;
+}
+
+.lr-pont-pro .btn {
+  margin: 0 .25rem .4rem 0;
+}
+
+.lr-pont-images {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem 1rem;
+  margin-bottom: .75rem;
+}
+
+.lr-pont-images figure {
+  flex: 1 1 15rem;
+  margin: 0;
+}
+
+.lr-pont-images img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid #E3E9F2;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.lr-pont-images figcaption {
+  font-size: .85rem;
+  color: #56647A;
+  margin-top: .3rem;
+}
+
+.lr-pont-etiquette {
+  font-size: .8rem;
+  font-weight: 700;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  color: #9C4313;
+}

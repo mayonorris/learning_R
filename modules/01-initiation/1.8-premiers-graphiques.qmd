@@ -1,0 +1,237 @@
+---
+title: "1.8 Vos premiers graphiques"
+subtitle: "Module 1 · Initiation · 12 minutes"
+format:
+  live-html:
+    theme: [cosmo, ../../assets/theme.scss]
+    include-after-body: ../../assets/progression.html
+    # Figures plus étroites que par défaut : le texte reste lisible sur téléphone.
+    fig-width: 5
+    fig-height: 3.6
+engine: knitr
+---
+
+{{< include ../../_extensions/r-wasm/live/_knitr.qmd >}}
+
+::: {.callout-note title="Objectif"}
+Tracer vos premiers graphiques avec les fonctions de base de R, puis choisir
+le graphique qui répond à votre question.
+:::
+
+## Une évolution avec `plot()`
+
+Le mini-projet 1.7 donnait le prix du maïs sur huit marchés. Suivons cette
+fois un seul marché, Adawlato à Lomé, de janvier à juin 2026. Les prix sont
+des données d'exemple, en FCFA par kilo.
+
+```{r}
+prix_lome <- c(255, 265, 285, 300, 315, 325)
+plot(prix_lome)
+```
+
+Une ligne suffit, et R choisit seul les axes. Le graphique reste pourtant
+difficile à lire, car il n'a ni titre ni unité. Les arguments de `plot()`
+permettent de le compléter.
+
+```{r}
+plot(prix_lome, type = "b", pch = 19, col = "#276DC3",
+     main = "Prix du maïs à Adawlato (Lomé)",
+     xlab = "Mois de 2026 (1 = janvier)",
+     ylab = "Prix (FCFA par kg)")
+```
+
+| Argument | Rôle |
+| --- | --- |
+| `type = "b"` | Des points reliés par une ligne. `"l"` donne la ligne seule et `"p"` les points seuls |
+| `pch = 19` | Des points pleins |
+| `col` | La couleur, par son nom (`"red"`) ou par son code (`"#276DC3"`) |
+| `main`, `xlab`, `ylab` | Le titre, puis le nom de l'axe horizontal et celui de l'axe vertical |
+
+## Ajouter un repère avec `abline()`
+
+`abline()` ajoute une droite au graphique déjà tracé. Avec `h =`, la droite
+est horizontale, ce qui permet par exemple de situer chaque mois par rapport
+à la moyenne.
+
+```{r}
+plot(prix_lome, type = "b", pch = 19, col = "#276DC3",
+     main = "Prix du maïs à Adawlato (Lomé)",
+     xlab = "Mois de 2026 (1 = janvier)", ylab = "Prix (FCFA par kg)")
+abline(h = mean(prix_lome), lty = 2, col = "#C2571A")
+```
+
+Les trois premiers mois sont sous la moyenne de 290,8 FCFA et les trois
+derniers au-dessus, si bien que la hausse se lit d'un coup d'œil. `lty = 2`
+trace la droite en pointillés.
+
+## À vous de lancer
+
+Changez la couleur, le titre ou le type (`"l"`, `"p"`, `"b"`), puis relancez.
+`abline()` dessine sur le graphique en cours, c'est pourquoi elle se lance
+dans la même cellule que `plot()`.
+
+```{webr}
+#| fig-width: 5
+#| fig-height: 3.6
+prix_lome <- c(255, 265, 285, 300, 315, 325)
+plot(prix_lome, type = "b", pch = 19, col = "#276DC3",
+     main = "Prix du maïs à Adawlato (Lomé)",
+     xlab = "Mois de 2026 (1 = janvier)", ylab = "Prix (FCFA par kg)")
+abline(h = mean(prix_lome), lty = 2, col = "#C2571A")
+```
+
+## Comparer des marchés avec `barplot()`
+
+Pour comparer des catégories, comme les huit marchés du mini-projet 1.7, une
+courbe induirait en erreur, car rien ne relie un marché au suivant. Des barres
+conviennent mieux.
+
+```{r}
+prix_mais <- c(250, 300, NA, 275, 225, 310, 260, NA)
+barplot(prix_mais, names.arg = paste0("M", 1:8), col = "#276DC3",
+        main = "Prix du maïs sur huit marchés",
+        ylab = "Prix (FCFA par kg)")
+```
+
+Les marchés M3 et M8 n'ont pas de barre, puisque leur relevé manque (`NA`).
+Une barre à zéro aurait au contraire laissé croire à un maïs gratuit.
+
+## Une répartition avec `hist()` et `boxplot()`
+
+Voici les 24 relevés du maïs sur quatre marchés, de janvier à juin, dont un
+manquant. L'histogramme compte les relevés par tranche de prix.
+
+```{r}
+releves_mais <- c(255, 265, 285, 300, 315, 325,   # Adawlato
+                  225, 245, 255, 275, 275, 290,   # Kara
+                  275, 295, 295, 305, 325, 335,   # Dantokpa
+                  230, 235, 240, 265, NA, 280)    # Arzèkè
+hist(releves_mais, col = "#BFD4EE",
+     main = "Répartition des prix du maïs",
+     xlab = "Prix (FCFA par kg)", ylab = "Nombre de relevés")
+```
+
+La boîte à moustaches résume la même répartition en une ligne.
+
+```{r}
+boxplot(releves_mais, horizontal = TRUE, col = "#BFD4EE",
+        main = "Prix du maïs, de janvier à juin",
+        xlab = "Prix (FCFA par kg)")
+```
+
+La boîte contient la moitié centrale des relevés, et le trait épais marque la
+médiane, ici 275 FCFA. Les moustaches s'étendent ensuite jusqu'aux valeurs les
+plus basses et les plus hautes. Comme `mean(..., na.rm = TRUE)`, `hist()` et
+`boxplot()` laissent de côté le relevé manquant.
+
+## Quel graphique pour quelle question ?
+
+| Votre question | Graphique | Fonction |
+| --- | --- | --- |
+| Comment une valeur évolue-t-elle dans le temps ? | Courbe | `plot(x, type = "b")` |
+| Quelle catégorie est la plus haute ? | Barres | `barplot()` |
+| Comment les valeurs se répartissent-elles ? | Histogramme ou boîte à moustaches | `hist()`, `boxplot()` |
+
+## Enregistrer un graphique dans RStudio
+
+Dans RStudio, le bouton **Export** de l'onglet **Plots** enregistre le
+graphique affiché. Par le code, on ouvre d'abord un fichier image avec
+`png()`, on trace ensuite le graphique, puis on ferme le fichier avec
+`dev.off()`.
+
+```r
+png("prix_lome.png", width = 800, height = 600)
+plot(prix_lome, type = "b", main = "Prix du maïs à Adawlato (Lomé)")
+dev.off()
+```
+
+Dans cette page, en revanche, le code tourne dans votre navigateur. Le
+fichier serait donc écrit dans un espace temporaire, et non sur votre
+téléphone ou votre ordinateur.
+
+## Exercice
+
+Voici le prix du riz local à Adawlato, de janvier à juin. Tracez son évolution
+en courbe avec un titre, puis ajoutez la droite de sa moyenne.
+
+```{webr}
+#| exercise: ex_riz
+#| fig-width: 5
+#| fig-height: 3.6
+riz_lome <- c(580, 590, 575, 595, 565, 570)
+plot(riz_lome, type = "b", main = ______)
+abline(h = ______)
+```
+
+```{webr}
+#| exercise: ex_riz
+#| check: true
+code <- gsub("[[:space:]]", "", paste(.user_code, collapse = ""))
+if (!grepl("plot(riz_lome", code, fixed = TRUE)) {
+  list(correct = FALSE, message = "Pas encore. Tracez riz_lome avec plot().")
+} else if (!grepl("main=[\"']", code)) {
+  list(correct = FALSE, message = "Pas encore. Donnez un titre entre guillemets : main = \"Prix du riz local\".")
+} else if (!grepl("abline(h=mean(riz_lome", code, fixed = TRUE)) {
+  list(correct = FALSE, message = "Pas encore. La droite de la moyenne s'écrit abline(h = mean(riz_lome)).")
+} else {
+  list(correct = TRUE, message = "Bravo. Le riz reste autour de 579 FCFA, alors que le maïs a gagné 70 FCFA en six mois.")
+}
+```
+
+::: {.hint exercise="ex_riz"}
+Le titre va entre guillemets dans `main`, et la moyenne se calcule avec
+`mean(riz_lome)`.
+:::
+
+::: {.solution exercise="ex_riz"}
+```r
+riz_lome <- c(580, 590, 575, 595, 565, 570)
+plot(riz_lome, type = "b", main = "Prix du riz local à Adawlato (Lomé)")
+abline(h = mean(riz_lome))
+```
+:::
+
+## Et ensuite ?
+
+::: {.lr-pont-pro}
+```{=html}
+<div class="lr-pont-images">
+  <figure>
+    <img src="../../assets/visualisation/pont-base.png" width="800" height="640" loading="lazy" alt="Courbe du prix moyen du maïs de janvier à juin 2026, tracée avec plot() : des points bleus reliés, de 246 à 308 FCFA par kilo.">
+    <figcaption>Avec <code>plot()</code>, comme dans cette leçon</figcaption>
+  </figure>
+  <figure>
+    <img src="../../assets/visualisation/pont-ggplot2.png" width="800" height="736" loading="lazy" alt="Le même prix tracé avec ggplot2 : un panneau par marché, en bleu pour le Togo et en orange pour le Bénin, avec la hausse de janvier à juin écrite dans chaque panneau, de 22% à 29%.">
+    <figcaption>Avec ggplot2, au module 6</figcaption>
+  </figure>
+</div>
+```
+
+[Module 6 · Visualisation]{.lr-pont-etiquette}
+
+**La même évolution, prête pour un rapport.** Dans la seconde version, le
+prix du maïs est tracé avec ggplot2, avec un panneau par marché, une couleur
+par pays et un titre qui dit le résultat. C'est l'objet du module 6, en préparation. Sa
+première leçon sera gratuite, et la suite, jusqu'aux graphiques interactifs
+avec plotly, fera partie de l'accès Pro.
+
+[Être prévenu de l'ouverture](../../communaute.qmd#whatsapp){.btn .btn-primary}
+[Voir le cursus](../../cursus.qmd){.btn .btn-outline-primary}
+:::
+
+## À retenir
+
+- `plot(x, type = "b")` trace une évolution, et `main`, `xlab`, `ylab` la
+  rendent lisible.
+- `abline(h = valeur)` ajoute un repère au graphique en cours.
+- `barplot()` compare des catégories, tandis que `hist()` et `boxplot()`
+  montrent une répartition.
+- Dans RStudio, `png()` puis `dev.off()` enregistrent le graphique dans un
+  fichier.
+
+## Bilan du module 1
+
+Vous savez maintenant ranger des valeurs, manipuler des vecteurs, écrire des
+conditions, des boucles et vos propres fonctions, puis montrer vos résultats
+en graphique. Le module 2 passe aux tableaux, avec les matrices, les listes et
+les data frames.

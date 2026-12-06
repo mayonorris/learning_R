@@ -47,7 +47,7 @@ pouvez, ouvrez la première leçon en Wi-Fi.
 | Module | Contenu | Leçons |
 | --- | --- | --- |
 | [Module 0 · Démarrer](modules/00-demarrer/index.qmd) | À quoi sert R, premiers calculs, installation, aide et messages d'erreur | 4 |
-| [Module 1 · Initiation](modules/01-initiation/index.qmd) | Types, vecteurs, fonctions de base, conditions, boucles, vos propres fonctions | 7 |
+| [Module 1 · Initiation](modules/01-initiation/index.qmd) | Types, vecteurs, fonctions de base, conditions, boucles, vos propres fonctions, premiers graphiques | 8 |
 | [Module 2 · Structures de données](modules/02-structures/index.qmd) | Matrices, facteurs, listes, data frames, une enquête nutritionnelle | 7 |
 | [Module 3 · Manipulation de données](modules/03-manipulation/index.qmd) | Importer, nettoyer, dplyr, jointures, les prix sur quatre marchés | 7 |
 | [Module 4 · Manipulation avancée](modules/04-manipulation-avancee/index.qmd) | Un script modèle pour préparer un export KoboToolbox | 8, dont 1 gratuite |

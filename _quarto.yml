@@ -24,6 +24,9 @@ project:
     - "assets/missions/*"
     # Vidéos courtes et leur image d'aperçu.
     - "assets/videos/*"
+    # Images de l'encadré « Module 6 · Visualisation » (leçons 1.8 et 3.7),
+    # produites par outils/visualisation/pont.R.
+    - "assets/visualisation/*"
     - "data/*.csv"
 
 lang: fr
@@ -80,6 +83,7 @@ website:
             - modules/01-initiation/1.5-boucles.qmd
             - modules/01-initiation/1.6-ecrire-ses-fonctions.qmd
             - modules/01-initiation/1.7-mini-projet.qmd
+            - modules/01-initiation/1.8-premiers-graphiques.qmd
         - section: "Module 2 · Structures de données"
           href: modules/02-structures/index.qmd
           contents:

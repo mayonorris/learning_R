@@ -133,12 +133,13 @@
     { id: "5.4", titre: "Chercher un motif", chemin: "modules/05-textes/5.4-chercher-un-motif.html", pro: true },
     { id: "5.5", titre: "Un peu de regex", chemin: "modules/05-textes/5.5-un-peu-de-regex.html", pro: true },
     { id: "5.6", titre: "Harmoniser noms et lieux", chemin: "modules/05-textes/5.6-harmoniser-noms-et-lieux.html", pro: true },
-    { id: "5.7", titre: "Mini-projet", chemin: "modules/05-textes/5.7-mini-projet.html", pro: true }
+    { id: "5.7", titre: "Mini-projet", chemin: "modules/05-textes/5.7-mini-projet.html", pro: true },
+    { id: "1.8", titre: "Vos premiers graphiques", chemin: "modules/01-initiation/1.8-premiers-graphiques.html" }
   ];
   // contenu : une ligne pour l'attestation de fin de module, comme sur l'accueil.
   var MODULES = [
     { num: "0", titre: "Démarrer", chemin: "modules/00-demarrer/", contenu: "À quoi sert R, premiers calculs, installation, aide et messages d'erreur" },
-    { num: "1", titre: "Initiation", chemin: "modules/01-initiation/", contenu: "Types, vecteurs, fonctions de base, conditions, boucles et fonctions écrites soi-même" },
+    { num: "1", titre: "Initiation", chemin: "modules/01-initiation/", contenu: "Types, vecteurs, fonctions de base, conditions, boucles, fonctions écrites soi-même et premiers graphiques" },
     { num: "2", titre: "Structures de données", chemin: "modules/02-structures/", contenu: "Matrices, facteurs, listes et data frames, appliqués à une enquête nutritionnelle" },
     { num: "3", titre: "Manipulation de données", chemin: "modules/03-manipulation/", contenu: "Importer, nettoyer, transformer avec dplyr et joindre des tables, sur les prix de quatre marchés" },
     { num: "4", titre: "Manipulation avancée", chemin: "modules/04-manipulation-avancee/", contenu: "Un script modèle pour préparer un export KoboToolbox" },
@@ -151,7 +152,7 @@
     "3": { nom: "Mission Marchés", image: "assets/missions/marches.svg", statut: "analyste" }
   };
   // Durée des leçons en minutes, comme dans leur sous-titre : 10, sauf ici.
-  var MINUTES = { "1.7": 15, "2.7": 15, "3.7": 20, "4.8": 20, "5.5": 15, "5.7": 20 };
+  var MINUTES = { "1.7": 15, "1.8": 12, "2.7": 15, "3.7": 20, "4.8": 20, "5.5": 15, "5.7": 20 };
   var CLE = "learningr-progression-v1";
   var OBJECTIF = 3; // leçons par semaine (US-17)
   // Jours proposés pour le rendez-vous : numéro JavaScript (0 = dimanche) et code iCalendar.
@@ -1169,7 +1170,7 @@
   /* ---------- Promotion datée ---------- */
   // Réglée dans _variables.yml : nom, premier jour et lien du groupe. Le module 1
   // se suit en trois semaines, trois leçons par semaine au plus, après le module 0.
-  var SEMAINES_PROMO = [["1.1", "1.2", "1.3"], ["1.4", "1.5", "1.6"], ["1.7"]];
+  var SEMAINES_PROMO = [["1.1", "1.2", "1.3"], ["1.4", "1.5", "1.6"], ["1.7", "1.8"]];
   function nomJour(d) { return JOURS.filter(function (j) { return j.js === d.getDay(); })[0].nom; }
   function plusJours(d, n) { return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n); }
   function plage(a, b) {
@@ -1386,6 +1387,18 @@
     // Leçon d'essai d'un parcours métier, par exemple suivi-evaluation/essai.html.
     var essai = location.pathname.match(/\/([a-z-]+)\/essai\.html$/);
     if (essai) suivreEssai(essai[1]);
+    // Encadré « Module 6 · Visualisation » (leçons 1.8 et 3.7). Sur le site Pro,
+    // aucune leçon ne porte la marque « pro » : l'encadré, qui présente l'accès
+    // Pro, y est masqué. Ailleurs, ses clics sont comptés.
+    var ponts = document.querySelectorAll(".lr-pont-pro");
+    if (ponts.length && !LECONS.some(function (l) { return l.pro; })) {
+      Array.prototype.forEach.call(ponts, function (b) { b.hidden = true; });
+    } else if (ponts.length) {
+      document.addEventListener("click", function (e) {
+        var a = e.target.closest && e.target.closest(".lr-pont-pro a");
+        if (a) compter("evenement/pont-module-6/" + (lecon ? lecon.id : "autre"), "Encadré du module 6 : " + a.textContent.trim());
+      }, true);
+    }
     etatMissionModule();
     var p = document.getElementById("lr-progression");
     if (p) pageProgression(p);
