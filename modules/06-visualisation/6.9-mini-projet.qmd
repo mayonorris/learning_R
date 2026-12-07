@@ -8,24 +8,25 @@ format:
 ---
 
 ::: {.callout-note title="Objectif"}
-Réunir tout le module pour produire les trois graphiques du bulletin mensuel
-de l'ONG, dans une mission de l'Observatoire du Golfe.
+Réunir tout le module pour produire les trois graphiques commentés du bulletin
+mensuel de l'ONG, puis les assembler en une seule image avec patchwork.
 :::
 
 ## Au programme
 
-- l'évolution du prix du maïs sur chacun des quatre marchés
-- la comparaison des quatre produits en juin
-- l'écart entre le Togo et le Bénin, puis l'assemblage des trois graphiques
+- l'évolution du prix du maïs sur les quatre marchés, avec un panneau par marché et une couleur par pays
+- la comparaison des quatre produits en juin, en barres triées et étiquetées
+- l'écart de prix entre le Togo et le Bénin, en pourcentage
+- l'assemblage des trois graphiques en une seule image avec patchwork, lisible sur un téléphone
 
-Le mini-projet sera corrigé étape par étape, sur les prix des quatre marchés
-et la table des marchés du module 3.
+La leçon compte 4 exercices corrigés automatiquement, sur les prix des quatre marchés.
 
 ::::: {#lr-apercu-pro}
-::: {.callout-tip title="Leçon de l'accès Pro, en préparation"}
-Cette leçon de l'accès Pro est en cours de rédaction. En attendant, la leçon
-[6.1 Premier graphique avec ggplot2](6.1-premier-graphique.qmd) est gratuite
-et présente tout le module.
+::: {.callout-tip title="Leçon de l'accès Pro"}
+Cette leçon fait partie de l'accès Pro, qui ouvrira avec le paiement par
+mobile money. En attendant, la leçon
+[6.1 Premier graphique avec ggplot2](6.1-premier-graphique.qmd) est gratuite et présente
+tout le module.
 
 [Être prévenu de l'ouverture](../../communaute.qmd#whatsapp){.btn .btn-primary}
 :::

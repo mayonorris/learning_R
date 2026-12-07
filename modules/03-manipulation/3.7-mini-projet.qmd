@@ -302,8 +302,8 @@ suivi-évaluation attend déjà votre aide pour son export KoboToolbox.
 des quatre marchés, comme dans la seconde version. Ce graphique est tracé avec
 ggplot2, avec un panneau par marché, une couleur par pays et la hausse écrite
 dans chaque panneau. C'est l'objet du module 6, dont la première leçon est
-gratuite. La suite, jusqu'aux graphiques interactifs avec plotly, est en
-préparation et fera partie de l'accès Pro.
+gratuite. La suite, jusqu'au bulletin complet du mini-projet 6.9, fait partie
+de l'accès Pro, qui ouvrira avec le paiement par mobile money.
 
 [Commencer la leçon 6.1](../06-visualisation/6.1-premier-graphique.qmd){.btn .btn-primary}
 [Voir le module 6](../06-visualisation/index.qmd){.btn .btn-outline-primary}
