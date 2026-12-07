@@ -1286,6 +1286,31 @@
     });
   }
 
+  /* ---------- Indice et solution dans l'écran ---------- */
+  // quarto-live affiche l'indice et la solution sous la sortie de R, sans faire
+  // défiler la page. Sur un téléphone, ils apparaissent donc souvent hors de
+  // l'écran, et seul le bouton change. On les amène dans l'écran, avec un
+  // liseré bref (désactivé si l'appareil demande moins d'animations).
+  function suivreAides() {
+    if (!window.MutationObserver) return;
+    var reduit = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    new MutationObserver(function (mutations) {
+      mutations.forEach(function (m) {
+        var e = m.target;
+        if (!e.classList || !(e.classList.contains("exercise-hint") || e.classList.contains("exercise-solution"))) return;
+        if (e.classList.contains("d-none") || (m.oldValue || "").indexOf("d-none") < 0) return;
+        e.classList.remove("lr-aide-revelee");
+        void e.offsetWidth;
+        e.classList.add("lr-aide-revelee");
+        var r = e.getBoundingClientRect();
+        var haut = window.innerHeight || document.documentElement.clientHeight;
+        if (r.top < 0 || r.bottom > haut) {
+          e.scrollIntoView({ behavior: reduit ? "auto" : "smooth", block: r.height > haut * 0.8 ? "start" : "nearest" });
+        }
+      });
+    }).observe(document.body, { attributes: true, attributeFilter: ["class"], attributeOldValue: true, subtree: true });
+  }
+
   /* ---------- Interface des exercices en français ---------- */
   // quarto-live affiche ses boutons et ses messages en anglais : on les traduit
   // dès leur apparition, avant qu'ils ne s'affichent. Le code tapé par
@@ -1373,6 +1398,7 @@
 
   function demarrer() {
     traduireExercices();
+    if (document.querySelector(".exercise-hint, .exercise-solution")) suivreAides();
     var m = location.pathname.match(/\/(\d\.\d)-[^\/]*\.html$/);
     var lecon = m ? leconDuChemin(cheminRelatif(location.href)) : null;
     // Une page d'aperçu d'une leçon Pro ne se termine pas : pas de bloc de fin.

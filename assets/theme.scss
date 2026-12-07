@@ -171,3 +171,39 @@ p > .btn-lg {
   text-transform: uppercase;
   color: #9C4313;
 }
+
+// Indice et solution des exercices. quarto-live les affiche sans titre, sous
+// la sortie de R : un titre les distingue d'une sortie, et un liseré bref
+// signale leur apparition après le défilement (voir suivreAides()).
+.exercise-hint,
+.exercise-solution {
+  scroll-margin-top: 6rem;
+  scroll-margin-bottom: 1rem;
+}
+
+.exercise-hint::before,
+.exercise-solution::before {
+  display: block;
+  margin-bottom: .4rem;
+  font-size: .8rem;
+  font-weight: 700;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  color: #9C4313;
+}
+
+.exercise-hint::before { content: "Indice"; }
+.exercise-solution::before { content: "Solution"; }
+
+.lr-aide-revelee {
+  animation: lr-aide-revelee 1.6s ease-out;
+}
+
+@keyframes lr-aide-revelee {
+  from { box-shadow: 0 0 0 4px rgba(194, 87, 26, .45); }
+  to { box-shadow: 0 0 0 4px rgba(194, 87, 26, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lr-aide-revelee { animation: none; }
+}
