@@ -15,19 +15,17 @@ graphiques qui trompent le lecteur.
 ## Au programme
 
 - une question, un graphique : évolution, comparaison, répartition, relation
-- `geom_col()`, `geom_histogram()`, `geom_boxplot()` et `geom_point()` sur les
-  prix des quatre marchés
-- les pièges courants, comme l'axe vertical tronqué, le camembert à dix parts
-  ou le double axe
+- `geom_col()`, `geom_histogram()`, `geom_boxplot()` et `geom_point()` sur les prix des quatre marchés
+- les pièges courants, comme l'axe vertical tronqué, le camembert à dix parts ou le double axe
 
-La leçon comptera des exercices corrigés automatiquement, sur les prix des
-quatre marchés.
+La leçon compte 2 exercices corrigés automatiquement, sur les prix des quatre marchés.
 
 ::::: {#lr-apercu-pro}
-::: {.callout-tip title="Leçon de l'accès Pro, en préparation"}
-Cette leçon de l'accès Pro est en cours de rédaction. En attendant, la leçon
-[6.1 Premier graphique avec ggplot2](6.1-premier-graphique.qmd) est gratuite
-et présente tout le module.
+::: {.callout-tip title="Leçon de l'accès Pro"}
+Cette leçon fait partie de l'accès Pro, qui ouvrira avec le paiement par
+mobile money. En attendant, la leçon
+[6.1 Premier graphique avec ggplot2](6.1-premier-graphique.qmd) est gratuite et présente
+tout le module.
 
 [Être prévenu de l'ouverture](../../communaute.qmd#whatsapp){.btn .btn-primary}
 :::
