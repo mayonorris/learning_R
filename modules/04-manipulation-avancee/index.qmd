@@ -1,6 +1,6 @@
 ---
 title: "Module 4 · Manipulation avancée"
-subtitle: "8 leçons · environ 90 minutes · Freemium : la leçon 4.1 est gratuite"
+subtitle: "8 leçons · environ 92 minutes · Freemium : la leçon 4.1 est gratuite"
 format:
   html:
     theme: [cosmo, ../../assets/theme.scss]
@@ -38,7 +38,7 @@ particulier dplyr (leçons 3.4 et 3.5).
 
 | Leçon | Durée | Accès |
 | --- | --- | --- |
-| [4.1 Penser en pipeline](4.1-penser-en-pipeline.qmd) | 10 min | Gratuit |
+| [4.1 Penser en pipeline](4.1-penser-en-pipeline.qmd) | 12 min | Gratuit |
 | [4.2 Passer en revue un export brut](4.2-passer-en-revue.qmd) | 10 min | Pro |
 | [4.3 Corriger les types](4.3-corriger-les-types.qmd) | 10 min | Pro |
 | [4.4 Le rôle de chaque variable](4.4-role-des-variables.qmd) | 10 min | Pro |

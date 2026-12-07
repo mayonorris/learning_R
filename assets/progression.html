@@ -142,7 +142,9 @@
     { id: "6.5", titre: "Titres, axes et nombres à la française", chemin: "modules/06-visualisation/6.5-titres-et-nombres.html", pro: true },
     { id: "6.6", titre: "Un graphique prêt pour le rapport", chemin: "modules/06-visualisation/6.6-graphique-de-rapport.html", pro: true },
     { id: "6.7", titre: "Graphiques interactifs", chemin: "modules/06-visualisation/6.7-graphiques-interactifs.html", pro: true },
-    { id: "6.8", titre: "Mini-projet", chemin: "modules/06-visualisation/6.8-mini-projet.html", pro: true }
+    { id: "6.9", titre: "Mini-projet", chemin: "modules/06-visualisation/6.9-mini-projet.html", pro: true },
+    // Ajoutée après le mini-projet : LECONS garde l'ordre du code de reprise.
+    { id: "6.8", titre: "Du fichier brut au graphique", chemin: "modules/06-visualisation/6.8-du-fichier-au-graphique.html", pro: true }
   ];
   // contenu : une ligne pour l'attestation de fin de module, comme sur l'accueil.
   var MODULES = [
@@ -161,7 +163,7 @@
     "3": { nom: "Mission Marchés", image: "assets/missions/marches.svg", statut: "analyste" }
   };
   // Durée des leçons en minutes, comme dans leur sous-titre : 10, sauf ici.
-  var MINUTES = { "1.7": 15, "1.8": 12, "2.7": 15, "3.7": 20, "4.8": 20, "5.5": 15, "5.7": 20, "6.8": 20 };
+  var MINUTES = { "1.7": 15, "1.8": 12, "2.7": 15, "3.7": 20, "4.1": 12, "4.8": 20, "5.5": 15, "5.7": 20, "6.8": 20, "6.9": 20 };
   var CLE = "learningr-progression-v1";
   var OBJECTIF = 3; // leçons par semaine (US-17)
   // Jours proposés pour le rendez-vous : numéro JavaScript (0 = dimanche) et code iCalendar.
@@ -379,7 +381,12 @@
     for (var i = 0; i < MODULES.length; i++) if (MODULES[i].chemin === chemin) return MODULES[i];
     return null;
   }
-  function leconsDuModule(mod) { return LECONS.filter(function (l) { return l.id.split(".")[0] === mod.num; }); }
+  // Dans l'ordre des numéros, car une leçon ajoutée plus tard va à la fin de LECONS.
+  function leconsDuModule(mod) { return LECONS.filter(function (l) { return l.id.split(".")[0] === mod.num; }).sort(parNumero); }
+  function parNumero(a, b) {
+    var x = a.id.split("."), y = b.id.split(".");
+    return (x[0] - y[0]) || (x[1] - y[1]);
+  }
   function nbFaites(etat, mod) { return leconsDuModule(mod).filter(function (l) { return etat.faites[l.id]; }).length; }
   function moduleDeLecon(lecon) { return MODULES.filter(function (m) { return m.num === lecon.id.split(".")[0]; })[0]; }
   function moduleTermine(etat, mod) { return !!mod && nbFaites(etat, mod) === leconsDuModule(mod).length; }
@@ -398,10 +405,7 @@
 
   /* ---------- Ordre du cursus, leçon suivante et leçon à reprendre ---------- */
   // LECONS garde l'ordre du code de reprise ; le cursus suit l'ordre des numéros.
-  var ORDRE = LECONS.slice().sort(function (a, b) {
-    var x = a.id.split("."), y = b.id.split(".");
-    return (x[0] - y[0]) || (x[1] - y[1]);
-  });
+  var ORDRE = LECONS.slice().sort(parNumero);
   function duree(l) { return (MINUTES[l.id] || 10) + " min"; }
   function apres(lecon, filtre) {
     for (var k = ORDRE.indexOf(lecon) + 1; k < ORDRE.length; k++) if (!filtre || filtre(ORDRE[k])) return ORDRE[k];

@@ -1,5 +1,5 @@
 ---
-title: "6.8 Mini-projet : le bulletin des prix"
+title: "6.9 Mini-projet : le bulletin des prix"
 subtitle: "Module 6 · Visualisation · 20 minutes · Accès Pro"
 format:
   html:

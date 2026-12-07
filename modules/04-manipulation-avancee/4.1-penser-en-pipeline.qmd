@@ -1,6 +1,6 @@
 ---
 title: "4.1 Penser en pipeline"
-subtitle: "Module 4 · Manipulation avancée · 10 minutes · Leçon gratuite"
+subtitle: "Module 4 · Manipulation avancée · 12 minutes · Leçon gratuite"
 format:
   live-html:
     theme: [cosmo, ../../assets/theme.scss]
@@ -218,6 +218,82 @@ names(ds)
 ```
 :::
 
+## Les pipes de magrittr
+
+Avant que `|>` n'arrive dans R, avec la version 4.1 en 2021, la plupart des
+scripts utilisaient le pipe `%>%`, du package magrittr. Vous le croiserez donc
+souvent dans le code de vos collègues et sur Internet. dplyr le rend
+d'ailleurs disponible dès `library(dplyr)`.
+
+### `%>%` ou `|>`
+
+Les deux pipes font le même travail dans la plupart des cas. Ils diffèrent
+toutefois lorsque le tableau ne doit pas aller en premier argument. C'est le
+cas de `aggregate()`, qui calcule une statistique par groupe et attend d'abord
+une formule, puis les données. `%>%` désigne alors le tableau par un point,
+tandis que `|>` le désigne par un tiret bas, placé après un argument nommé.
+
+```{r}
+# Le prix moyen de chaque produit, avec les deux pipes
+prix %>% aggregate(prix_fcfa_kg ~ produit, data = ., FUN = mean)
+prix |> aggregate(prix_fcfa_kg ~ produit, data = _, FUN = mean)
+```
+
+Les deux lignes donnent le même tableau. Par ailleurs, `%>%` accepte une
+fonction sans parenthèses, comme `prix %>% nrow`, alors que `prix |> nrow`
+provoque une erreur. Enfin, `|>` fait partie de R et ne demande aucun package.
+Le cours garde donc `|>`, et vous savez désormais lire `%>%`.
+
+### Deux pipes que `|>` ne connaît pas
+
+magrittr apporte en outre deux pipes sans équivalent dans R. Ils demandent
+`library(magrittr)`, car dplyr ne fournit que `%>%`.
+
+Le pipe en T, `%T>%`, envoie le tableau vers une fonction pour son effet, par
+exemple pour l'afficher ou l'enregistrer, puis poursuit la chaîne avec le
+tableau intact. On contrôle ainsi une étape intermédiaire sans couper la
+chaîne.
+
+```{r}
+library(magrittr)
+prix %>%
+  group_by(produit) %>%
+  summarise(moyenne = mean(prix_fcfa_kg, na.rm = TRUE)) %T>%
+  print() %>%
+  filter(moyenne > 500)
+```
+
+Le premier tableau est affiché par `print()`, au milieu de la chaîne, et le
+second est le résultat final. De même, `%T>% write.csv("etape.csv")`
+enregistrerait l'étape intermédiaire dans un fichier.
+
+Le pipe d'affectation, `%<>%`, transforme un objet puis range le résultat sous
+le même nom. Dans un script modèle, `ds %<>% filter(...)` remplace ainsi
+`ds <- ds |> filter(...)`.
+
+```{r}
+ds <- read.csv("data/prix_marches.csv")
+ds %<>% filter(!is.na(prix_fcfa_kg))
+nrow(ds)
+```
+
+Les trois relevés manquants ont disparu de `ds`, qui compte désormais 93
+lignes au lieu de 96.
+
+::: {.callout-warning title="Un raccourci qui écrase sans prévenir"}
+`%<>%` remplace l'objet de départ, sans que rien ne le signale au début de la
+ligne. Une ligne relancée applique donc deux fois la même transformation. Par
+exemple, `ds %<>% mutate(prix_fcfa_kg = prix_fcfa_kg / 1000)` diviserait les
+prix par un million au second lancement. Avec `ds <- ds |> ...`, le nom placé
+à gauche rappelle au contraire que l'objet est remplacé. Le cours garde donc
+cette écriture, et `%<>%` reste un raccourci à reconnaître dans le code des
+autres.
+:::
+
+Dans l'accès Pro, la leçon
+[6.8 Du fichier brut au graphique](../06-visualisation/6.8-du-fichier-au-graphique.qmd)
+enchaîne ces pipes du fichier brut jusqu'au graphique du rapport.
+
 ## Ce qui vous attend : un vrai export Kobo
 
 Le fil conducteur des leçons suivantes est l'export brut d'une enquête auprès
@@ -246,3 +322,6 @@ réutiliserez sur vos propres enquêtes.
   ajout.
 - Un script modèle range le chemin du fichier en tête et travaille sur un
   tableau générique, `ds`.
+- `%>%`, du package magrittr, fait le même travail que `|>`. magrittr apporte
+  en outre `%T>%`, qui affiche ou enregistre une étape sans couper la chaîne,
+  et `%<>%`, qui écrase l'objet de départ.

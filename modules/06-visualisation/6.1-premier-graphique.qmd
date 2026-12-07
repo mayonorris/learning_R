@@ -194,7 +194,8 @@ Les leçons suivantes feront de ce premier graphique un graphique de rapport.
 - [6.5 Titres, axes et nombres à la française](6.5-titres-et-nombres.qmd)
 - [6.6 Un graphique prêt pour le rapport](6.6-graphique-de-rapport.qmd)
 - [6.7 Graphiques interactifs](6.7-graphiques-interactifs.qmd)
-- [6.8 Mini-projet : le bulletin des prix](6.8-mini-projet.qmd)
+- [6.8 Du fichier brut au graphique](6.8-du-fichier-au-graphique.qmd)
+- [6.9 Mini-projet : le bulletin des prix](6.9-mini-projet.qmd)
 
 Elles se termineront par une mission de l'Observatoire du Golfe, où vous
 préparerez les graphiques du bulletin mensuel de l'ONG. Ces leçons sont en
