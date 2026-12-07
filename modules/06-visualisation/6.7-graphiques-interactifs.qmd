@@ -14,19 +14,19 @@ savoir quand un graphique fixe suffit.
 
 ## Au programme
 
-- `plotly::ggplotly()` pour rendre interactif un graphique ggplot2
-- ggiraph, une solution plus légère
-- les cas où un graphique fixe vaut mieux, comme un rapport imprimé ou un PDF
+- `plotly::ggplotly()` pour rendre interactif un graphique ggplot2, avec l'infobulle, le filtre par la légende et le zoom
+- les réglages pour un téléphone, et ggiraph, une solution environ cinq fois plus légère
+- les cas où un graphique fixe vaut mieux, comme un rapport imprimé, un PDF ou WhatsApp
+- des graphiques calculés à la publication du site, que vous manipulez dans la page avant de pratiquer le code dans RStudio
 
-Les graphiques interactifs de la leçon seront calculés à la publication du
-site, car plotly ajouterait plus de 45 Mo dans votre navigateur. Vous pourrez
-les manipuler dans la page, puis pratiquer le code dans RStudio.
+La leçon compte 2 exercices corrigés automatiquement, sur les prix des quatre marchés.
 
 ::::: {#lr-apercu-pro}
-::: {.callout-tip title="Leçon de l'accès Pro, en préparation"}
-Cette leçon de l'accès Pro est en cours de rédaction. En attendant, la leçon
-[6.1 Premier graphique avec ggplot2](6.1-premier-graphique.qmd) est gratuite
-et présente tout le module.
+::: {.callout-tip title="Leçon de l'accès Pro"}
+Cette leçon fait partie de l'accès Pro, qui ouvrira avec le paiement par
+mobile money. En attendant, la leçon
+[6.1 Premier graphique avec ggplot2](6.1-premier-graphique.qmd) est gratuite et présente
+tout le module.
 
 [Être prévenu de l'ouverture](../../communaute.qmd#whatsapp){.btn .btn-primary}
 :::

@@ -53,7 +53,7 @@ pouvez, ouvrez la première leçon en Wi-Fi.
 | [Module 3 · Manipulation de données](modules/03-manipulation/index.qmd) | Importer, nettoyer, dplyr, jointures, les prix sur quatre marchés | 7 |
 | [Module 4 · Manipulation avancée](modules/04-manipulation-avancee/index.qmd) | Un script modèle pour préparer un export KoboToolbox | 8, dont 1 gratuite |
 | [Module 5 · Textes et expressions régulières](modules/05-textes/index.qmd) | stringr et regex, deux listes de bénéficiaires à fusionner | 7, dont 1 gratuite |
-| [Module 6 · Visualisation](modules/06-visualisation/index.qmd) | ggplot2, du premier graphique au graphique de rapport | 9, dont 1 gratuite et 3 en préparation |
+| [Module 6 · Visualisation](modules/06-visualisation/index.qmd) | ggplot2, du premier graphique au graphique de rapport | 9, dont 1 gratuite et 2 en préparation |
 
 Les modules suivants (analyse, reporting, Shiny) arrivent
 progressivement. Voir le
