@@ -136,7 +136,8 @@ website:
             - modules/06-visualisation/6.5-titres-et-nombres.qmd
             - modules/06-visualisation/6.6-graphique-de-rapport.qmd
             - modules/06-visualisation/6.7-graphiques-interactifs.qmd
-            - modules/06-visualisation/6.8-mini-projet.qmd
+            - modules/06-visualisation/6.8-du-fichier-au-graphique.qmd
+            - modules/06-visualisation/6.9-mini-projet.qmd
         - section: "Parcours · Suivi-évaluation"
           href: suivi-evaluation/index.qmd
           contents:

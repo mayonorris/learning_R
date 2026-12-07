@@ -1,0 +1,36 @@
+---
+title: "6.8 Du fichier brut au graphique"
+subtitle: "Module 6 · Visualisation · 20 minutes · Accès Pro"
+format:
+  html:
+    theme: [cosmo, ../../assets/theme.scss]
+    include-after-body: ../../assets/progression.html
+---
+
+::: {.callout-note title="Objectif"}
+Enchaîner la préparation des données et le graphique, du fichier brut
+jusqu'aux images du rapport, pour voir jusqu'où R permet d'aller.
+:::
+
+## Au programme
+
+- une seule chaîne, de `read.csv()` jusqu'au graphique, et le passage du pipe
+  au `+`
+- `%>%` et `|>`, puis `%T>%` et `%<>%`, au service du graphique
+- une boucle qui enregistre une image par marché, et une fonction qui trace le
+  graphique de n'importe quel produit
+- le format long juste avant `ggplot()`, et des étiquettes calculées dans la
+  chaîne
+
+La leçon comptera des exercices corrigés automatiquement, sur les prix des
+quatre marchés.
+
+::::: {#lr-apercu-pro}
+::: {.callout-tip title="Leçon de l'accès Pro, en préparation"}
+Cette leçon de l'accès Pro est en cours de rédaction. En attendant, la leçon
+[6.1 Premier graphique avec ggplot2](6.1-premier-graphique.qmd) est gratuite
+et présente tout le module.
+
+[Être prévenu de l'ouverture](../../communaute.qmd#whatsapp){.btn .btn-primary}
+:::
+:::::
