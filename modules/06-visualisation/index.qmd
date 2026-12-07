@@ -37,7 +37,7 @@ Ces prix sont des **données d'exemple, inventées** pour le cours.
 | Leçon | Durée | Accès |
 | --- | --- | --- |
 | [6.1 Premier graphique avec ggplot2](6.1-premier-graphique.qmd) | 10 min | Gratuit |
-| [6.2 Choisir le bon graphique](6.2-choisir-le-graphique.qmd) | 10 min | Pro, en préparation |
+| [6.2 Choisir le bon graphique](6.2-choisir-le-graphique.qmd) | 10 min | Pro |
 | [6.3 Couleurs, groupes et légendes](6.3-couleurs-et-legendes.qmd) | 10 min | Pro, en préparation |
 | [6.4 Petits multiples](6.4-petits-multiples.qmd) | 10 min | Pro, en préparation |
 | [6.5 Titres, axes et nombres à la française](6.5-titres-et-nombres.qmd) | 10 min | Pro, en préparation |
@@ -46,8 +46,9 @@ Ces prix sont des **données d'exemple, inventées** pour le cours.
 | [6.8 Mini-projet : le bulletin des prix](6.8-mini-projet.qmd) | 20 min | Pro, en préparation |
 
 ::: {.callout-tip title="L'accès Pro"}
-Les leçons 6.2 à 6.8 sont en préparation. Elles feront partie de l'accès Pro,
-qui ouvrira avec le paiement par mobile money. Pour être prévenu, rejoignez le
+Les leçons 6.2 à 6.8 feront partie de l'accès Pro, qui ouvrira avec le
+paiement par mobile money. La leçon 6.2 est prête, et les suivantes sont en
+préparation. Pour être prévenu, rejoignez le
 [groupe WhatsApp](../../communaute.qmd#whatsapp).
 :::
 
