@@ -197,8 +197,8 @@ Les leçons suivantes feront de ce premier graphique un graphique de rapport.
 - [6.8 Du fichier brut au graphique](6.8-du-fichier-au-graphique.qmd)
 - [6.9 Mini-projet : le bulletin des prix](6.9-mini-projet.qmd)
 
-Elles se termineront par une mission de l'Observatoire du Golfe, où vous
-préparerez les graphiques du bulletin mensuel de l'ONG. Ces leçons sont en
-préparation et feront partie de l'accès Pro.
+Elles se terminent par la mission Bulletin de l'Observatoire du Golfe, où
+vous préparerez les trois graphiques du bulletin mensuel de l'ONG. Ces leçons
+font partie de l'accès Pro, qui ouvrira avec le paiement par mobile money.
 
 [Être prévenu de l'ouverture](../../communaute.qmd#whatsapp){.btn .btn-primary}

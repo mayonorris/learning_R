@@ -7,6 +7,27 @@ format:
     include-after-body: ../../assets/progression.html
 ---
 
+::: {#mission .lr-mission}
+```{=html}
+<img class="lr-mission-image" src="../../assets/missions/bulletin.svg" width="960" height="280" alt="Le bulletin des prix de juin, avec ses courbes et ses barres, envoyé sur un téléphone puis transmis à trois relais de terrain.">
+```
+
+::: {.lr-mission-texte}
+[Mission Bulletin · Observatoire du Golfe]{.lr-mission-etiquette}
+
+Le tableau et la courbe du module 3 ont convaincu l'ONG, qui publie désormais
+un bulletin mensuel des prix pour ses relais de terrain. Pour le numéro de
+juin, il faudra trois graphiques, à savoir l'évolution du maïs sur chacun des
+quatre marchés, la comparaison des quatre produits en juin et l'écart de prix
+entre le Togo et le Bénin. Le module vous apprend à les construire avec
+ggplot2, puis vous les assemblerez en une seule image au mini-projet 6.9.
+
+[Sena, responsable de l'Observatoire]{.lr-mission-signature}
+
+[L'Observatoire du Golfe, Sena et l'ONG sont fictifs, comme les prix du module.]{.lr-mission-note}
+:::
+:::
+
 Un graphique bien construit se lit en quelques secondes, et c'est souvent lui
 que l'on retient d'un rapport. Ce module apprend à les construire avec
 **ggplot2**, du premier graphique au graphique prêt pour un rapport ou pour
@@ -27,6 +48,7 @@ Ces prix sont des **données d'exemple, inventées** pour le cours.
 - Rendre un graphique interactif pour une page web, avec plotly
 - Enchaîner la préparation des données et le graphique, du fichier brut
   jusqu'aux images du rapport
+- Assembler plusieurs graphiques en une seule image, avec patchwork
 
 ## Prérequis
 
@@ -46,13 +68,11 @@ Ces prix sont des **données d'exemple, inventées** pour le cours.
 | [6.6 Un graphique prêt pour le rapport](6.6-graphique-de-rapport.qmd) | 10 min | Pro |
 | [6.7 Graphiques interactifs](6.7-graphiques-interactifs.qmd) | 10 min | Pro |
 | [6.8 Du fichier brut au graphique](6.8-du-fichier-au-graphique.qmd) | 20 min | Pro |
-| [6.9 Mini-projet : le bulletin des prix](6.9-mini-projet.qmd) | 20 min | Pro, en préparation |
+| [6.9 Mini-projet : le bulletin des prix](6.9-mini-projet.qmd) | 20 min | Pro |
 
 ::: {.callout-tip title="L'accès Pro"}
-Les leçons 6.2 à 6.9 feront partie de l'accès Pro, qui ouvrira avec le
-paiement par mobile money. Les leçons 6.2 à 6.8 sont prêtes, et le mini-projet 6.9
-est en préparation. Pour être prévenu, rejoignez le
-[groupe WhatsApp](../../communaute.qmd#whatsapp).
+Les leçons 6.2 à 6.9 ouvriront avec le paiement par mobile money. Pour être
+prévenu, rejoignez le [groupe WhatsApp](../../communaute.qmd#whatsapp).
 :::
 
 ## Les données du module
@@ -67,6 +87,8 @@ Le module utilise le package ggplot2. La première fois, votre navigateur le
 télécharge, soit environ 16 Mo de plus, puis il le garde en mémoire pendant
 une semaine. Les graphiques interactifs de la leçon 6.7 sont calculés à la
 publication du site, car plotly ajouterait plus de 45 Mo dans le navigateur.
+Enfin, le mini-projet 6.9 charge le package patchwork, soit environ 3 Mo de
+plus.
 :::
 
 ::: {.callout-note appearance="minimal"}
