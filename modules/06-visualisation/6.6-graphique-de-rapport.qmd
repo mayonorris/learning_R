@@ -14,19 +14,18 @@ Word ou PowerPoint.
 
 ## Au programme
 
-- les thèmes, et les réglages fins avec `theme()`
-- `annotate()` pour signaler une valeur au lecteur
-- `ggsave()` : taille, résolution et format du fichier
+- un thème complet sobre, comme `theme_minimal()`, puis les réglages fins avec `theme()`
+- `annotate()` pour écrire une valeur ou une remarque sur le graphique
+- `ggsave()` pour exporter à la bonne taille, à la bonne résolution et au bon format, pratiqué dans RStudio
 
-La leçon comptera des exercices corrigés automatiquement. L'export se
-pratiquera dans RStudio, car le navigateur ne peut pas enregistrer de fichier
-sur votre appareil.
+La leçon compte 2 exercices corrigés automatiquement, sur les prix des quatre marchés.
 
 ::::: {#lr-apercu-pro}
-::: {.callout-tip title="Leçon de l'accès Pro, en préparation"}
-Cette leçon de l'accès Pro est en cours de rédaction. En attendant, la leçon
-[6.1 Premier graphique avec ggplot2](6.1-premier-graphique.qmd) est gratuite
-et présente tout le module.
+::: {.callout-tip title="Leçon de l'accès Pro"}
+Cette leçon fait partie de l'accès Pro, qui ouvrira avec le paiement par
+mobile money. En attendant, la leçon
+[6.1 Premier graphique avec ggplot2](6.1-premier-graphique.qmd) est gratuite et présente
+tout le module.
 
 [Être prévenu de l'ouverture](../../communaute.qmd#whatsapp){.btn .btn-primary}
 :::
