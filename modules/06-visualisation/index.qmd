@@ -45,13 +45,13 @@ Ces prix sont des **données d'exemple, inventées** pour le cours.
 | [6.5 Titres, axes et nombres à la française](6.5-titres-et-nombres.qmd) | 10 min | Pro |
 | [6.6 Un graphique prêt pour le rapport](6.6-graphique-de-rapport.qmd) | 10 min | Pro |
 | [6.7 Graphiques interactifs](6.7-graphiques-interactifs.qmd) | 10 min | Pro |
-| [6.8 Du fichier brut au graphique](6.8-du-fichier-au-graphique.qmd) | 20 min | Pro, en préparation |
+| [6.8 Du fichier brut au graphique](6.8-du-fichier-au-graphique.qmd) | 20 min | Pro |
 | [6.9 Mini-projet : le bulletin des prix](6.9-mini-projet.qmd) | 20 min | Pro, en préparation |
 
 ::: {.callout-tip title="L'accès Pro"}
 Les leçons 6.2 à 6.9 feront partie de l'accès Pro, qui ouvrira avec le
-paiement par mobile money. Les leçons 6.2 à 6.7 sont prêtes, et les suivantes sont
-en préparation. Pour être prévenu, rejoignez le
+paiement par mobile money. Les leçons 6.2 à 6.8 sont prêtes, et le mini-projet 6.9
+est en préparation. Pour être prévenu, rejoignez le
 [groupe WhatsApp](../../communaute.qmd#whatsapp).
 :::
 

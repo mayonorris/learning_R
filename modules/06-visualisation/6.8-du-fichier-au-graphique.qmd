@@ -14,22 +14,19 @@ jusqu'aux images du rapport, pour voir jusqu'où R permet d'aller.
 
 ## Au programme
 
-- une seule chaîne, de `read.csv()` jusqu'au graphique, et le passage du pipe
-  au `+`
+- une seule chaîne, de `read.csv()` jusqu'au graphique, et le passage du pipe au `+`
 - `%>%` et `|>`, puis `%T>%` et `%<>%`, au service du graphique
-- une boucle qui enregistre une image par marché, et une fonction qui trace le
-  graphique de n'importe quel produit
-- le format long juste avant `ggplot()`, et des étiquettes calculées dans la
-  chaîne
+- des étiquettes calculées dans la chaîne, et le format long juste avant `ggplot()`
+- une fonction qui trace le graphique d'un marché, et une boucle qui enregistre une image par marché avec `ggsave()`
 
-La leçon comptera des exercices corrigés automatiquement, sur les prix des
-quatre marchés.
+La leçon compte 2 exercices corrigés automatiquement, sur les prix des quatre marchés.
 
 ::::: {#lr-apercu-pro}
-::: {.callout-tip title="Leçon de l'accès Pro, en préparation"}
-Cette leçon de l'accès Pro est en cours de rédaction. En attendant, la leçon
-[6.1 Premier graphique avec ggplot2](6.1-premier-graphique.qmd) est gratuite
-et présente tout le module.
+::: {.callout-tip title="Leçon de l'accès Pro"}
+Cette leçon fait partie de l'accès Pro, qui ouvrira avec le paiement par
+mobile money. En attendant, la leçon
+[6.1 Premier graphique avec ggplot2](6.1-premier-graphique.qmd) est gratuite et présente
+tout le module.
 
 [Être prévenu de l'ouverture](../../communaute.qmd#whatsapp){.btn .btn-primary}
 :::

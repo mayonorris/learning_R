@@ -16,7 +16,7 @@ format:
 | [3 · Manipulation de données](modules/03-manipulation/index.qmd) | Importer et exporter (CSV, Excel, Stata, SPSS), nettoyer, dplyr, jointures | Gratuit | Disponible |
 | [4 · Manipulation avancée](modules/04-manipulation-avancee/index.qmd) | Un script modèle pour préparer un export KoboToolbox : types, valeurs manquantes, nouvelles variables, formats long et large | Freemium | Disponible (leçon 4.1 gratuite) |
 | [5 · Textes et expressions régulières](modules/05-textes/index.qmd) | stringr et regex : nettoyer des noms, des lieux et des téléphones, classer des messages, fusionner deux listes | Freemium | Disponible (leçon 5.1 gratuite) |
-| [6 · Visualisation](modules/06-visualisation/index.qmd) | ggplot2, du premier graphique au graphique de rapport, et graphiques interactifs | Freemium | Leçons 6.1 à 6.7 disponibles (6.1 gratuite), la suite en préparation |
+| [6 · Visualisation](modules/06-visualisation/index.qmd) | ggplot2, du premier graphique au graphique de rapport, et graphiques interactifs | Freemium | Leçons 6.1 à 6.8 disponibles (6.1 gratuite), la suite en préparation |
 | 7 · Analyse de données | Statistique descriptive, tests du χ² et de Student | Freemium | Bientôt |
 | 8 · Reporting | Rapports reproductibles avec Quarto | Freemium | Bientôt |
 | 9 · Shiny | Applications web interactives | Freemium | Bientôt |
