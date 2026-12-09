@@ -1,0 +1,148 @@
+---
+title: "Questions fréquentes"
+subtitle: "Les réponses aux questions que posent le plus souvent les apprenants."
+format:
+  html:
+    theme: [cosmo, assets/theme.scss]
+    include-after-body: assets/progression.html
+---
+
+Cette page rassemble les questions posées par les apprenants, en particulier
+dans le groupe d'entraide, ainsi que leurs réponses. Touchez une question pour
+afficher sa réponse. Si la vôtre n'y figure pas, posez-la dans le
+[groupe WhatsApp](communaute.qmd#whatsapp), car elle pourrait ensuite rejoindre
+cette page.
+
+## Utiliser le site {#site}
+
+::: {#faq-gratuit .callout-note collapse="true" title="Est-ce vraiment gratuit ?"}
+Oui. Les modules Démarrer, Initiation, Structures de données et Manipulation de
+données sont gratuits et sans compte. À partir du module 4, la première leçon
+de chaque module reste gratuite ; les autres leçons, comme le parcours métier,
+feront partie de l'accès Pro, payé par mobile money.
+:::
+
+::: {#faq-donnees-mobiles .callout-note collapse="true" title="Une leçon consomme-t-elle beaucoup de données ?"}
+À l'ouverture de votre première leçon, le navigateur télécharge R, soit
+environ 18 Mo. Il le garde ensuite en mémoire pendant une semaine : les leçons
+suivantes ne coûtent presque plus rien. Les leçons des modules 3 à 5 qui
+utilisent dplyr ajoutent environ 5 Mo la première fois, et celles du module 5,
+qui utilisent stringr, environ 14 Mo de plus. Si vous le pouvez, ouvrez la
+première leçon en Wi-Fi.
+:::
+
+::: {#faq-progression .callout-note collapse="true" title="Ma progression est-elle sauvegardée ?"}
+Oui, dans votre navigateur, sur cet appareil. Pour continuer sur un autre
+appareil, utilisez le code de reprise de la page
+[Ma progression](progression.qmd).
+:::
+
+::: {#faq-vie-privee .callout-note collapse="true" title="Quelles données le site collecte-t-il ?"}
+Aucune donnée personnelle et aucun cookie. Le site compte de façon anonyme les
+pages vues, les leçons terminées et les premiers lancements de code, avec
+l'outil GoatCounter, pour savoir quelles leçons améliorer. Votre progression,
+elle, reste dans votre navigateur.
+:::
+
+::: {#faq-attestation .callout-note collapse="true" title="Puis-je obtenir une attestation ?"}
+Oui. À la fin de chaque module, la page [Ma progression](progression.qmd) crée
+une attestation en image, à votre nom, à partager sur WhatsApp ou LinkedIn.
+Elle est établie à partir des leçons validées sur votre appareil, si bien
+qu'elle n'est pas vérifiable. Les parcours payants donneront une attestation
+vérifiable par lien ou QR code.
+:::
+
+## Installer R {#installer}
+
+::: {#faq-installer .callout-note collapse="true" title="Faut-il installer R ?"}
+Non, pas pour commencer : le code se lance dans votre navigateur. La leçon
+[0.3](modules/00-demarrer/0.3-installer-r-rstudio.qmd) explique ensuite
+comment installer R et RStudio sur votre ordinateur.
+:::
+
+::: {#faq-linux .callout-note collapse="true" title="Comment installer R sous Linux, par exemple Kali ou Mint ?"}
+La page de téléchargement du CRAN ne cite que Debian, Fedora, Red Hat et
+Ubuntu. Pourtant, la plupart des autres distributions dérivent de l'une d'elles.
+C'est le cas de Kali, de Parrot et de MX Linux, construites sur Debian, ainsi
+que de Linux Mint, de Zorin OS et de Pop!_OS, construites sur Ubuntu. Sur ces
+systèmes, R figure déjà dans les dépôts de la distribution. Il s'installe donc
+depuis un terminal avec les deux commandes suivantes :
+
+```bash
+sudo apt update
+sudo apt install r-base r-base-dev
+```
+
+La commande `R --version` permet ensuite de vérifier l'installation. La version
+affichée doit être au moins la 4.1, car certaines leçons utilisent le pipe
+`|>`. Si elle est plus ancienne, les guides du CRAN pour
+[Debian](https://cran.r-project.org/bin/linux/debian/) et pour
+[Ubuntu](https://cran.r-project.org/bin/linux/ubuntu/) expliquent comment
+obtenir une version récente. En revanche, sous Kali, il vaut mieux ne pas
+ajouter le dépôt du CRAN, car mélanger des dépôts risque d'abîmer le système.
+Sous Fedora, enfin, la commande est `sudo dnf install R`.
+
+Pour RStudio, la [page de Posit](https://posit.co/download/rstudio-desktop/)
+propose des fichiers .deb pour Debian et pour Ubuntu. Une fois le fichier
+téléchargé, la commande `sudo apt install ./rstudio-*.deb`, lancée depuis le
+dossier de téléchargement, l'installe avec ses dépendances. Posit ne prend
+toutefois pas en charge les dérivées comme Kali, si bien qu'une erreur de
+dépendance reste possible. Dans ce cas, collez le message d'erreur complet dans
+le [groupe d'entraide](communaute.qmd#whatsapp).
+:::
+
+## Lire les résultats de R {#resultats}
+
+::: {#faq-crochet .callout-note collapse="true" title="Que signifie le [1] devant les résultats ?"}
+Ce nombre entre crochets indique la position de la première valeur affichée
+sur la ligne. En effet, pour R, même un nombre seul est un vecteur, c'est-à-dire
+une suite de valeurs, qui ne contient ici qu'un élément. C'est pourquoi `42`
+s'affiche `[1] 42`.
+
+Le repère devient utile quand un résultat occupe plusieurs lignes. Par exemple,
+`seq(5, 100, by = 5)` affiche les multiples de 5 jusqu'à 100, comme ci-dessous.
+
+```
+ [1]   5  10  15  20  25  30  35  40
+ [9]  45  50  55  60  65  70  75  80
+[17]  85  90  95 100
+```
+
+La deuxième ligne commence par `[9]`, car 45 est la 9^e^ valeur du vecteur. De
+même, 85 est la 17^e^. Ces repères évitent donc de compter les valeurs une à
+une. Leur place dépend toutefois de la largeur de l'écran, si bien que les
+coupures diffèrent entre un téléphone et un ordinateur. Enfin, ils ne font pas
+partie du résultat, puisque R ne les ajoute qu'à l'affichage. D'ailleurs, la
+fonction `cat()`, vue dans la
+[leçon 0.2](modules/00-demarrer/0.2-premieres-lignes.qmd), ne les affiche pas.
+:::
+
+```{=html}
+<script>
+// Un lien vers une question (faq.html#faq-linux) ouvre directement sa réponse.
+(function () {
+  function ouvrir() {
+    var id = decodeURIComponent(location.hash.slice(1));
+    var bloc = id && document.getElementById(id);
+    var corps = bloc && bloc.querySelector(".callout-collapse");
+    if (!corps || corps.classList.contains("show")) return;
+    // On défile une fois la réponse dépliée : avant, la page est trop courte
+    // pour amener la dernière question en haut de l'écran.
+    var defiler = function () { bloc.scrollIntoView(); };
+    if (window.bootstrap && bootstrap.Collapse) {
+      corps.addEventListener("shown.bs.collapse", defiler, { once: true });
+      bootstrap.Collapse.getOrCreateInstance(corps, { toggle: false }).show();
+    } else {
+      corps.classList.add("show");
+      defiler();
+    }
+  }
+  window.addEventListener("hashchange", ouvrir);
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", ouvrir);
+  } else {
+    ouvrir();
+  }
+})();
+</script>
+```

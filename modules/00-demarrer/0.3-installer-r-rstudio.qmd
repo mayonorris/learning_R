@@ -34,6 +34,12 @@ Téléchargez-les en Wi-Fi si vous le pouvez.
    gratuite et installez-la.
 3. Ouvrez **RStudio**, et non R : RStudio utilise R automatiquement.
 
+::: {.callout-note title="Sous Linux"}
+Sous Linux, y compris sous Kali ou Mint, R s'installe depuis les dépôts de la
+distribution plutôt que depuis le site du CRAN. La
+[FAQ](../../faq.qmd#faq-linux) donne les commandes à taper.
+:::
+
 Positron, un outil plus récent créé par la même entreprise (Posit), est une
 alternative.
 
