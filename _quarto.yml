@@ -7,6 +7,7 @@ project:
     - cursus.qmd
     - progression.qmd
     - communaute.qmd
+    - faq.qmd
     - classe.qmd
     - "modules/00-demarrer/*.qmd"
     - "modules/01-initiation/*.qmd"
@@ -60,6 +61,8 @@ website:
         href: progression.qmd
       - text: "Communauté"
         href: communaute.qmd
+      - text: "FAQ"
+        href: faq.qmd
   sidebar:
     - title: "Cursus"
       style: docked

@@ -39,6 +39,10 @@ print("Bienvenue dans le monde de R")
 Le symbole `#` commence un **commentaire** : R ignore tout ce qui suit sur la
 ligne. Les commentaires servent à expliquer votre code.
 
+Le `[1]` qui précède chaque résultat indique la position de la première
+valeur de la ligne. Pour R, en effet, un nombre seul est une suite d'une seule
+valeur. La [FAQ](../../faq.qmd#faq-crochet) détaille ce repère.
+
 ## Quelques fonctions mathématiques
 
 ```{r}

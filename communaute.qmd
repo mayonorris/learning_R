@@ -46,50 +46,11 @@ Vous recommandez Learning R à vos étudiants ? La page
 [Suivi de ma classe](classe.qmd) montre où en est chacun à partir de son code
 de reprise, sans compte ni inscription.
 
-## Questions fréquentes
+## Questions fréquentes {#faq}
 
-::: {.callout-note collapse="true" title="Faut-il installer R ?"}
-Non, pas pour commencer : le code se lance dans votre navigateur. La leçon
-[0.3](modules/00-demarrer/0.3-installer-r-rstudio.qmd) explique ensuite
-comment installer R et RStudio sur votre ordinateur.
-:::
-
-::: {.callout-note collapse="true" title="Une leçon consomme-t-elle beaucoup de données ?"}
-À l'ouverture de votre première leçon, le navigateur télécharge R, soit
-environ 18 Mo. Il le garde ensuite en mémoire pendant une semaine : les leçons
-suivantes ne coûtent presque plus rien. Les leçons des modules 3 à 5 qui
-utilisent dplyr ajoutent environ 5 Mo la première fois, et celles du module 5,
-qui utilisent stringr, environ 14 Mo de plus. Si vous le pouvez, ouvrez la
-première leçon en Wi-Fi.
-:::
-
-::: {.callout-note collapse="true" title="Est-ce vraiment gratuit ?"}
-Oui. Les modules Démarrer, Initiation, Structures de données et Manipulation de
-données sont gratuits et sans compte. À partir du module 4, la première leçon
-de chaque module reste gratuite ; les autres leçons, comme le parcours métier,
-feront partie de l'accès Pro, payé par mobile money.
-:::
-
-::: {.callout-note collapse="true" title="Ma progression est-elle sauvegardée ?"}
-Oui, dans votre navigateur, sur cet appareil. Pour continuer sur un autre
-appareil, utilisez le code de reprise de la page
-[Ma progression](progression.qmd).
-:::
-
-::: {.callout-note collapse="true" title="Quelles données le site collecte-t-il ?"}
-Aucune donnée personnelle et aucun cookie. Le site compte de façon anonyme les
-pages vues, les leçons terminées et les premiers lancements de code, avec
-l'outil GoatCounter, pour savoir quelles leçons améliorer. Votre progression,
-elle, reste dans votre navigateur.
-:::
-
-::: {.callout-note collapse="true" title="Puis-je obtenir une attestation ?"}
-Oui. À la fin de chaque module, la page [Ma progression](progression.qmd) crée
-une attestation en image, à votre nom, à partager sur WhatsApp ou LinkedIn.
-Elle est établie à partir des leçons validées sur votre appareil, si bien
-qu'elle n'est pas vérifiable. Les parcours payants donneront une attestation
-vérifiable par lien ou QR code.
-:::
+Les réponses aux questions les plus courantes, par exemple sur l'installation
+de R, les données consommées ou l'attestation, sont rassemblées sur la page
+[Questions fréquentes](faq.qmd).
 
 ## Parcours Suivi-évaluation avec R {#suivi-evaluation}
 
