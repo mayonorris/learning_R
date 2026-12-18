@@ -12,8 +12,8 @@ whatsapp: "https://chat.whatsapp.com/IhZB013R8GpLaXdzkqCA8k"
 #   debut  : premier jour, de préférence un lundi, au format AAAA-MM-JJ
 #   groupe : lien d'invitation du groupe WhatsApp de la promotion
 promotion:
-  nom: ""
-  debut: ""
+  nom: "Promotion de janvier 2027"
+  debut: "2027-01-11"
   groupe: ""
 
 # Formulaire « Me prévenir » du parcours Suivi-évaluation (Tally ou Google

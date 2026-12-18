@@ -1215,7 +1215,9 @@
       lignesPromo.push(["Semaine " + (i + 1) + ", " + plage(a, plusJours(a, 6)), ids.map(lien).join("<br>"),
         i === SEMAINES_PROMO.length - 1 ? "Défi du lundi, mur des réussites du vendredi" : "Défi du lundi", i + 1]);
     });
-    var statut = p.semaine === 0 ? "Rejoignez le groupe de la promotion, puis faites le module 0 avant le début."
+    // Sans lien de groupe, on n'invite pas à rejoindre un groupe que la page ne montre pas.
+    var statut = p.semaine === 0 ? (p.groupe ? "Rejoignez le groupe de la promotion, puis faites le module 0 avant le début."
+        : "Le lien du groupe de la promotion sera publié ici avant le début. D'ici là, faites le module 0.")
       : "La promotion en est à la semaine " + p.semaine + " sur " + SEMAINES_PROMO.length + ". Vous pouvez la rejoindre en cours de route.";
     elt.innerHTML = "<p><strong>" + esc(p.nom) + ".</strong> Le module 1 en trois semaines, " + plage(p.debut, p.fin) + " " + p.fin.getFullYear() + ". " + statut + "</p>" +
       '<div class="table-responsive">' + TABLE + ' class="table table-sm lr-promo-table"><thead><tr><th scope="col">Quand</th><th scope="col">Leçons</th><th scope="col">Dans le groupe</th></tr></thead><tbody>' +
