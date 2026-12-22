@@ -8,23 +8,26 @@ format:
 ---
 
 ::: {.callout-note title="Objectif"}
-Tracer la droite qui relie la dépense alimentaire au revenu, lire sa pente et son R², puis repérer les ménages qui s'en écartent.
+Résumer le lien entre deux variables numériques par une droite avec `lm()`,
+lire sa pente et son R², repérer les ménages que la droite décrit mal, puis
+ajouter une seconde variable.
 :::
 
 ## Au programme
 
-- `lm()`, `coef()` et `summary()`, et la droite ajoutée avec `abline()`
-- lire la pente en FCFA, c'est-à-dire ce que représentent 10 000 FCFA de revenu en plus
-- les résidus, et l'ajout de la taille du ménage au modèle
+- `lm()` et `coef()`, et la droite ajoutée au nuage avec `abline()`
+- lire la pente en FCFA, c'est-à-dire ce que représentent 10 000 FCFA de revenu en plus, puis le R²
+- `predict()` pour la dépense attendue, et les résidus pour repérer les ménages mal décrits
+- l'ajout de la taille du ménage au modèle
 
-La leçon comptera des exercices corrigés automatiquement, sur l'enquête auprès
-des 120 ménages.
+La leçon compte 2 exercices corrigés automatiquement, sur l'enquête auprès des 120 ménages.
 
 ::::: {#lr-apercu-pro}
-::: {.callout-tip title="Leçon de l'accès Pro, en préparation"}
-Cette leçon de l'accès Pro est en cours de rédaction. En attendant, la leçon
-[7.1 Résumer une variable numérique](7.1-resumer-une-variable.qmd) est gratuite
-et présente tout le module.
+::: {.callout-tip title="Leçon de l'accès Pro"}
+Cette leçon fait partie de l'accès Pro, qui ouvrira avec le paiement par
+mobile money. En attendant, la leçon
+[7.1 Résumer une variable numérique](7.1-resumer-une-variable.qmd) est gratuite et présente
+tout le module.
 
 [Être prévenu de l'ouverture](../../communaute.qmd#whatsapp){.btn .btn-primary}
 :::

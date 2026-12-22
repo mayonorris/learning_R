@@ -8,23 +8,26 @@ format:
 ---
 
 ::: {.callout-note title="Objectif"}
-Comparer le revenu des ménages urbains et ruraux avec le test de Student, puis conclure aussi quand le test ne montre rien.
+Comparer la moyenne d'une variable numérique entre deux groupes avec le test
+de Student, lire l'intervalle de confiance de l'écart, puis conclure dans les
+deux sens.
 :::
 
 ## Au programme
 
-- `t.test()` dans sa version de Welch, avec la formule `revenu ~ milieu`
-- l'intervalle de confiance de l'écart entre les deux moyennes
+- `t.test()` dans sa version de Welch, avec la formule `revenu_mensuel ~ milieu`
+- l'intervalle de confiance de l'écart entre les deux moyennes, et les effectifs du test
 - conclure dans les deux sens, qu'un écart soit mis en évidence ou non
+- le test de Wilcoxon, pour de petits groupes très asymétriques
 
-La leçon comptera des exercices corrigés automatiquement, sur l'enquête auprès
-des 120 ménages.
+La leçon compte 2 exercices corrigés automatiquement, sur l'enquête auprès des 120 ménages.
 
 ::::: {#lr-apercu-pro}
-::: {.callout-tip title="Leçon de l'accès Pro, en préparation"}
-Cette leçon de l'accès Pro est en cours de rédaction. En attendant, la leçon
-[7.1 Résumer une variable numérique](7.1-resumer-une-variable.qmd) est gratuite
-et présente tout le module.
+::: {.callout-tip title="Leçon de l'accès Pro"}
+Cette leçon fait partie de l'accès Pro, qui ouvrira avec le paiement par
+mobile money. En attendant, la leçon
+[7.1 Résumer une variable numérique](7.1-resumer-une-variable.qmd) est gratuite et présente
+tout le module.
 
 [Être prévenu de l'ouverture](../../communaute.qmd#whatsapp){.btn .btn-primary}
 :::
