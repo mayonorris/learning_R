@@ -1,0 +1,301 @@
+---
+title: "7.1 Résumer une variable numérique"
+subtitle: "Module 7 · Analyse de données · 10 minutes · Leçon gratuite"
+format:
+  live-html:
+    theme: [cosmo, ../../assets/theme.scss]
+    include-after-body: ../../assets/progression.html
+    # Figures plus étroites que par défaut : le texte reste lisible sur téléphone.
+    fig-width: 5
+    fig-height: 3.6
+engine: knitr
+webr:
+  resources:
+    - ../../data/enquete_menages_propre.csv
+---
+
+{{< include ../../_extensions/r-wasm/live/_knitr.qmd >}}
+
+```{r}
+#| include: false
+# Sorties plus étroites : summary() reste lisible en entier sur téléphone.
+options(width = 40)
+```
+
+::: {.callout-note title="Objectif"}
+Résumer une variable numérique par sa moyenne, sa médiane, ses quartiles et
+son écart-type, puis choisir le chiffre à annoncer dans le rapport.
+:::
+
+::: {.callout-note title="Données mobiles" appearance="minimal"}
+Cette leçon n'utilise aucun package. Toutes ses fonctions font partie de R de
+base, si bien qu'elle ne télécharge rien de plus que R lui-même.
+:::
+
+## La question
+
+Le fichier propre de l'enquête auprès des ménages du Togo et du Bénin est
+prêt. Votre responsable de suivi-évaluation vous pose une première question :
+combien gagne un ménage type ?
+
+Le fichier est celui que l'on obtient à la fin du
+[module 4](../04-manipulation-avancee/index.qmd), sans doublon et avec des
+types corrects. Il compte 120 ménages et 18 colonnes, et ses données sont
+**inventées** pour le cours.
+
+```{r}
+menages <- read.csv("data/enquete_menages_propre.csv")
+dim(menages)
+head(menages[, c("pays", "milieu", "revenu_mensuel")])
+```
+
+## La moyenne, et le piège des valeurs manquantes
+
+La moyenne se calcule avec `mean()`. Sur le revenu, R répond pourtant `NA`.
+
+```{r}
+mean(menages$revenu_mensuel)
+```
+
+En effet, neuf ménages n'ont pas déclaré leur revenu. Une seule valeur
+manquante suffit pour que R ne sache pas calculer la moyenne, et il le dit
+plutôt que de deviner. L'argument `na.rm = TRUE` lui demande de laisser ces
+valeurs de côté.
+
+```{r}
+mean(menages$revenu_mensuel, na.rm = TRUE)
+sum(!is.na(menages$revenu_mensuel))
+```
+
+La moyenne porte donc sur 111 ménages, et non sur 120. Ce nombre accompagne
+toujours le résultat dans un rapport.
+
+## La médiane
+
+La médiane coupe les ménages en deux moitiés. La moitié des ménages gagne
+moins qu'elle, et l'autre moitié gagne plus.
+
+```{r}
+median(menages$revenu_mensuel, na.rm = TRUE)
+```
+
+La médiane, de 113 000 FCFA, est plus basse que la moyenne, de 124 838 FCFA.
+Quelques revenus élevés tirent en effet la moyenne vers le haut, alors qu'ils
+ne déplacent pas la médiane. Ainsi, 59% des ménages gagnent moins que la
+moyenne.
+
+## Une valeur extrême
+
+Pour voir la différence entre les deux, simulons une erreur de saisie, à
+savoir le plus haut revenu, 286 000 FCFA, tapé avec un zéro de trop.
+
+```{r}
+revenus <- menages$revenu_mensuel
+revenus[which.max(revenus)] <- 2860000
+mean(revenus, na.rm = TRUE)
+median(revenus, na.rm = TRUE)
+```
+
+Une seule fiche fait passer la moyenne à 148 027 FCFA, soit environ 23 000
+FCFA de plus, alors que la médiane ne bouge pas. C'est pourquoi la médiane décrit mieux le ménage type quand une
+variable compte quelques valeurs très élevées, comme un revenu ou une
+dépense.
+
+## Les quartiles et l'écart-type
+
+La médiane ne dit rien de l'écart entre les ménages. Les quartiles coupent
+les ménages en quatre groupes de même taille, et `quantile()` les donne tous.
+
+```{r}
+quantile(menages$revenu_mensuel, na.rm = TRUE)
+```
+
+Il ressort que la moitié centrale des ménages gagne entre 80 500 et 162 000
+FCFA par mois, soit entre le premier quartile (25%) et le troisième (75%).
+L'écart-type mesure de son côté la dispersion des revenus autour de la
+moyenne.
+
+```{r}
+sd(menages$revenu_mensuel, na.rm = TRUE)
+```
+
+L'écart-type vaut 57 156 FCFA, soit 46% de la moyenne, ce qui indique des
+revenus très dispersés.
+
+## Tout en une ligne
+
+`summary()` réunit le minimum, les quartiles, la médiane, la moyenne et le
+maximum. Il compte aussi les valeurs manquantes, sans qu'il faille le
+demander.
+
+```{r}
+summary(menages$revenu_mensuel)
+```
+
+## Un coup d'œil avec hist()
+
+L'histogramme montre la forme de la distribution. Les deux lignes ajoutées
+avec `abline()` placent la moyenne, en pointillés, et la médiane, en trait
+plein.
+
+```{r}
+revenu <- menages$revenu_mensuel
+hist(revenu, col = "#276DC3", border = "white",
+     main = "Revenu mensuel des ménages",
+     xlab = "Revenu (FCFA)", ylab = "Ménages")
+abline(v = mean(revenu, na.rm = TRUE),
+       lty = 2, lwd = 2, col = "#C2571A")
+abline(v = median(revenu, na.rm = TRUE),
+       lwd = 2, col = "#C2571A")
+```
+
+La plupart des ménages se trouvent à gauche, entre 50 000 et 150 000 FCFA, et
+quelques-uns s'étirent vers la droite. On parle d'une distribution étalée à
+droite, et c'est cette forme qui écarte la moyenne de la médiane.
+
+## Une valeur manquante n'est pas toujours un oubli
+
+Le temps de trajet vers le point d'eau manque pour 30 ménages.
+
+```{r}
+summary(menages$temps_eau_min)
+```
+
+Ces 30 ménages ont tous un robinet, si bien qu'ils ne se déplacent pas. La
+valeur est donc sans objet, et non oubliée. Le résumé porte alors sur les 90
+ménages qui vont chercher l'eau, et le rapport doit le dire.
+
+## À vous de lancer
+
+Remplacez `revenu_mensuel` par `depense_alimentaire` ou par
+`taille_menage`, puis comparez la moyenne et la médiane.
+
+```{webr}
+menages <- read.csv("data/enquete_menages_propre.csv")
+summary(menages$revenu_mensuel)
+```
+
+## Exercice 1
+
+Calculez la dépense alimentaire médiane des ménages.
+
+```{webr}
+#| setup: true
+#| exercise: ex_mediane
+menages <- read.csv("data/enquete_menages_propre.csv")
+```
+
+```{webr}
+#| exercise: ex_mediane
+median(menages$depense_alimentaire, ______)
+```
+
+```{webr}
+#| exercise: ex_mediane
+#| check: true
+attendu <- median(menages$depense_alimentaire, na.rm = TRUE)
+if (is.numeric(.result) && length(.result) == 1 && is.na(.result)) {
+  list(correct = FALSE, message = "Pas encore. R répond NA, car dix ménages n'ont pas déclaré leur dépense. Ajoutez na.rm = TRUE.")
+} else if (is.numeric(.result) && length(.result) == 1 && isTRUE(all.equal(.result, attendu))) {
+  list(correct = TRUE, message = "Bravo. La moitié des ménages dépense moins de 76 250 FCFA par mois pour l'alimentation, alors que la moyenne atteint 82 086 FCFA.")
+} else {
+  list(correct = FALSE, message = "Pas encore. Le résultat attendu est la médiane de la colonne depense_alimentaire.")
+}
+```
+
+::: {.hint exercise="ex_mediane"}
+Comme pour le revenu, la colonne compte des valeurs manquantes. L'argument
+`na.rm = TRUE` les laisse de côté.
+:::
+
+::: {.solution exercise="ex_mediane"}
+```r
+median(menages$depense_alimentaire, na.rm = TRUE)
+```
+:::
+
+## Exercice 2
+
+Trois ménages sur quatre mettent moins de combien de minutes pour aller
+chercher l'eau ? Calculez le troisième quartile du temps de trajet.
+
+```{webr}
+#| setup: true
+#| exercise: ex_quartile
+menages <- read.csv("data/enquete_menages_propre.csv")
+```
+
+```{webr}
+#| exercise: ex_quartile
+quantile(menages$temps_eau_min, ______, na.rm = TRUE)
+```
+
+```{webr}
+#| exercise: ex_quartile
+#| check: true
+attendu <- unname(quantile(menages$temps_eau_min, 0.75, na.rm = TRUE))
+r <- suppressWarnings(as.numeric(.result))
+if (length(r) == 1 && isTRUE(all.equal(r, attendu))) {
+  list(correct = TRUE, message = "Bravo. Trois ménages sur quatre mettent moins de 40 minutes pour aller chercher l'eau, puisque le troisième quartile vaut 39,75 minutes. Le quart restant met donc plus longtemps.")
+} else if (length(r) == 1 && isTRUE(all.equal(r, unname(quantile(menages$temps_eau_min, 0.25, na.rm = TRUE))))) {
+  list(correct = FALSE, message = "Pas encore. C'est le premier quartile. Le troisième s'obtient avec 0.75.")
+} else {
+  list(correct = FALSE, message = "Pas encore. Le troisième quartile laisse 75% des ménages en dessous de lui. Il s'obtient avec 0.75, écrit avec un point.")
+}
+```
+
+::: {.hint exercise="ex_quartile"}
+Le deuxième argument de `quantile()` donne la part des ménages qui se trouve
+en dessous du seuil cherché, ici trois sur quatre, soit `0.75`.
+:::
+
+::: {.solution exercise="ex_quartile"}
+```r
+quantile(menages$temps_eau_min, 0.75, na.rm = TRUE)
+```
+:::
+
+## Écrire le résultat
+
+Le chiffre ne suffit pas, car le rapport attend une phrase. Pour le revenu,
+elle pourrait être la suivante.
+
+> Sur les 111 ménages qui ont déclaré leur revenu, le revenu mensuel médian
+> est de 113 000 FCFA. La moitié centrale des ménages gagne entre 80 500 et
+> 162 000 FCFA. La moyenne, de 124 838 FCFA, est tirée vers le haut par
+> quelques revenus élevés, si bien que la médiane décrit mieux le ménage type.
+
+La phrase donne l'effectif, le chiffre retenu et la raison de ce choix. Le
+lecteur sait ainsi sur quoi porte le résultat et pourquoi il peut s'y fier.
+
+## À retenir
+
+- `mean()`, `median()`, `quantile()` et `sd()` renvoient `NA` dès qu'une
+  valeur manque, sauf avec `na.rm = TRUE`.
+- La médiane résiste aux valeurs extrêmes, alors que la moyenne les suit.
+  Pour un revenu ou une dépense, la médiane décrit donc mieux le ménage type.
+- Les quartiles donnent l'écart entre les ménages, et la moitié centrale se
+  trouve entre le premier et le troisième.
+- `summary()` résume une variable en une ligne et compte ses valeurs
+  manquantes.
+- Une valeur manquante peut être sans objet. Le rapport annonce toujours
+  l'effectif sur lequel porte le résultat.
+
+## La suite du module
+
+Les leçons suivantes passent de la description au test.
+
+- [7.2 Décrire une variable qualitative](7.2-variable-qualitative.qmd)
+- [7.3 Croiser deux variables](7.3-croiser-deux-variables.qmd)
+- [7.4 Le test du χ²](7.4-test-du-khi-deux.qmd)
+- [7.5 Comparer deux moyennes](7.5-comparer-deux-moyennes.qmd)
+- [7.6 La corrélation](7.6-correlation.qmd)
+- [7.7 La régression linéaire](7.7-regression-lineaire.qmd)
+- [7.8 Mini-projet : la note d'analyse](7.8-mini-projet.qmd)
+
+Elles se terminent par une note d'analyse, où vous répondrez à trois questions
+de votre responsable avec un chiffre, un test et une phrase de conclusion.
+Ces leçons font partie de l'accès Pro, qui ouvrira avec le paiement par
+mobile money.
+
+[Être prévenu de l'ouverture](../../communaute.qmd#whatsapp){.btn .btn-primary}
