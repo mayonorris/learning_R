@@ -8,23 +8,25 @@ format:
 ---
 
 ::: {.callout-note title="Objectif"}
-Compter les ménages de chaque modalité, passer aux pourcentages, puis respecter l'ordre d'une échelle de satisfaction.
+Décrire une variable qualitative par ses effectifs et ses pourcentages, ranger
+une échelle dans le bon ordre, puis la représenter en barres.
 :::
 
 ## Au programme
 
 - `table()` et `prop.table()` pour les effectifs et les pourcentages, arrondis avec `round()`
-- `factor()` pour ranger les modalités d'une échelle, de « Très insatisfait » à « Très satisfait »
-- `barplot()` pour un diagramme en barres d'exploration
+- les valeurs manquantes comptées avec `useNA`, et le tri des modalités avec `sort()`
+- `factor()` pour ranger une échelle, de « Très insatisfait » à « Très satisfait », et la part des satisfaits avec `%in%`
+- `barplot()` pour un diagramme en barres lisible sur un téléphone
 
-La leçon comptera des exercices corrigés automatiquement, sur l'enquête auprès
-des 120 ménages.
+La leçon compte 2 exercices corrigés automatiquement, sur l'enquête auprès des 120 ménages.
 
 ::::: {#lr-apercu-pro}
-::: {.callout-tip title="Leçon de l'accès Pro, en préparation"}
-Cette leçon de l'accès Pro est en cours de rédaction. En attendant, la leçon
-[7.1 Résumer une variable numérique](7.1-resumer-une-variable.qmd) est gratuite
-et présente tout le module.
+::: {.callout-tip title="Leçon de l'accès Pro"}
+Cette leçon fait partie de l'accès Pro, qui ouvrira avec le paiement par
+mobile money. En attendant, la leçon
+[7.1 Résumer une variable numérique](7.1-resumer-une-variable.qmd) est gratuite et présente
+tout le module.
 
 [Être prévenu de l'ouverture](../../communaute.qmd#whatsapp){.btn .btn-primary}
 :::

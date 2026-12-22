@@ -40,18 +40,18 @@ obligatoire, puisque le fichier propre est fourni.
 | Leçon | Durée | Accès |
 | --- | --- | --- |
 | [7.1 Résumer une variable numérique](7.1-resumer-une-variable.qmd) | 10 min | Gratuit |
-| [7.2 Décrire une variable qualitative](7.2-variable-qualitative.qmd) | 10 min | Pro, en préparation |
-| [7.3 Croiser deux variables](7.3-croiser-deux-variables.qmd) | 10 min | Pro, en préparation |
-| [7.4 Le test du χ²](7.4-test-du-khi-deux.qmd) | 10 min | Pro, en préparation |
-| [7.5 Comparer deux moyennes](7.5-comparer-deux-moyennes.qmd) | 10 min | Pro, en préparation |
-| [7.6 La corrélation](7.6-correlation.qmd) | 10 min | Pro, en préparation |
-| [7.7 La régression linéaire](7.7-regression-lineaire.qmd) | 10 min | Pro, en préparation |
-| [7.8 Mini-projet : la note d'analyse](7.8-mini-projet.qmd) | 20 min | Pro, en préparation |
+| [7.2 Décrire une variable qualitative](7.2-variable-qualitative.qmd) | 10 min | Pro |
+| [7.3 Croiser deux variables](7.3-croiser-deux-variables.qmd) | 10 min | Pro |
+| [7.4 Le test du χ²](7.4-test-du-khi-deux.qmd) | 10 min | Pro |
+| [7.5 Comparer deux moyennes](7.5-comparer-deux-moyennes.qmd) | 10 min | Pro |
+| [7.6 La corrélation](7.6-correlation.qmd) | 10 min | Pro |
+| [7.7 La régression linéaire](7.7-regression-lineaire.qmd) | 10 min | Pro |
+| [7.8 Mini-projet : la note d'analyse](7.8-mini-projet.qmd) | 20 min | Pro |
 
 ::: {.callout-tip title="L'accès Pro"}
-Les leçons 7.2 à 7.8 sont en préparation. Elles feront partie de l'accès Pro,
-qui ouvrira avec le paiement par mobile money. Pour être prévenu, rejoignez le
-[groupe WhatsApp](../../communaute.qmd#whatsapp).
+Les leçons 7.2 à 7.8 ouvriront avec le paiement par mobile money. Elles
+comptent 16 exercices corrigés automatiquement. Pour être prévenu, rejoignez
+le [groupe WhatsApp](../../communaute.qmd#whatsapp).
 :::
 
 ## Les données du module

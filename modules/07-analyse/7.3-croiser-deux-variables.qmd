@@ -8,23 +8,24 @@ format:
 ---
 
 ::: {.callout-note title="Objectif"}
-Croiser deux variables qualitatives, lire les bons pourcentages, puis comparer une variable numérique entre des groupes.
+Croiser deux variables dans un tableau, choisir le pourcentage qui répond à
+la question posée, puis comparer une variable numérique entre des groupes.
 :::
 
 ## Au programme
 
 - le tableau croisé avec `table()`, et ses totaux avec `addmargins()`
-- les pourcentages en ligne et en colonne avec `prop.table(margin = )`, et celui qu'il faut lire
-- la moyenne et la médiane par groupe avec `tapply()`, et la boîte à moustaches avec `boxplot()`
+- les pourcentages en ligne et en colonne avec `prop.table(margin = )`, et celui qui répond à la question posée
+- la médiane par groupe avec `tapply()`, et les boîtes à moustaches avec `boxplot()`
 
-La leçon comptera des exercices corrigés automatiquement, sur l'enquête auprès
-des 120 ménages.
+La leçon compte 2 exercices corrigés automatiquement, sur l'enquête auprès des 120 ménages.
 
 ::::: {#lr-apercu-pro}
-::: {.callout-tip title="Leçon de l'accès Pro, en préparation"}
-Cette leçon de l'accès Pro est en cours de rédaction. En attendant, la leçon
-[7.1 Résumer une variable numérique](7.1-resumer-une-variable.qmd) est gratuite
-et présente tout le module.
+::: {.callout-tip title="Leçon de l'accès Pro"}
+Cette leçon fait partie de l'accès Pro, qui ouvrira avec le paiement par
+mobile money. En attendant, la leçon
+[7.1 Résumer une variable numérique](7.1-resumer-une-variable.qmd) est gratuite et présente
+tout le module.
 
 [Être prévenu de l'ouverture](../../communaute.qmd#whatsapp){.btn .btn-primary}
 :::

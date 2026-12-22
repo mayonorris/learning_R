@@ -8,23 +8,26 @@ format:
 ---
 
 ::: {.callout-note title="Objectif"}
-Mesurer le lien entre deux variables numériques, comme le revenu et la dépense alimentaire, et ne pas le confondre avec une cause.
+Mesurer le lien entre deux variables numériques avec le coefficient de
+corrélation, le tester avec `cor.test()`, et ne pas le confondre avec une
+relation de cause.
 :::
 
 ## Au programme
 
 - le nuage de points avec `plot()`
 - le coefficient de corrélation avec `cor()`, et son test avec `cor.test()`
+- une corrélation négative, et un lien significatif mais faible
 - pourquoi une corrélation ne prouve pas qu'une variable agit sur l'autre
 
-La leçon comptera des exercices corrigés automatiquement, sur l'enquête auprès
-des 120 ménages.
+La leçon compte 2 exercices corrigés automatiquement, sur l'enquête auprès des 120 ménages.
 
 ::::: {#lr-apercu-pro}
-::: {.callout-tip title="Leçon de l'accès Pro, en préparation"}
-Cette leçon de l'accès Pro est en cours de rédaction. En attendant, la leçon
-[7.1 Résumer une variable numérique](7.1-resumer-une-variable.qmd) est gratuite
-et présente tout le module.
+::: {.callout-tip title="Leçon de l'accès Pro"}
+Cette leçon fait partie de l'accès Pro, qui ouvrira avec le paiement par
+mobile money. En attendant, la leçon
+[7.1 Résumer une variable numérique](7.1-resumer-une-variable.qmd) est gratuite et présente
+tout le module.
 
 [Être prévenu de l'ouverture](../../communaute.qmd#whatsapp){.btn .btn-primary}
 :::
