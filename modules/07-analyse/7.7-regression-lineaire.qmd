@@ -1,0 +1,31 @@
+---
+title: "7.7 La régression linéaire"
+subtitle: "Module 7 · Analyse de données · 10 minutes · Accès Pro"
+format:
+  html:
+    theme: [cosmo, ../../assets/theme.scss]
+    include-after-body: ../../assets/progression.html
+---
+
+::: {.callout-note title="Objectif"}
+Tracer la droite qui relie la dépense alimentaire au revenu, lire sa pente et son R², puis repérer les ménages qui s'en écartent.
+:::
+
+## Au programme
+
+- `lm()`, `coef()` et `summary()`, et la droite ajoutée avec `abline()`
+- lire la pente en FCFA, c'est-à-dire ce que représentent 10 000 FCFA de revenu en plus
+- les résidus, et l'ajout de la taille du ménage au modèle
+
+La leçon comptera des exercices corrigés automatiquement, sur l'enquête auprès
+des 120 ménages.
+
+::::: {#lr-apercu-pro}
+::: {.callout-tip title="Leçon de l'accès Pro, en préparation"}
+Cette leçon de l'accès Pro est en cours de rédaction. En attendant, la leçon
+[7.1 Résumer une variable numérique](7.1-resumer-une-variable.qmd) est gratuite
+et présente tout le module.
+
+[Être prévenu de l'ouverture](../../communaute.qmd#whatsapp){.btn .btn-primary}
+:::
+:::::

@@ -1,0 +1,72 @@
+---
+title: "Module 7 · Analyse de données"
+subtitle: "8 leçons · environ 90 minutes · Freemium : la leçon 7.1 est gratuite"
+format:
+  html:
+    theme: [cosmo, ../../assets/theme.scss]
+    include-after-body: ../../assets/progression.html
+---
+
+Une enquête ne sert que si l'on sait dire ce qu'elle montre. Ce module apprend
+à décrire des données, puis à vérifier par un test ce qu'elles suggèrent, et
+enfin à l'écrire dans une phrase de rapport.
+
+Le fil conducteur est le fichier propre de l'enquête auprès de 120 ménages du
+Togo et du Bénin, préparé au
+[module 4](../04-manipulation-avancee/index.qmd). Votre responsable de
+suivi-évaluation vous pose ses questions, et chaque leçon vous donne l'outil
+pour y répondre. Les données sont **inventées** pour le cours.
+
+## Ce que vous saurez faire
+
+- Résumer une variable numérique par sa moyenne, sa médiane, ses quartiles et
+  son écart-type, en tenant compte des valeurs manquantes
+- Décrire une variable qualitative par ses effectifs et ses pourcentages
+- Croiser deux variables et lire les bons pourcentages
+- Tester le lien entre deux variables qualitatives avec le test du χ²
+- Comparer deux moyennes avec le test de Student
+- Mesurer le lien entre deux variables numériques, par la corrélation puis la
+  régression linéaire
+- Écrire chaque résultat dans une phrase de rapport, avec son effectif
+
+## Prérequis
+
+[Module 3 · Manipulation de données](../03-manipulation/index.qmd), pour
+importer un fichier CSV et choisir des colonnes. Le module 4 n'est pas
+obligatoire, puisque le fichier propre est fourni.
+
+## Leçons
+
+| Leçon | Durée | Accès |
+| --- | --- | --- |
+| [7.1 Résumer une variable numérique](7.1-resumer-une-variable.qmd) | 10 min | Gratuit |
+| [7.2 Décrire une variable qualitative](7.2-variable-qualitative.qmd) | 10 min | Pro, en préparation |
+| [7.3 Croiser deux variables](7.3-croiser-deux-variables.qmd) | 10 min | Pro, en préparation |
+| [7.4 Le test du χ²](7.4-test-du-khi-deux.qmd) | 10 min | Pro, en préparation |
+| [7.5 Comparer deux moyennes](7.5-comparer-deux-moyennes.qmd) | 10 min | Pro, en préparation |
+| [7.6 La corrélation](7.6-correlation.qmd) | 10 min | Pro, en préparation |
+| [7.7 La régression linéaire](7.7-regression-lineaire.qmd) | 10 min | Pro, en préparation |
+| [7.8 Mini-projet : la note d'analyse](7.8-mini-projet.qmd) | 20 min | Pro, en préparation |
+
+::: {.callout-tip title="L'accès Pro"}
+Les leçons 7.2 à 7.8 sont en préparation. Elles feront partie de l'accès Pro,
+qui ouvrira avec le paiement par mobile money. Pour être prévenu, rejoignez le
+[groupe WhatsApp](../../communaute.qmd#whatsapp).
+:::
+
+## Les données du module
+
+[enquete_menages_propre.csv](../../data/enquete_menages_propre.csv) : 120
+ménages et 18 colonnes, issus de l'export KoboToolbox du module 4 après sa
+préparation. On y trouve notamment le pays, le milieu de vie, la taille du
+ménage, le revenu mensuel, la dépense alimentaire et la source d'eau.
+
+::: {.callout-note title="Données mobiles"}
+Le module n'utilise aucun package. Ses fonctions, de `mean()` à `lm()`,
+font toutes partie de R de base, si bien qu'il ne télécharge rien de plus que
+R lui-même.
+:::
+
+::: {.callout-note appearance="minimal"}
+Les leçons du module sont écrites par Mayo T. Norris Kadanga.
+:::

@@ -16,6 +16,7 @@ project:
     - "modules/04-manipulation-avancee/*.qmd"
     - "modules/05-textes/*.qmd"
     - "modules/06-visualisation/*.qmd"
+    - "modules/07-analyse/*.qmd"
     - "suivi-evaluation/*.qmd"
   # Le code R des leçons s'exécute depuis la racine du projet : le chemin
   # data/prix_marches.csv fonctionne ainsi à la publication et dans le navigateur.
@@ -141,6 +142,17 @@ website:
             - modules/06-visualisation/6.7-graphiques-interactifs.qmd
             - modules/06-visualisation/6.8-du-fichier-au-graphique.qmd
             - modules/06-visualisation/6.9-mini-projet.qmd
+        - section: "Module 7 · Analyse de données"
+          href: modules/07-analyse/index.qmd
+          contents:
+            - modules/07-analyse/7.1-resumer-une-variable.qmd
+            - modules/07-analyse/7.2-variable-qualitative.qmd
+            - modules/07-analyse/7.3-croiser-deux-variables.qmd
+            - modules/07-analyse/7.4-test-du-khi-deux.qmd
+            - modules/07-analyse/7.5-comparer-deux-moyennes.qmd
+            - modules/07-analyse/7.6-correlation.qmd
+            - modules/07-analyse/7.7-regression-lineaire.qmd
+            - modules/07-analyse/7.8-mini-projet.qmd
         - section: "Parcours · Suivi-évaluation"
           href: suivi-evaluation/index.qmd
           contents:

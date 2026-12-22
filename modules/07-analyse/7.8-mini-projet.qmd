@@ -1,0 +1,31 @@
+---
+title: "7.8 Mini-projet : la note d'analyse"
+subtitle: "Module 7 · Analyse de données · 20 minutes · Accès Pro"
+format:
+  html:
+    theme: [cosmo, ../../assets/theme.scss]
+    include-after-body: ../../assets/progression.html
+---
+
+::: {.callout-note title="Objectif"}
+Répondre à trois questions de votre responsable de suivi-évaluation avec un chiffre, un test et une phrase de conclusion.
+:::
+
+## Au programme
+
+- choisir le résumé ou le test qui convient à chaque question
+- vérifier les conditions du test avant de conclure
+- rédiger la note d'analyse, avec ses effectifs et ses conclusions
+
+La leçon comptera des exercices corrigés automatiquement, sur l'enquête auprès
+des 120 ménages.
+
+::::: {#lr-apercu-pro}
+::: {.callout-tip title="Leçon de l'accès Pro, en préparation"}
+Cette leçon de l'accès Pro est en cours de rédaction. En attendant, la leçon
+[7.1 Résumer une variable numérique](7.1-resumer-une-variable.qmd) est gratuite
+et présente tout le module.
+
+[Être prévenu de l'ouverture](../../communaute.qmd#whatsapp){.btn .btn-primary}
+:::
+:::::

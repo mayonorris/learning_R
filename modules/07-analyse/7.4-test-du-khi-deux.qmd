@@ -1,0 +1,31 @@
+---
+title: "7.4 Le test du χ²"
+subtitle: "Module 7 · Analyse de données · 10 minutes · Accès Pro"
+format:
+  html:
+    theme: [cosmo, ../../assets/theme.scss]
+    include-after-body: ../../assets/progression.html
+---
+
+::: {.callout-note title="Objectif"}
+Vérifier si deux variables qualitatives sont liées, comme le milieu de vie et la source d'eau, et lire la p-value sans se tromper.
+:::
+
+## Au programme
+
+- l'hypothèse d'indépendance et ce que dit la p-value
+- `chisq.test()` et ses effectifs attendus
+- l'avertissement « Chi-squared approximation may be incorrect », et le regroupement de modalités qui le lève
+
+La leçon comptera des exercices corrigés automatiquement, sur l'enquête auprès
+des 120 ménages.
+
+::::: {#lr-apercu-pro}
+::: {.callout-tip title="Leçon de l'accès Pro, en préparation"}
+Cette leçon de l'accès Pro est en cours de rédaction. En attendant, la leçon
+[7.1 Résumer une variable numérique](7.1-resumer-une-variable.qmd) est gratuite
+et présente tout le module.
+
+[Être prévenu de l'ouverture](../../communaute.qmd#whatsapp){.btn .btn-primary}
+:::
+:::::
