@@ -249,3 +249,20 @@ p > .btn-lg {
 .lr-rapport table {
   margin-bottom: .75rem;
 }
+
+.lr-rapport th,
+.lr-rapport td {
+  padding: .15rem .5rem;
+}
+
+// Titre d'un rapport qui a un en-tête, et légendes numérotées (leçons Pro 8.2 à 8.8).
+.lr-rapport h1.lr-titre {
+  font-size: 1.3rem;
+  margin: .2rem 0 .7rem;
+}
+
+.lr-rapport .lr-legende {
+  font-size: .9rem;
+  color: #4A5568;
+  margin: .3rem 0 .6rem;
+}

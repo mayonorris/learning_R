@@ -248,7 +248,8 @@ Sur les `r knitr::inline_expr("n_rev")` ménages qui ont déclaré
 :::
 
 `format()` a écrit le revenu médian avec une espace entre les milliers, soit
-113 000. Sans lui, knitr l'aurait affiché en notation scientifique, et la
+113 000. Sans lui, knitr l'aurait écrit 113000. De plus, un grand nombre
+décimal, comme une moyenne, serait passé en notation scientifique, et la
 leçon 8.4 revient sur ce point.
 
 ## Exercice 2

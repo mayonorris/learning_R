@@ -8,23 +8,24 @@ format:
 ---
 
 ::: {.callout-note title="Objectif"}
-Paramétrer un rapport pour en produire une version par pays, puis une version par vague, à partir d'un seul fichier.
+Paramétrer un rapport pour en produire une version par pays, puis une version
+par vague, à partir d'un seul fichier.
 :::
 
 ## Au programme
 
 - les paramètres déclarés dans l'en-tête, et la liste `params`
 - la commande `quarto render` avec `-P`, puis `quarto::quarto_render()` depuis R
-- une boucle qui produit un rapport par pays
+- une boucle qui produit un rapport par pays, puis un second paramètre pour la vague
 
-La leçon comptera des exercices corrigés automatiquement, sur les deux vagues
-de l'enquête auprès des 120 ménages.
+La leçon compte 2 exercices corrigés automatiquement, sur les deux vagues de l'enquête auprès des 120 ménages.
 
 ::::: {#lr-apercu-pro}
-::: {.callout-tip title="Leçon de l'accès Pro, en préparation"}
-Cette leçon de l'accès Pro est en cours de rédaction. En attendant, la leçon
-[8.1 Du script au rapport](8.1-du-script-au-rapport.qmd) est gratuite et
-présente tout le module.
+::: {.callout-tip title="Leçon de l'accès Pro"}
+Cette leçon fait partie de l'accès Pro, qui ouvrira avec le paiement par
+mobile money. En attendant, la leçon
+[8.1 Du script au rapport](8.1-du-script-au-rapport.qmd) est gratuite et présente
+tout le module.
 
 [Être prévenu de l'ouverture](../../communaute.qmd#whatsapp){.btn .btn-primary}
 :::

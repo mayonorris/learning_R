@@ -8,24 +8,25 @@ format:
 ---
 
 ::: {.callout-note title="Objectif"}
-Régler l'affichage de chaque bloc de code, pour que le rapport ne montre que ce que le lecteur doit voir.
+Régler l'affichage de chaque bloc de code, pour que le rapport ne montre que
+ce que le lecteur doit voir.
 :::
 
 ## Au programme
 
-- les options `echo`, `eval` et `include`, écrites avec `#|`
-- les messages et les avertissements cachés avec `message` et `warning`
+- les options `echo`, `include` et `eval`, écrites avec `#|`
 - la taille et la légende des graphiques avec `fig-width`, `fig-height` et `fig-cap`
-- les réglages communs à tout le rapport, placés dans l'en-tête
+- les messages et les avertissements, à lire avant de les cacher avec `message` et `warning`
+- les réglages communs à tout le rapport, placés dans l'en-tête sous `execute`
 
-La leçon comptera des exercices corrigés automatiquement, sur les deux vagues
-de l'enquête auprès des 120 ménages.
+La leçon compte 2 exercices corrigés automatiquement, sur les deux vagues de l'enquête auprès des 120 ménages.
 
 ::::: {#lr-apercu-pro}
-::: {.callout-tip title="Leçon de l'accès Pro, en préparation"}
-Cette leçon de l'accès Pro est en cours de rédaction. En attendant, la leçon
-[8.1 Du script au rapport](8.1-du-script-au-rapport.qmd) est gratuite et
-présente tout le module.
+::: {.callout-tip title="Leçon de l'accès Pro"}
+Cette leçon fait partie de l'accès Pro, qui ouvrira avec le paiement par
+mobile money. En attendant, la leçon
+[8.1 Du script au rapport](8.1-du-script-au-rapport.qmd) est gratuite et présente
+tout le module.
 
 [Être prévenu de l'ouverture](../../communaute.qmd#whatsapp){.btn .btn-primary}
 :::
