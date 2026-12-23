@@ -8,23 +8,24 @@ format:
 ---
 
 ::: {.callout-note title="Objectif"}
-Placer dans les phrases des chiffres calculés par R, écrits à la française, et des conclusions qui suivent le résultat d'un test.
+Placer dans les phrases des chiffres calculés par R, écrits à la française, et
+des conclusions qui suivent le résultat d'un test.
 :::
 
 ## Au programme
 
-- le code en ligne, et les calculs préparés dans un bloc caché
-- `format()` pour l'espace des milliers et la virgule des décimales
-- une phrase qui change selon la p-value, avec `ifelse()`
+- les calculs préparés dans un bloc caché, puis repris par le code en ligne
+- `format()` et une petite fonction `fr()` pour l'espace des milliers et la virgule des décimales
+- une conclusion qui suit la p-value, avec `ifelse()`
 
-La leçon comptera des exercices corrigés automatiquement, sur les deux vagues
-de l'enquête auprès des 120 ménages.
+La leçon compte 2 exercices corrigés automatiquement, sur les deux vagues de l'enquête auprès des 120 ménages.
 
 ::::: {#lr-apercu-pro}
-::: {.callout-tip title="Leçon de l'accès Pro, en préparation"}
-Cette leçon de l'accès Pro est en cours de rédaction. En attendant, la leçon
-[8.1 Du script au rapport](8.1-du-script-au-rapport.qmd) est gratuite et
-présente tout le module.
+::: {.callout-tip title="Leçon de l'accès Pro"}
+Cette leçon fait partie de l'accès Pro, qui ouvrira avec le paiement par
+mobile money. En attendant, la leçon
+[8.1 Du script au rapport](8.1-du-script-au-rapport.qmd) est gratuite et présente
+tout le module.
 
 [Être prévenu de l'ouverture](../../communaute.qmd#whatsapp){.btn .btn-primary}
 :::

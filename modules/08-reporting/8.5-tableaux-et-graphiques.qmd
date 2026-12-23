@@ -8,23 +8,24 @@ format:
 ---
 
 ::: {.callout-note title="Objectif"}
-Présenter des tableaux et des graphiques de rapport, avec leur titre, leur source et un renvoi dans le texte.
+Présenter des tableaux et des graphiques de rapport, avec leur titre, leur
+source et un renvoi dans le texte.
 :::
 
 ## Au programme
 
 - `knitr::kable()` pour un tableau lisible, avec des noms de colonnes en français
-- un graphique de rapport, avec son titre et sa source
-- les renvois `@tbl-` et `@fig-`, que Quarto numérote
+- un graphique de rapport, avec sa légende et sa source
+- les renvois `@tbl-` et `@fig-`, numérotés par Quarto, et les réglages de l'en-tête qui les écrivent en français
 
-La leçon comptera des exercices corrigés automatiquement, sur les deux vagues
-de l'enquête auprès des 120 ménages.
+La leçon compte 2 exercices corrigés automatiquement, sur les deux vagues de l'enquête auprès des 120 ménages.
 
 ::::: {#lr-apercu-pro}
-::: {.callout-tip title="Leçon de l'accès Pro, en préparation"}
-Cette leçon de l'accès Pro est en cours de rédaction. En attendant, la leçon
-[8.1 Du script au rapport](8.1-du-script-au-rapport.qmd) est gratuite et
-présente tout le module.
+::: {.callout-tip title="Leçon de l'accès Pro"}
+Cette leçon fait partie de l'accès Pro, qui ouvrira avec le paiement par
+mobile money. En attendant, la leçon
+[8.1 Du script au rapport](8.1-du-script-au-rapport.qmd) est gratuite et présente
+tout le module.
 
 [Être prévenu de l'ouverture](../../communaute.qmd#whatsapp){.btn .btn-primary}
 :::

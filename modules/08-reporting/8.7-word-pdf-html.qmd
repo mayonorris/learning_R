@@ -8,24 +8,25 @@ format:
 ---
 
 ::: {.callout-note title="Objectif"}
-Produire le même rapport en Word, en PDF et en HTML, puis choisir le format qui convient à chaque destinataire.
+Produire le même rapport en Word, en PDF et en HTML, puis choisir le format qui
+convient à chaque destinataire.
 :::
 
 ## Au programme
 
 - `format: docx`, et le modèle Word de votre organisation avec `reference-doc`
-- le PDF avec Typst, déjà inclus dans Quarto
+- le PDF avec Typst, déjà inclus dans Quarto, au format A4
 - un fichier HTML autonome, à envoyer par WhatsApp, avec `embed-resources`
-- la pratique dans RStudio, avec un modèle de rapport à télécharger
+- le format qui convient à chaque lecteur, et plusieurs formats produits en une seule commande
 
-La leçon comptera des exercices corrigés automatiquement, sur les deux vagues
-de l'enquête auprès des 120 ménages.
+La leçon compte 2 exercices corrigés automatiquement, sur l'en-tête du rapport trimestriel.
 
 ::::: {#lr-apercu-pro}
-::: {.callout-tip title="Leçon de l'accès Pro, en préparation"}
-Cette leçon de l'accès Pro est en cours de rédaction. En attendant, la leçon
-[8.1 Du script au rapport](8.1-du-script-au-rapport.qmd) est gratuite et
-présente tout le module.
+::: {.callout-tip title="Leçon de l'accès Pro"}
+Cette leçon fait partie de l'accès Pro, qui ouvrira avec le paiement par
+mobile money. En attendant, la leçon
+[8.1 Du script au rapport](8.1-du-script-au-rapport.qmd) est gratuite et présente
+tout le module.
 
 [Être prévenu de l'ouverture](../../communaute.qmd#whatsapp){.btn .btn-primary}
 :::
