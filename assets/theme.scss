@@ -207,3 +207,45 @@ p > .btn-lg {
 @media (prefers-reduced-motion: reduce) {
   .lr-aide-revelee { animation: none; }
 }
+
+// Module 8 : rapport produit dans la page par la fonction rapport(). Une
+// feuille blanche, avec son étiquette, le distingue des sorties de R et des
+// titres de la leçon.
+.lr-rapport {
+  border: 1px solid #D9E0EB;
+  border-left: 4px solid $primary;
+  border-radius: 6px;
+  background: #fff;
+  padding: .6rem 1rem .4rem;
+  margin: .25rem 0;
+}
+
+.lr-rapport::before {
+  content: "Rapport";
+  display: block;
+  margin-bottom: .3rem;
+  font-size: .8rem;
+  font-weight: 700;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  color: #9C4313;
+}
+
+.lr-rapport h1,
+.lr-rapport h2,
+.lr-rapport h3 {
+  font-size: 1.15rem;
+  margin: .3rem 0 .5rem;
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.lr-rapport img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.lr-rapport table {
+  margin-bottom: .75rem;
+}

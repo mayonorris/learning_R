@@ -152,7 +152,15 @@
     { id: "7.5", titre: "Comparer deux moyennes", chemin: "modules/07-analyse/7.5-comparer-deux-moyennes.html", pro: true },
     { id: "7.6", titre: "La corrélation", chemin: "modules/07-analyse/7.6-correlation.html", pro: true },
     { id: "7.7", titre: "La régression linéaire", chemin: "modules/07-analyse/7.7-regression-lineaire.html", pro: true },
-    { id: "7.8", titre: "Mini-projet", chemin: "modules/07-analyse/7.8-mini-projet.html", pro: true }
+    { id: "7.8", titre: "Mini-projet", chemin: "modules/07-analyse/7.8-mini-projet.html", pro: true },
+    { id: "8.1", titre: "Du script au rapport", chemin: "modules/08-reporting/8.1-du-script-au-rapport.html" },
+    { id: "8.2", titre: "Écrire en Markdown", chemin: "modules/08-reporting/8.2-markdown.html", pro: true },
+    { id: "8.3", titre: "Les blocs de code", chemin: "modules/08-reporting/8.3-blocs-de-code.html", pro: true },
+    { id: "8.4", titre: "Les chiffres dans le texte", chemin: "modules/08-reporting/8.4-chiffres-dans-le-texte.html", pro: true },
+    { id: "8.5", titre: "Tableaux et graphiques", chemin: "modules/08-reporting/8.5-tableaux-et-graphiques.html", pro: true },
+    { id: "8.6", titre: "Un rapport par pays", chemin: "modules/08-reporting/8.6-rapport-par-pays.html", pro: true },
+    { id: "8.7", titre: "Word, PDF et HTML", chemin: "modules/08-reporting/8.7-word-pdf-html.html", pro: true },
+    { id: "8.8", titre: "Mini-projet", chemin: "modules/08-reporting/8.8-mini-projet.html", pro: true }
   ];
   // contenu : une ligne pour l'attestation de fin de module, comme sur l'accueil.
   var MODULES = [
@@ -163,7 +171,8 @@
     { num: "4", titre: "Manipulation avancée", chemin: "modules/04-manipulation-avancee/", contenu: "Un script modèle pour préparer un export KoboToolbox" },
     { num: "5", titre: "Textes et expressions régulières", chemin: "modules/05-textes/", contenu: "stringr et expressions régulières, pour fusionner deux listes de bénéficiaires" },
     { num: "6", titre: "Visualisation", chemin: "modules/06-visualisation/", contenu: "ggplot2, du premier graphique au graphique de rapport, sur les prix de quatre marchés" },
-    { num: "7", titre: "Analyse de données", chemin: "modules/07-analyse/", contenu: "Statistique descriptive, test du χ², test de Student, corrélation et régression, sur une enquête auprès de 120 ménages" }
+    { num: "7", titre: "Analyse de données", chemin: "modules/07-analyse/", contenu: "Statistique descriptive, test du χ², test de Student, corrélation et régression, sur une enquête auprès de 120 ménages" },
+    { num: "8", titre: "Reporting", chemin: "modules/08-reporting/", contenu: "Rapports reproductibles avec Quarto, du premier rapport au rapport trimestriel par pays" }
   ];
   // Missions de l'Observatoire du Golfe, un fil narratif fictif (prototype sur
   // le module 3). image : bannière, depuis la racine du site. statut : titre
@@ -173,7 +182,7 @@
     "6": { nom: "Mission Bulletin", image: "assets/missions/bulletin.svg", statut: "responsable du bulletin" }
   };
   // Durée des leçons en minutes, comme dans leur sous-titre : 10, sauf ici.
-  var MINUTES = { "1.7": 15, "1.8": 12, "2.7": 15, "3.7": 20, "4.1": 12, "4.8": 20, "5.5": 15, "5.7": 20, "6.8": 20, "6.9": 20, "7.8": 20 };
+  var MINUTES = { "1.7": 15, "1.8": 12, "2.7": 15, "3.7": 20, "4.1": 12, "4.8": 20, "5.5": 15, "5.7": 20, "6.8": 20, "6.9": 20, "7.8": 20, "8.7": 12, "8.8": 20 };
   var CLE = "learningr-progression-v1";
   var OBJECTIF = 3; // leçons par semaine (US-17)
   // Jours proposés pour le rendez-vous : numéro JavaScript (0 = dimanche) et code iCalendar.

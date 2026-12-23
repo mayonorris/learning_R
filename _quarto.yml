@@ -17,6 +17,7 @@ project:
     - "modules/05-textes/*.qmd"
     - "modules/06-visualisation/*.qmd"
     - "modules/07-analyse/*.qmd"
+    - "modules/08-reporting/*.qmd"
     - "suivi-evaluation/*.qmd"
   # Le code R des leçons s'exécute depuis la racine du projet : le chemin
   # data/prix_marches.csv fonctionne ainsi à la publication et dans le navigateur.
@@ -153,6 +154,17 @@ website:
             - modules/07-analyse/7.6-correlation.qmd
             - modules/07-analyse/7.7-regression-lineaire.qmd
             - modules/07-analyse/7.8-mini-projet.qmd
+        - section: "Module 8 · Reporting"
+          href: modules/08-reporting/index.qmd
+          contents:
+            - modules/08-reporting/8.1-du-script-au-rapport.qmd
+            - modules/08-reporting/8.2-markdown.qmd
+            - modules/08-reporting/8.3-blocs-de-code.qmd
+            - modules/08-reporting/8.4-chiffres-dans-le-texte.qmd
+            - modules/08-reporting/8.5-tableaux-et-graphiques.qmd
+            - modules/08-reporting/8.6-rapport-par-pays.qmd
+            - modules/08-reporting/8.7-word-pdf-html.qmd
+            - modules/08-reporting/8.8-mini-projet.qmd
         - section: "Parcours · Suivi-évaluation"
           href: suivi-evaluation/index.qmd
           contents:
