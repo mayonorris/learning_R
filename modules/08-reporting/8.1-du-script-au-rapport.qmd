@@ -1,0 +1,349 @@
+---
+title: "8.1 Du script au rapport"
+subtitle: "Module 8 · Reporting · 10 minutes · Leçon gratuite"
+format:
+  live-html:
+    theme: [cosmo, ../../assets/theme.scss]
+    include-after-body: ../../assets/progression.html
+engine: knitr
+webr:
+  packages:
+    - knitr
+    - litedown
+  resources:
+    - ../../data/enquete_menages_propre.csv
+    - ../../data/enquete_menages_vague2.csv
+---
+
+{{< include ../../_extensions/r-wasm/live/_knitr.qmd >}}
+
+```{r}
+#| include: false
+# Les blocs {webr} de cette leçon contiennent le texte d'un rapport, avec ses
+# propres blocs de code. Quatre accents graves les entourent, pour que Pandoc
+# ne les referme pas au premier bloc intérieur.
+knitr::knit_engines$set(webr = function(options) {
+  knitr:::one_string(c("````{webr}", options$yaml.code, options$code, "````"))
+})
+```
+
+````{webr}
+#| include: false
+#| autorun: true
+# Ce que fait Quarto, en version courte : knitr exécute le code du rapport,
+# puis litedown met en page le Markdown obtenu.
+rapport <- function(texte) {
+  # Dans l'éditeur, les lignes #| du rapport sont décalées de deux espaces.
+  texte <- gsub("(^|\n)  #\\|", "\\1#|", texte)
+  knitr::opts_chunk$set(dpi = 144)
+  md <- knitr::knit(text = texte, quiet = TRUE)
+  html <- litedown::mark(md, options = "+embed_resources")
+  knitr::asis_output(paste0("<div class=\"lr-rapport\">", html, "</div>"))
+}
+````
+
+::: {.callout-note title="Objectif"}
+Comprendre ce qu'apporte un rapport reproductible, reconnaître les trois
+parties d'un fichier Quarto, puis produire un premier rapport dans la page.
+:::
+
+::: {.callout-note title="Données mobiles" appearance="minimal"}
+Cette leçon charge les packages knitr et litedown, soit environ 1,6 Mo de plus
+la première fois. Votre navigateur les garde ensuite en mémoire pendant une
+semaine.
+:::
+
+## La question
+
+La note d'analyse du module 7 a plu. Votre responsable de suivi-évaluation la
+demande désormais chaque trimestre, et la seconde vague de l'enquête vient
+d'arriver. Les mêmes 120 ménages ont été revus en octobre et en novembre
+2026, après la récolte et après la mise en service de nouveaux forages. Les
+données restent **inventées** pour le cours.
+
+Faut-il alors refaire la note à la main ?
+
+## Le copier-coller, et ce qu'il coûte
+
+Un rapport se fait souvent en deux temps. Les chiffres sont d'abord calculés
+dans R, puis recopiés un à un dans Word, et les graphiques sont collés à côté.
+Quand une nouvelle vague arrive, tout est donc à refaire. De plus, un chiffre
+oublié pendant la mise à jour reste faux, sans que rien ne le signale.
+
+La note de la leçon 7.8 cite par exemple des pourcentages, des moyennes et des
+p-values. Avec la seconde vague, chacun de ces chiffres serait à retrouver,
+puis à remplacer à la main.
+
+## Un rapport qui se calcule
+
+Un rapport reproductible réunit le texte et le code dans un même fichier.
+Quarto exécute le code, place les résultats dans le texte, puis produit le
+document en HTML, en Word ou en PDF. Ainsi, quand les données changent, il
+suffit de relancer le rendu, et chaque chiffre suit. Le rapport est dit
+reproductible, car toute personne qui dispose du fichier et des données
+obtient le même document.
+
+Les leçons de ce site sont d'ailleurs écrites de cette façon, avec Quarto.
+
+## Les trois parties d'un fichier Quarto
+
+Un rapport Quarto est un fichier texte dont le nom se termine par `.qmd`. En
+voici un court exemple.
+
+````markdown
+---
+title: "L'accès à l'eau des ménages"
+format: docx
+---
+
+## L'accès à l'eau
+
+```{{r}}
+#| echo: false
+menages <- read.csv("data/enquete_menages_propre.csv")
+n <- nrow(menages)
+```
+
+Sur les `r knitr::inline_expr("n")` ménages enquêtés, ...
+````
+
+Le fichier compte les trois parties que sont l'en-tête, le texte et le code.
+
+- **L'en-tête YAML**, entre les deux lignes `---`, donne le titre et le format
+  de sortie, ici un document Word.
+- **Le texte** s'écrit en Markdown. Les deux dièses `##` font par exemple un
+  titre, et la leçon 8.2 montre le reste.
+- **Le code R** se place dans des blocs délimités par trois accents graves.
+  Les lignes qui commencent par `#|` règlent le bloc, et `echo: false` cache
+  ainsi le code dans le rapport, pour n'en garder que le résultat.
+
+Enfin, le code en ligne place un résultat au milieu d'une phrase. Il s'écrit
+entre deux accents graves, après la lettre r, comme
+`r knitr::inline_expr("n")` dans l'exemple. Au rendu, Quarto le remplace par
+le nombre de ménages, soit 120.
+
+## Votre premier rapport dans la page
+
+Quarto ne fonctionne pas dans le navigateur. En revanche, knitr, le moteur
+qui exécute les blocs de code pour Quarto, y fonctionne. Cette page a donc
+préparé une fonction `rapport()`, qui confie le texte à knitr, puis met en
+page le résultat.
+
+Le texte du rapport se place entre `r"(` et `)"`. Cette écriture de R garde le
+texte tel quel, guillemets et retours à la ligne compris. De plus, les lignes
+`#|` y sont décalées de deux espaces, car l'éditeur de la page réserve les
+lignes qui commencent par `#|` à ses propres réglages. Dans un vrai fichier
+`.qmd`, elles commencent la ligne.
+
+````{webr}
+#| autorun: true
+note <- r"(
+## L'accès à l'eau
+
+```{r}
+  #| echo: false
+fichier <- "data/enquete_menages_propre.csv"
+menages <- read.csv(fichier)
+src <- menages$source_eau
+ameliore <- src %in% c("Robinet", "Forage")
+part <- round(100 * mean(ameliore))
+temps <- median(menages$temps_eau_min,
+                na.rm = TRUE)
+```
+
+Sur les `r nrow(menages)` ménages enquêtés,
+`r part`% disposent d'un robinet ou d'un
+forage. Les ménages sans robinet mettent en
+médiane `r temps` minutes pour aller chercher
+l'eau.
+
+```{r}
+  #| echo: false
+  #| fig-width: 5
+  #| fig-height: 3
+par(mar = c(4, 9, 1, 1))
+barplot(sort(table(src)), horiz = TRUE,
+        las = 1, col = "#276DC3",
+        border = NA, xlab = "Ménages")
+```
+)"
+rapport(note)
+````
+
+Le rapport annonce que 60% des ménages disposent d'un robinet ou d'un forage,
+et que les ménages sans robinet mettent en médiane 27 minutes pour aller
+chercher l'eau. Aucun de ces chiffres n'a été recopié, puisque knitr les a
+calculés au moment du rendu.
+
+## La seconde vague, en une seule modification
+
+Dans le bloc ci-dessus, remplacez `propre` par `vague2` dans le nom du
+fichier, puis appuyez sur « Exécuter ».
+
+Le rapport annonce alors 79% de ménages avec un robinet ou un forage, contre
+60% à la première vague, et un trajet médian de 19 minutes au lieu de 27. Le
+graphique a suivi lui aussi, puisque la barre des forages s'y allonge
+nettement. Ainsi, une seule modification a mis à jour tout le rapport.
+
+## Exercice 1
+
+Le rapport doit donner le nombre de ménages qui ont déclaré leur revenu.
+Complétez le code en ligne avec l'objet qui contient ce nombre.
+
+````{webr}
+#| setup: true
+#| exercise: ex_en_ligne
+rapport <- function(texte) {
+  texte <- gsub("(^|\n)  #\\|", "\\1#|", texte)
+  md <- knitr::knit(text = texte, quiet = TRUE)
+  html <- litedown::mark(md, options = "+embed_resources")
+  knitr::asis_output(paste0("<div class=\"lr-rapport\">", html, "</div>"))
+}
+````
+
+````{webr}
+#| exercise: ex_en_ligne
+note <- r"(
+```{r}
+  #| echo: false
+fichier <- "data/enquete_menages_propre.csv"
+menages <- read.csv(fichier)
+revenu <- menages$revenu_mensuel
+n_rev <- sum(!is.na(revenu))
+mediane <- median(revenu, na.rm = TRUE)
+mediane <- format(mediane, big.mark = " ")
+```
+
+Sur les `r ______` ménages qui ont déclaré
+leur revenu, le revenu mensuel médian est de
+`r mediane` FCFA.
+)"
+rapport(note)
+````
+
+````{webr}
+#| exercise: ex_en_ligne
+#| check: true
+texte <- paste(.result, collapse = " ")
+if (grepl("Sur les 111 ménages", texte, fixed = TRUE)) {
+  list(correct = TRUE, message = "Bravo. Le rapport annonce 111 ménages, sur les 120 enquêtés, et ce nombre suivra les données à chaque nouvelle vague.")
+} else if (grepl("Sur les 120 ménages", texte, fixed = TRUE)) {
+  list(correct = FALSE, message = "Pas encore. 120 est le nombre de ménages enquêtés, alors que neuf n'ont pas déclaré leur revenu. L'objet n_rev ne compte que les ménages qui l'ont déclaré.")
+} else if (grepl("Sur les 113 000 ménages", texte, fixed = TRUE)) {
+  list(correct = FALSE, message = "Pas encore. 113 000 est le revenu médian. Le nombre de ménages se trouve dans l'objet n_rev.")
+} else {
+  list(correct = FALSE, message = "Pas encore. Le code en ligne doit contenir le nom de l'objet calculé dans le bloc pour compter les ménages, à savoir n_rev.")
+}
+````
+
+::: {.hint exercise="ex_en_ligne"}
+Le bloc de code a déjà compté les ménages qui ont déclaré leur revenu, et il a
+rangé ce nombre dans un objet. Le code en ligne n'a qu'à le nommer.
+:::
+
+::: {.solution exercise="ex_en_ligne"}
+```r
+Sur les `r knitr::inline_expr("n_rev")` ménages qui ont déclaré
+```
+:::
+
+`format()` a écrit le revenu médian avec une espace entre les milliers, soit
+113 000. Sans lui, knitr l'aurait affiché en notation scientifique, et la
+leçon 8.4 revient sur ce point.
+
+## Exercice 2
+
+Le rapport ci-dessous montre son code, alors que votre responsable n'attend
+que le résultat. Complétez l'option du bloc pour cacher le code.
+
+````{webr}
+#| setup: true
+#| exercise: ex_echo
+rapport <- function(texte) {
+  texte <- gsub("(^|\n)  #\\|", "\\1#|", texte)
+  md <- knitr::knit(text = texte, quiet = TRUE)
+  html <- litedown::mark(md, options = "+embed_resources")
+  knitr::asis_output(paste0("<div class=\"lr-rapport\">", html, "</div>"))
+}
+````
+
+````{webr}
+#| exercise: ex_echo
+note <- r"(
+```{r}
+  #| echo: ______
+fichier <- "data/enquete_menages_vague2.csv"
+menages <- read.csv(fichier)
+avis <- menages$satisfaction_eau
+oui <- avis %in% c("Satisfait",
+                   "Très satisfait")
+part <- round(100 * mean(oui))
+```
+
+À la seconde vague, `r part`% des ménages
+se disent satisfaits de leur point d'eau.
+)"
+rapport(note)
+````
+
+````{webr}
+#| exercise: ex_echo
+#| check: true
+texte <- paste(.result, collapse = " ")
+if (grepl("read.csv", texte, fixed = TRUE)) {
+  list(correct = FALSE, message = "Pas encore. Le code reste visible dans le rapport. L'option echo prend la valeur false pour le cacher.")
+} else if (grepl("39%", texte, fixed = TRUE)) {
+  list(correct = TRUE, message = "Bravo. Le rapport ne garde que la phrase, et 39% des ménages se disent satisfaits de leur point d'eau à la seconde vague, contre 30% à la première.")
+} else {
+  list(correct = FALSE, message = "Pas encore. Écrivez false après echo:, puis relancez le bloc.")
+}
+````
+
+::: {.hint exercise="ex_echo"}
+L'option `echo` dit si le code s'affiche dans le rapport. Elle prend la valeur
+`true` ou la valeur `false`.
+:::
+
+::: {.solution exercise="ex_echo"}
+```r
+  #| echo: false
+```
+:::
+
+## À retenir
+
+- Un rapport reproductible réunit le texte et le code dans un fichier `.qmd`,
+  que Quarto transforme en HTML, en Word ou en PDF.
+- Le fichier compte trois parties, à savoir l'en-tête YAML, le texte en
+  Markdown et les blocs de code R.
+- Le code en ligne place un résultat dans une phrase, si bien que le chiffre
+  suit les données.
+- L'option `echo: false` cache le code d'un bloc et ne garde que son résultat.
+- Quand une nouvelle vague arrive, il suffit de changer le fichier, puis de
+  relancer le rendu, et tout le rapport se met à jour.
+
+## Sur votre ordinateur
+
+RStudio inclut Quarto depuis 2022. Le menu File, puis New File, puis Quarto
+Document, crée un fichier `.qmd`, et le bouton Render produit le rapport. Dans
+un vrai fichier, les lignes `#|` commencent la ligne, sans les deux espaces de
+cette page. La leçon 8.7 montre ensuite comment obtenir le rapport en Word et
+en PDF.
+
+## La suite du module
+
+Les leçons suivantes construisent pas à pas le rapport trimestriel.
+
+- [8.2 Écrire en Markdown](8.2-markdown.qmd)
+- [8.3 Les blocs de code](8.3-blocs-de-code.qmd)
+- [8.4 Les chiffres dans le texte](8.4-chiffres-dans-le-texte.qmd)
+- [8.5 Tableaux et graphiques](8.5-tableaux-et-graphiques.qmd)
+- [8.6 Un rapport par pays](8.6-rapport-par-pays.qmd)
+- [8.7 Word, PDF et HTML](8.7-word-pdf-html.qmd)
+- [8.8 Mini-projet : le rapport trimestriel](8.8-mini-projet.qmd)
+
+Elles se terminent par un rapport produit pour les deux pays et pour les deux
+vagues à partir d'un seul fichier. Ces leçons font partie de l'accès Pro, qui
+ouvrira avec le paiement par mobile money.
+
+[Être prévenu de l'ouverture](../../communaute.qmd#whatsapp){.btn .btn-primary}

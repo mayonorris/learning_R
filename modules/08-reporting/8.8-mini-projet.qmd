@@ -1,0 +1,32 @@
+---
+title: "8.8 Mini-projet : le rapport trimestriel"
+subtitle: "Module 8 · Reporting · 20 minutes · Accès Pro"
+format:
+  html:
+    theme: [cosmo, ../../assets/theme.scss]
+    include-after-body: ../../assets/progression.html
+---
+
+::: {.callout-note title="Objectif"}
+Transformer la note d'analyse de la leçon 7.8 en un rapport paramétré, produit pour les deux pays et pour les deux vagues de l'enquête.
+:::
+
+## Au programme
+
+- un en-tête avec ses paramètres, et un texte dont chaque chiffre est calculé
+- un tableau et un graphique numérotés, avec leurs renvois
+- des conclusions qui suivent les tests de chaque vague
+- les quatre versions du rapport, produites en une seule commande
+
+La leçon comptera des exercices corrigés automatiquement, sur les deux vagues
+de l'enquête auprès des 120 ménages.
+
+::::: {#lr-apercu-pro}
+::: {.callout-tip title="Leçon de l'accès Pro, en préparation"}
+Cette leçon de l'accès Pro est en cours de rédaction. En attendant, la leçon
+[8.1 Du script au rapport](8.1-du-script-au-rapport.qmd) est gratuite et
+présente tout le module.
+
+[Être prévenu de l'ouverture](../../communaute.qmd#whatsapp){.btn .btn-primary}
+:::
+:::::

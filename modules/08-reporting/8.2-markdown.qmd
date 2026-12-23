@@ -1,0 +1,32 @@
+---
+title: "8.2 Écrire en Markdown"
+subtitle: "Module 8 · Reporting · 10 minutes · Accès Pro"
+format:
+  html:
+    theme: [cosmo, ../../assets/theme.scss]
+    include-after-body: ../../assets/progression.html
+---
+
+::: {.callout-note title="Objectif"}
+Mettre en forme le texte d'un rapport avec Markdown, de ses titres à ses tableaux simples.
+:::
+
+## Au programme
+
+- les titres de sections avec `#` et `##`, le gras et l'italique
+- les listes à puces et les listes numérotées
+- les liens, et les tableaux simples écrits à la main
+- un intertitre en gras seul sur sa ligne, grâce à la barre oblique inverse
+
+La leçon comptera des exercices corrigés automatiquement, sur les deux vagues
+de l'enquête auprès des 120 ménages.
+
+::::: {#lr-apercu-pro}
+::: {.callout-tip title="Leçon de l'accès Pro, en préparation"}
+Cette leçon de l'accès Pro est en cours de rédaction. En attendant, la leçon
+[8.1 Du script au rapport](8.1-du-script-au-rapport.qmd) est gratuite et
+présente tout le module.
+
+[Être prévenu de l'ouverture](../../communaute.qmd#whatsapp){.btn .btn-primary}
+:::
+:::::

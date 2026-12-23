@@ -1,0 +1,81 @@
+---
+title: "Module 8 · Reporting"
+subtitle: "8 leçons · environ 90 minutes · Freemium : la leçon 8.1 est gratuite"
+format:
+  html:
+    theme: [cosmo, ../../assets/theme.scss]
+    include-after-body: ../../assets/progression.html
+---
+
+Un chiffre recopié à la main ne suit pas les données quand elles changent. Ce
+module apprend à écrire des rapports reproductibles avec Quarto, dont chaque
+chiffre, chaque tableau et chaque graphique est calculé par R. Quand une
+nouvelle vague d'enquête arrive, le rapport se refait alors en une commande.
+
+Le fil conducteur prolonge le [module 7](../07-analyse/index.qmd). Votre
+responsable de suivi-évaluation demande désormais la note d'analyse chaque
+trimestre, pour chacun des deux pays, et la seconde vague de l'enquête vient
+d'arriver. Les données sont **inventées** pour le cours.
+
+## Ce que vous saurez faire
+
+- Expliquer ce qu'apporte un rapport reproductible par rapport au copier-coller
+  vers Word
+- Écrire un document Quarto, avec son en-tête, son texte en Markdown et ses
+  blocs de code
+- Régler l'affichage des blocs avec `echo`, `eval`, `include` et `fig-width`
+- Placer dans le texte des chiffres calculés, écrits à la française
+- Présenter des tableaux et des graphiques de rapport, avec leur titre et leur
+  source
+- Paramétrer un rapport pour obtenir une version par pays
+- Produire le rapport en HTML, en Word et en PDF
+
+## Prérequis
+
+[Module 7 · Analyse de données](../07-analyse/index.qmd), dont le rapport
+reprend les résumés et les tests. La leçon 8.1 se suit toutefois sans lui,
+puisqu'elle n'utilise que des pourcentages et des médianes.
+
+## Leçons
+
+| Leçon | Durée | Accès |
+| --- | --- | --- |
+| [8.1 Du script au rapport](8.1-du-script-au-rapport.qmd) | 10 min | Gratuit |
+| [8.2 Écrire en Markdown](8.2-markdown.qmd) | 10 min | Pro, en préparation |
+| [8.3 Les blocs de code](8.3-blocs-de-code.qmd) | 10 min | Pro, en préparation |
+| [8.4 Les chiffres dans le texte](8.4-chiffres-dans-le-texte.qmd) | 10 min | Pro, en préparation |
+| [8.5 Tableaux et graphiques](8.5-tableaux-et-graphiques.qmd) | 10 min | Pro, en préparation |
+| [8.6 Un rapport par pays](8.6-rapport-par-pays.qmd) | 10 min | Pro, en préparation |
+| [8.7 Word, PDF et HTML](8.7-word-pdf-html.qmd) | 12 min | Pro, en préparation |
+| [8.8 Mini-projet : le rapport trimestriel](8.8-mini-projet.qmd) | 20 min | Pro, en préparation |
+
+::: {.callout-tip title="L'accès Pro"}
+Les leçons 8.2 à 8.8 sont en préparation. Elles feront partie de l'accès Pro,
+qui ouvrira avec le paiement par mobile money. Pour être prévenu, rejoignez le
+[groupe WhatsApp](../../communaute.qmd#whatsapp).
+:::
+
+## Les données du module
+
+Le module utilise les deux vagues de l'enquête auprès des 120 ménages du Togo
+et du Bénin.
+
+- [enquete_menages_propre.csv](../../data/enquete_menages_propre.csv), la
+  première vague, menée de février à juillet 2026, déjà utilisée au module 7
+- [enquete_menages_vague2.csv](../../data/enquete_menages_vague2.csv), les
+  mêmes ménages revus en octobre et en novembre 2026, après la récolte et
+  après la mise en service de nouveaux forages
+
+Les deux fichiers ont les mêmes 18 colonnes, si bien qu'un même rapport tourne
+sur l'un comme sur l'autre.
+
+::: {.callout-note title="Données mobiles"}
+Les leçons du module chargent les packages knitr et litedown, soit environ
+1,6 Mo la première fois. Les leçons 8.6 et 8.7 se pratiquent ensuite dans
+RStudio, qui inclut Quarto, car l'export en Word et en PDF ne fonctionne pas
+dans le navigateur.
+:::
+
+::: {.callout-note appearance="minimal"}
+Les leçons du module sont écrites par Mayo T. Norris Kadanga.
+:::

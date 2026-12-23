@@ -18,7 +18,7 @@ format:
 | [5 · Textes et expressions régulières](modules/05-textes/index.qmd) | stringr et regex : nettoyer des noms, des lieux et des téléphones, classer des messages, fusionner deux listes | Freemium | Disponible (leçon 5.1 gratuite) |
 | [6 · Visualisation](modules/06-visualisation/index.qmd) | ggplot2, du premier graphique au graphique de rapport, et graphiques interactifs | Freemium | Disponible (leçon 6.1 gratuite) |
 | [7 · Analyse de données](modules/07-analyse/index.qmd) | Statistique descriptive, tests du χ² et de Student, corrélation et régression | Freemium | Disponible (leçon 7.1 gratuite) |
-| 8 · Reporting | Rapports reproductibles avec Quarto | Freemium | Bientôt |
+| [8 · Reporting](modules/08-reporting/index.qmd) | Rapports reproductibles avec Quarto, des chiffres calculés dans le texte aux versions par pays, en Word et en PDF | Freemium | Leçon 8.1 gratuite disponible, la suite en préparation |
 | 9 · Shiny | Applications web interactives | Freemium | Bientôt |
 | 10 · R avancé | Programmation fonctionnelle, packages, tests | Freemium | Bientôt |
 | [Parcours métier · Suivi-évaluation](suivi-evaluation/index.qmd) | De l'export KoboToolbox au rapport automatique | Pro | Bientôt ([leçon d'essai](suivi-evaluation/essai.qmd) gratuite) |
