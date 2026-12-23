@@ -97,9 +97,9 @@ median(revenus, na.rm = TRUE)
 ```
 
 Une seule fiche fait passer la moyenne à 148 027 FCFA, soit environ 23 000
-FCFA de plus, alors que la médiane ne bouge pas. C'est pourquoi la médiane décrit mieux le ménage type quand une
-variable compte quelques valeurs très élevées, comme un revenu ou une
-dépense.
+FCFA de plus, alors que la médiane ne bouge pas. C'est pourquoi la médiane
+décrit mieux le ménage type quand une variable compte quelques valeurs très
+élevées, comme un revenu ou une dépense.
 
 ## Les quartiles et l'écart-type
 
@@ -139,6 +139,7 @@ avec `abline()` placent la moyenne, en pointillés, et la médiane, en trait
 plein.
 
 ```{r}
+#| fig-alt: "Histogramme du revenu mensuel. La plupart des ménages se trouvent entre 50 000 et 150 000 FCFA, et la moyenne se place à droite de la médiane."
 revenu <- menages$revenu_mensuel
 hist(revenu, col = "#276DC3", border = "white",
      main = "Revenu mensuel des ménages",
@@ -216,8 +217,8 @@ median(menages$depense_alimentaire, na.rm = TRUE)
 
 ## Exercice 2
 
-Trois ménages sur quatre mettent moins de combien de minutes pour aller
-chercher l'eau ? Calculez le troisième quartile du temps de trajet.
+Parmi les 90 ménages qui vont chercher l'eau, trois sur quatre mettent moins de
+combien de minutes ? Calculez le troisième quartile du temps de trajet.
 
 ```{webr}
 #| setup: true
@@ -236,7 +237,7 @@ quantile(menages$temps_eau_min, ______, na.rm = TRUE)
 attendu <- unname(quantile(menages$temps_eau_min, 0.75, na.rm = TRUE))
 r <- suppressWarnings(as.numeric(.result))
 if (length(r) == 1 && isTRUE(all.equal(r, attendu))) {
-  list(correct = TRUE, message = "Bravo. Trois ménages sur quatre mettent moins de 40 minutes pour aller chercher l'eau, puisque le troisième quartile vaut 39,75 minutes. Le quart restant met donc plus longtemps.")
+  list(correct = TRUE, message = "Bravo. Parmi les 90 ménages qui vont chercher l'eau, trois sur quatre mettent moins de 40 minutes, puisque le troisième quartile vaut 39,75 minutes. Le quart restant met donc plus longtemps.")
 } else if (length(r) == 1 && isTRUE(all.equal(r, unname(quantile(menages$temps_eau_min, 0.25, na.rm = TRUE))))) {
   list(correct = FALSE, message = "Pas encore. C'est le premier quartile. Le troisième s'obtient avec 0.75.")
 } else {
